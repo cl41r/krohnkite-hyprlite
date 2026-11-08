@@ -188,8 +188,13 @@ class DriverWindow implements IDriverWindow {
     this.lastRequestedGeometry = null;
     this.floatConfig = this._getFloatConfig(window);
     this.isIgnoredByConfig =
-      DriverWindow.isContain(KWINCONFIG.ignoreClass, window.resourceClass) ||
-      DriverWindow.isContain(KWINCONFIG.ignoreClass, window.resourceName) ||
+      DriverWindow.isIgnoredByClass(
+        KWINCONFIG.ignoreClass,
+        KWINCONFIG.hardcodedIgnoreClass,
+        window.resourceClass,
+        window.resourceName,
+        KWINCONFIG.matchResourceName,
+      ) ||
       matchWords(this.window.caption, KWINCONFIG.ignoreTitle) >= 0 ||
       DriverWindow.isContain(KWINCONFIG.ignoreRole, window.windowRole) ||
       (KWINCONFIG.tileNothing &&
@@ -399,8 +404,12 @@ class DriverWindow implements IDriverWindow {
           .filter((c) => c !== "");
         if (classes.length > 0) {
           if (
-            !DriverWindow.isContain(classes, window.resourceClass) &&
-            !DriverWindow.isContain(classes, window.resourceName)
+            !DriverWindow.isClassMatched(
+              classes,
+              window.resourceClass,
+              window.resourceName,
+              KWINCONFIG.matchResourceName,
+            )
           )
             continue;
         }
@@ -430,6 +439,43 @@ class DriverWindow implements IDriverWindow {
 
     return defaults;
   }
+  /* Hardcoded system classes are matched against both fields regardless of
+   * the matchResourceName option, so they stay ignored without user
+   * configuration. User "By Class" rules go through isClassMatched(). */
+  public static isIgnoredByClass(
+    userClasses: string[],
+    hardcodedClasses: string[],
+    resourceClass: string,
+    resourceName: string,
+    matchResourceName: boolean,
+  ): boolean {
+    return (
+      DriverWindow.isContain(hardcodedClasses, resourceClass) ||
+      DriverWindow.isContain(hardcodedClasses, resourceName) ||
+      DriverWindow.isClassMatched(
+        userClasses,
+        resourceClass,
+        resourceName,
+        matchResourceName,
+      )
+    );
+  }
+
+  /* Class rules (ignore and float) match the class by default. The resource
+   * name is matched only when the user opts in: on Wayland it is the
+   * executable name, so every window of an application shares it. */
+  public static isClassMatched(
+    classes: string[],
+    resourceClass: string,
+    resourceName: string,
+    matchResourceName: boolean,
+  ): boolean {
+    return (
+      DriverWindow.isContain(classes, resourceClass) ||
+      (matchResourceName && DriverWindow.isContain(classes, resourceName))
+    );
+  }
+
   public static isContain(filterList: string[], s: string): boolean {
     for (let filterWord of filterList) {
       if (

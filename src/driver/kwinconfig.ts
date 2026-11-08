@@ -71,8 +71,9 @@ interface IShortcutConfEntry {
 }
 
 /* Window classes that are always ignored, regardless of the user config.
- * They are merged with the "ignoreClass" setting, so the Rules -> By Class
- * field can stay empty by default without tiling KDE system windows. */
+ * They are matched against both the class and the resource name, so the
+ * Rules -> By Class field can stay empty by default without tiling KDE
+ * system windows. */
 const hardcodedIgnoreClasses: string[] = [
   "krunner",
   "yakuake",
@@ -199,6 +200,8 @@ class KWinConfig implements IConfig {
    * Rules
    * */
   public ignoreClass: string[];
+  public hardcodedIgnoreClass: string[];
+  public matchResourceName: boolean;
   public ignoreTitle: string[];
   public ignoreRole: string[];
   public ignoreActivity: string[];
@@ -498,9 +501,9 @@ class KWinConfig implements IConfig {
     //***************************
     //****************** Rules
     //***************************
-    this.ignoreClass = hardcodedIgnoreClasses.concat(
-      separate(KWIN.readConfig("ignoreClass", ""), ","),
-    );
+    this.ignoreClass = separate(KWIN.readConfig("ignoreClass", ""), ",");
+    this.hardcodedIgnoreClass = hardcodedIgnoreClasses;
+    this.matchResourceName = KWIN.readConfig("matchResourceName", false);
     this.ignoreTitle = separate(KWIN.readConfig("ignoreTitle", ""), ",");
     this.ignoreRole = separate(KWIN.readConfig("ignoreRole", "quake"), ",");
     this.ignoreActivity = separate(KWIN.readConfig("ignoreActivity", ""), ",");

@@ -87,6 +87,7 @@ interface IConfig {
 
   //Rules
   ignoreClass: string[];
+  matchResourceName: boolean;
   ignoreTitle: string[];
   ignoreRole: string[];
   ignoreActivity: string[];

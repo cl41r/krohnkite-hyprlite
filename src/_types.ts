@@ -153,6 +153,7 @@ const ConfigVariables = {
   newWindowPosition: "newWindowPosition",
   /* Rules */
   ignoreClass: "ignoreClass",
+  matchResourceName: "matchResourceName",
   ignoreTitle: "ignoreTitle",
   ignoreRole: "ignoreRole",
   ignoreActivity: "ignoreActivity",

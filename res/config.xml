@@ -402,6 +402,11 @@
         <default></default>
     </entry>
 
+    <entry name="matchResourceName" type="Bool">
+	    <label>Class rules also match the resource name (instance or executable name)</label>
+        <default>false</default>
+    </entry>
+
     <entry name="ignoreTitle" type="String">
 	    <label>Ignore windows with certain string in title(comma-separated list)</label>
         <default></default>
