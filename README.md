@@ -211,7 +211,8 @@ tests.
 ### Add a class name, a resource name or a window caption to ignore or float
 
 1. to find window's className, resourcename, or caption, see [readme](https://github.com/anametologin/krohnkite#search-a-window-parameters-to-filter-float-etc)
-2. you can use the name of class in square brackets: `[myNamE]` will float or ignore all windows with class or resource names such: 'myname1', 'Myname2', 'Notmyname555' etc...
+2. `By Class` matches the window class (`resourceClass`; the app id on Wayland). Enable `Also match resource name` to make class rules (ignore and float) also match `resourceName` — the WM_CLASS instance name on X11, or the executable file name on Wayland. Keep it off on Wayland when windows of the same application must be told apart by `--class`: every kitty window, for example, has the resource name `kitty`.
+3. you can use the name of class in square brackets: `[myNamE]` will float or ignore all windows with class or resource names such: 'myname1', 'Myname2', 'Notmyname555' etc...
 
 ### Choose layout for screen by default
 
