@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 14:01+0300\n"
+"POT-Creation-Date: 2026-11-08 08:21+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1080,55 +1080,68 @@ msgid "By Role"
 msgstr ""
 
 #: KrohnkiteConfigForm%23229
-msgid "Disable Tiling"
+msgid "Also match resource name"
 msgstr ""
 
 #: KrohnkiteConfigForm%23230
+msgid ""
+"Also match the resource name in class rules, both for ignoring and for "
+"floating windows: the WM_CLASS instance name on X11, or the executable file "
+"name on Wayland. On Wayland every window of an application shares the "
+"executable name, so an entry such as \"kitty\" matches all kitty windows "
+"even when its class (app id) is changed with --class."
+msgstr ""
+
+#: KrohnkiteConfigForm%23231
+msgid "Disable Tiling"
+msgstr ""
+
+#: KrohnkiteConfigForm%23232
 msgid ""
 "<html><head/><body><p>Comma-separated list of activity IDs. See Readme or "
 "Issue #125 to know IDs. Windows in corresponding activities will not be "
 "tiled.</p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23231
+#: KrohnkiteConfigForm%23233
 msgid "On Activity (activityId)"
 msgstr ""
 
-#: KrohnkiteConfigForm%23232
+#: KrohnkiteConfigForm%23234
 msgid "On Screen (name)"
 msgstr ""
 
-#: KrohnkiteConfigForm%23233
+#: KrohnkiteConfigForm%23235
 msgid ""
 "Comma-separated list of screen names. Windows in corresponding screens will "
 "not be tiled."
 msgstr ""
 
-#: KrohnkiteConfigForm%23234
+#: KrohnkiteConfigForm%23236
 msgid "On Virtual Desktop"
 msgstr ""
 
-#: KrohnkiteConfigForm%23235
+#: KrohnkiteConfigForm%23237
 msgid ""
 "Comma-separated list of Virtual Desktops names. Windows corresponding to "
 "these will not be tiled."
 msgstr ""
 
-#: KrohnkiteConfigForm%23236
+#: KrohnkiteConfigForm%23238
 msgid "Always, except by class"
 msgstr ""
 
-#: KrohnkiteConfigForm%23237
+#: KrohnkiteConfigForm%23239
 msgid ""
 "Comma-separated list of window classes. Matching windows will become tiled "
 "automatically."
 msgstr ""
 
-#: KrohnkiteConfigForm%23238
+#: KrohnkiteConfigForm%23240
 msgid "Screen default layout"
 msgstr ""
 
-#: KrohnkiteConfigForm%23239
+#: KrohnkiteConfigForm%23241
 msgid ""
 "<html><head/><body><p>Comma-separated list OutputName:LayoutName. 'Layout' "
 "word can be omit. </p><p>2 monitors example: HDMI-A-1:spread,DP-2:tile</p><p>"
@@ -1136,93 +1149,93 @@ msgid ""
 "p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23240
+#: KrohnkiteConfigForm%23242
 msgid "OutputName:LayoutName,..."
 msgstr ""
 
-#: KrohnkiteConfigForm%23241
+#: KrohnkiteConfigForm%23243
 msgid "Default floating windows settings"
 msgstr ""
 
-#: KrohnkiteConfigForm%23242
+#: KrohnkiteConfigForm%23244
 msgid "Height"
 msgstr ""
 
-#: KrohnkiteConfigForm%23243
+#: KrohnkiteConfigForm%23245
 msgid ""
 "<html><head/><body><p>Percentage of the range from the top of the screen to "
 "the window placed in the center of the screen.Determines the randomization "
 "spread.</p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23244
+#: KrohnkiteConfigForm%23246
 msgid "Width "
 msgstr ""
 
-#: KrohnkiteConfigForm%23245
+#: KrohnkiteConfigForm%23247
 msgid ""
 "<html><head/><body><p>The initial width of a floating window in percent of "
 "the screen width.</p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23246
+#: KrohnkiteConfigForm%23248
 msgid "Randomize initial position "
 msgstr ""
 
-#: KrohnkiteConfigForm%23247
+#: KrohnkiteConfigForm%23249
 msgid ""
 "<html><head/><body><p>The initial height of a floating window in percent of "
 "the screen height.</p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23248
+#: KrohnkiteConfigForm%23250
 msgid "Override native float size"
 msgstr ""
 
-#: KrohnkiteConfigForm%23249
+#: KrohnkiteConfigForm%23251
 msgid "Float window resize step"
 msgstr ""
 
-#: KrohnkiteConfigForm%23250
+#: KrohnkiteConfigForm%23252
 msgid ""
 "<html><head/><body><p>Percentage of the range from the left border of the "
 "screen to the window placed in the center of the screen.Determines the "
 "randomization spread.</p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23251
+#: KrohnkiteConfigForm%23253
 msgid ""
 "<html><head/><body><p>What percentage of the screen width will the floating "
 "window expand or contract by each time the keyboard shortcut is pressed?</p>"
 "</body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23252
+#: KrohnkiteConfigForm%23254
 msgid ""
 "<html><head/><body><p>What percentage of the screen height will the floating "
 "window expand or contract by each time the keyboard shortcut is pressed?</p>"
 "</body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23253
+#: KrohnkiteConfigForm%23255
 msgid ""
 "This is mainly for debugging purpose, but can also be used to meet some "
 "specific requirements."
 msgstr ""
 
-#: KrohnkiteConfigForm%23254
+#: KrohnkiteConfigForm%23256
 msgid "by default all new windows become floating"
 msgstr ""
 
-#: KrohnkiteConfigForm%23255
+#: KrohnkiteConfigForm%23257
 msgid "Float utility windows(applies to window type Dialog, Splash, Utility)"
 msgstr ""
 
-#: KrohnkiteConfigForm%23256
+#: KrohnkiteConfigForm%23258
 msgid "Override default floating window settings"
 msgstr ""
 
-#: KrohnkiteConfigForm%23257
+#: KrohnkiteConfigForm%23259
 msgid ""
 "<html><head/><body><p><span style=\" font-size:10pt;\">One rule per line. "
 "Format:</span></p><p><span style=\" font-size:10pt; font-weight:700;\">"
@@ -1230,15 +1243,18 @@ msgid ""
 "span></p><p><span style=\" font-size:10pt;\">Wrap title in [brackets] for "
 "substring match, e.g. [Firefox] matches &quot;Mozilla Firefox&quot;.</span></"
 "p><p><span style=\" font-size:10pt;\">Without brackets the title is matched "
-"exactly.<br/></span></p><p><span style=\" font-size:10pt;\">Examples:</span>"
-"</p><p><span style=\" font-size:10pt;\">Make Krohnkite settings float:</span>"
-"</p><p><span style=\" font-size:10pt; font-weight:700;\">"
-"systemsettings:Configure — System Settings:auto=1</span></p><p><span "
-"style=\" font-size:10pt;\">Windows with windowClass </span><span style=\" "
-"font-size:10pt; font-weight:700;\">konsole,kate </span><span style=\" font-"
-"size:10pt;\">will always be floating with init size width/height=60% of init "
-"screen and with left indent 120 pixel and top indent 10% of init screen "
-"height. </span></p><p><span style=\" font-size:10pt; font-weight:700;\">"
+"exactly.<br/></span></p><p><span style=\" font-size:10pt;\">Class names "
+"match the window class (app id on Wayland). Resource names are matched only "
+"when <i>Also match resource name</i> is enabled in the Rules tab.<br/></span>"
+"</p><p><span style=\" font-size:10pt;\">Examples:</span></p><p><span "
+"style=\" font-size:10pt;\">Make Krohnkite settings float:</span></p><p><span "
+"style=\" font-size:10pt; font-weight:700;\">systemsettings:Configure — "
+"System Settings:auto=1</span></p><p><span style=\" font-size:10pt;\">Windows "
+"with windowClass </span><span style=\" font-size:10pt; font-weight:700;\">"
+"konsole,kate </span><span style=\" font-size:10pt;\">will always be floating "
+"with init size width/height=60% of init screen and with left indent 120 "
+"pixel and top indent 10% of init screen height. </span></p><p><span style=\" "
+"font-size:10pt; font-weight:700;\">"
 "konsole,kate:width=60,height=60,li=120px,ti=10%</span></p><p><span style=\" "
 "font-size:10pt;\">Windows with windowClass 'firefox' and title contain "
 "'Firefox' word will have width: 60%,height: native and will float when open "
@@ -1267,167 +1283,167 @@ msgid ""
 "global)</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23258
+#: KrohnkiteConfigForm%23260
 msgid "Dock"
 msgstr ""
 
-#: KrohnkiteConfigForm%23259
+#: KrohnkiteConfigForm%23261
 msgid "Order of docked windows"
 msgstr ""
 
-#: KrohnkiteConfigForm%23260
+#: KrohnkiteConfigForm%23262
 msgid "Surfaces configuration"
 msgstr ""
 
-#: KrohnkiteConfigForm%23261
+#: KrohnkiteConfigForm%23263
 msgid "Default settings for a docked window"
 msgstr ""
 
-#: KrohnkiteConfigForm%23262
+#: KrohnkiteConfigForm%23264
 msgid "Up/Bottom Dock"
 msgstr ""
 
-#: KrohnkiteConfigForm%23263
+#: KrohnkiteConfigForm%23265
 msgid "Horizontal Spacer 'horizontalSpacer_5', 40 x 20"
 msgstr ""
 
-#: KrohnkiteConfigForm%23264
+#: KrohnkiteConfigForm%23266
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span>"
 "<span style=\" font-weight:700;\">hh</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23265
+#: KrohnkiteConfigForm%23267
 msgid " %"
 msgstr ""
 
-#: KrohnkiteConfigForm%23266
+#: KrohnkiteConfigForm%23268
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span>"
 "<span style=\" font-weight:700;\">hw</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23267
+#: KrohnkiteConfigForm%23269
 msgid "<html><head/><body><p>vw - short name</p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23268
+#: KrohnkiteConfigForm%23270
 msgid "Wide"
 msgstr ""
 
-#: KrohnkiteConfigForm%23269
+#: KrohnkiteConfigForm%23271
 msgid "Gaps"
 msgstr ""
 
-#: KrohnkiteConfigForm%23270
+#: KrohnkiteConfigForm%23272
 msgid "Horizontal "
 msgstr ""
 
-#: KrohnkiteConfigForm%23271
+#: KrohnkiteConfigForm%23273
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span>"
 "<span style=\" font-weight:700;\">hgv</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23272
+#: KrohnkiteConfigForm%23274
 msgid " px"
 msgstr ""
 
-#: KrohnkiteConfigForm%23273
+#: KrohnkiteConfigForm%23275
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span>"
 "<span style=\" font-weight:700;\">hgh</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23274
+#: KrohnkiteConfigForm%23276
 msgid "Vertical"
 msgstr ""
 
-#: KrohnkiteConfigForm%23275
+#: KrohnkiteConfigForm%23277
 msgid "Alignment"
 msgstr ""
 
-#: KrohnkiteConfigForm%23276
+#: KrohnkiteConfigForm%23278
 msgid "Horizontal"
 msgstr ""
 
-#: KrohnkiteConfigForm%23277
+#: KrohnkiteConfigForm%23279
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span>"
 "<span style=\" font-weight:700;\">he</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23278
+#: KrohnkiteConfigForm%23280
 msgid "Outside"
 msgstr ""
 
-#: KrohnkiteConfigForm%23279
+#: KrohnkiteConfigForm%23281
 msgid "Middle"
 msgstr ""
 
-#: KrohnkiteConfigForm%23280
+#: KrohnkiteConfigForm%23282
 msgid "Inside"
 msgstr ""
 
-#: KrohnkiteConfigForm%23281
+#: KrohnkiteConfigForm%23283
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span>"
 "<span style=\" font-weight:700;\">ha</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23282
+#: KrohnkiteConfigForm%23284
 msgid "Center"
 msgstr ""
 
-#: KrohnkiteConfigForm%23283
-msgid "Left/Right Dock"
-msgstr ""
-
-#: KrohnkiteConfigForm%23284
-msgid ""
-"<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span>"
-"<span style=\" font-weight:700;\">vh</span></p></body></html>"
-msgstr ""
-
 #: KrohnkiteConfigForm%23285
-msgid "Horizontal Spacer 'horizontalSpacer_4', 40 x 20"
+msgid "Left/Right Dock"
 msgstr ""
 
 #: KrohnkiteConfigForm%23286
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span>"
-"<span style=\" font-weight:700;\">vw</span></p></body></html>"
+"<span style=\" font-weight:700;\">vh</span></p></body></html>"
 msgstr ""
 
 #: KrohnkiteConfigForm%23287
+msgid "Horizontal Spacer 'horizontalSpacer_4', 40 x 20"
+msgstr ""
+
+#: KrohnkiteConfigForm%23288
+msgid ""
+"<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span>"
+"<span style=\" font-weight:700;\">vw</span></p></body></html>"
+msgstr ""
+
+#: KrohnkiteConfigForm%23289
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span>"
 "<span style=\" font-weight:700;\">vgh</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23288
+#: KrohnkiteConfigForm%23290
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span>"
 "<span style=\" font-weight:700;\">vgv</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23289
+#: KrohnkiteConfigForm%23291
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span>"
 "<span style=\" font-weight:700;\">va</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23290
+#: KrohnkiteConfigForm%23292
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span>"
 "<span style=\" font-weight:700;\">ve</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23291
+#: KrohnkiteConfigForm%23293
 msgid "Window class configuration"
 msgstr ""
 
-#: KrohnkiteConfigForm%23292
+#: KrohnkiteConfigForm%23294
 msgid ""
 "<html><head/><body><p>Overriding default parameters for the specified "
 "WindowClass. Format:</p><p><span style=\" font-weight:700;\">WindowClass</"
@@ -1466,7 +1482,7 @@ msgid ""
 "body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23293
+#: KrohnkiteConfigForm%23295
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">Overriding default "
 "parameters for every surface. Format: </span><span style=\" font-size:12pt; "
@@ -1484,15 +1500,15 @@ msgid ""
 "2a543f13fa54:Desktop 1:vg=5,va=2</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23294
+#: KrohnkiteConfigForm%23296
 msgid "Dragging settings"
 msgstr ""
 
-#: KrohnkiteConfigForm%23295
+#: KrohnkiteConfigForm%23297
 msgid "Border"
 msgstr ""
 
-#: KrohnkiteConfigForm%23296
+#: KrohnkiteConfigForm%23298
 msgid ""
 "<html><head/><body><p>Fill color of the rectangle shown while dragging a "
 "window over a dock slot. <span style=\" font-weight:700; text-decoration: "
@@ -1502,43 +1518,43 @@ msgid ""
 "weight:700;\">77</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23297
+#: KrohnkiteConfigForm%23299
 msgid ""
 "<html><head/><body><p>Thickness in pixels of the bottom screen edge that "
 "docks a dragged window. Set to 0 to disable docking to the bottom edge.</p></"
 "body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23298
+#: KrohnkiteConfigForm%23300
 msgid "Top "
 msgstr ""
 
-#: KrohnkiteConfigForm%23299
+#: KrohnkiteConfigForm%23301
 msgid ""
 "<html><head/><body><p>Thickness in pixels of the right screen edge that "
 "docks a dragged window. Set to 0 to disable docking to the right edge.</p></"
 "body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23300
+#: KrohnkiteConfigForm%23302
 msgid ""
 "<html><head/><body><p>Thickness in pixels of the top screen edge that docks "
 "a dragged window. Set to 0 to disable docking to the top edge.</p></body></"
 "html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23301
+#: KrohnkiteConfigForm%23303
 msgid ""
 "<html><head/><body><p>Thickness in pixels of the left screen edge that docks "
 "a dragged window. Set to 0 to disable docking to the left edge.</p></body></"
 "html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23302
+#: KrohnkiteConfigForm%23304
 msgid "Frame"
 msgstr ""
 
-#: KrohnkiteConfigForm%23303
+#: KrohnkiteConfigForm%23305
 msgid ""
 "<html><head/><body><p>Border color of the rectangle shown while dragging a "
 "window over a dock slot. <span style=\" font-weight:700; text-decoration: "
@@ -1548,39 +1564,39 @@ msgid ""
 "weight:700;\">230</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23304
+#: KrohnkiteConfigForm%23306
 msgid "Options"
 msgstr ""
 
-#: KrohnkiteConfigForm%23305
+#: KrohnkiteConfigForm%23307
 msgid "Window Layer"
 msgstr ""
 
-#: KrohnkiteConfigForm%23306
+#: KrohnkiteConfigForm%23308
 msgid "Above"
 msgstr ""
 
-#: KrohnkiteConfigForm%23307
+#: KrohnkiteConfigForm%23309
 msgid "Float  "
 msgstr ""
 
-#: KrohnkiteConfigForm%23308
+#: KrohnkiteConfigForm%23310
 msgid "The Sole Window properties"
 msgstr ""
 
-#: KrohnkiteConfigForm%23309
+#: KrohnkiteConfigForm%23311
 msgid "No Borders"
 msgstr ""
 
-#: KrohnkiteConfigForm%23310
+#: KrohnkiteConfigForm%23312
 msgid "No Gaps"
 msgstr ""
 
-#: KrohnkiteConfigForm%23311
+#: KrohnkiteConfigForm%23313
 msgid "Output Override"
 msgstr ""
 
-#: KrohnkiteConfigForm%23312
+#: KrohnkiteConfigForm%23314
 msgid ""
 "<html><head/><body><p>Comma-separated list to override the default Sole "
 "Window properties parameters: OutputName:Width:Height:NoBorders:NoGaps. "
@@ -1594,152 +1610,152 @@ msgid ""
 "Borders nor Gaps, on DP-2: 80% Width and 70% Height</p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23313
+#: KrohnkiteConfigForm%23315
 msgid "OutputName:Width:Height,NoBorders,NoGaps,..."
 msgstr ""
 
-#: KrohnkiteConfigForm%23314
-msgid "Unfitted Windows"
-msgstr ""
-
-#: KrohnkiteConfigForm%23315
-msgid ""
-"If enable make all windows floating if the maximum size to small for tile"
-msgstr ""
-
 #: KrohnkiteConfigForm%23316
-msgid "make floating if  max. size of window less than Tile size "
+msgid "Unfitted Windows"
 msgstr ""
 
 #: KrohnkiteConfigForm%23317
 msgid ""
-"If enable make all windows floating if they minimum size to large for tile"
+"If enable make all windows floating if the maximum size to small for tile"
 msgstr ""
 
 #: KrohnkiteConfigForm%23318
+msgid "make floating if  max. size of window less than Tile size "
+msgstr ""
+
+#: KrohnkiteConfigForm%23319
+msgid ""
+"If enable make all windows floating if they minimum size to large for tile"
+msgstr ""
+
+#: KrohnkiteConfigForm%23320
 msgid ""
 "(Experimental)make floating if  min. size of window greater than Tile size "
 msgstr ""
 
-#: KrohnkiteConfigForm%23319
+#: KrohnkiteConfigForm%23321
 msgid "Notifications"
 msgstr ""
 
-#: KrohnkiteConfigForm%23320
+#: KrohnkiteConfigForm%23322
 msgid ""
 "<html><head/><body><p>Set the time (in milliseconds) for how long a pop-up "
 "notification will remain visible before it automatically disappears. A value "
 "of 0 will disable notifications.</p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23321
+#: KrohnkiteConfigForm%23323
 msgid " ms"
 msgstr ""
 
-#: KrohnkiteConfigForm%23322
+#: KrohnkiteConfigForm%23324
 msgid "Duration  "
 msgstr ""
 
-#: KrohnkiteConfigForm%23323
+#: KrohnkiteConfigForm%23325
 msgid ""
 "All tiled windows will have no borders. Borders will be added back if window "
 "become float."
 msgstr ""
 
-#: KrohnkiteConfigForm%23324
+#: KrohnkiteConfigForm%23326
 msgid "Use separate layouts and window split ratios for each Activity"
 msgstr ""
 
-#: KrohnkiteConfigForm%23325
+#: KrohnkiteConfigForm%23327
 msgid "Use separate layouts and window split ratios for each Desktop"
 msgstr ""
 
-#: KrohnkiteConfigForm%23326
+#: KrohnkiteConfigForm%23328
 msgid "Remove borders of tiled windows"
 msgstr ""
 
-#: KrohnkiteConfigForm%23327
+#: KrohnkiteConfigForm%23329
 msgid "Virtual Keyboard support"
 msgstr ""
 
-#: KrohnkiteConfigForm%23328
+#: KrohnkiteConfigForm%23330
 msgid "Always preserve the tiling status of a window upon dragging"
 msgstr ""
 
-#: KrohnkiteConfigForm%23329
+#: KrohnkiteConfigForm%23331
 msgid ""
 "Draw a translucent rectangle at the dock slot a dragged window will occupy "
 "when the drag is over."
 msgstr ""
 
-#: KrohnkiteConfigForm%23330
+#: KrohnkiteConfigForm%23332
 msgid "Show a preview rectangle when dragging a window over a dock slot"
 msgstr ""
 
-#: KrohnkiteConfigForm%23331
+#: KrohnkiteConfigForm%23333
 msgid "Prevent windows from minimizing (experimental)"
 msgstr ""
 
-#: KrohnkiteConfigForm%23332
+#: KrohnkiteConfigForm%23334
 msgid "Prevent window from protruding from its screen"
 msgstr ""
 
-#: KrohnkiteConfigForm%23333
+#: KrohnkiteConfigForm%23335
 msgid ""
 "<html><head/><body><p>If enabled, all windows with property skipPager=true "
 "become floating. You can create KDE Window Rule and force  skipPager=true.</"
 "p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23334
+#: KrohnkiteConfigForm%23336
 msgid "Make the window float if its property: skipPager=true (HACK)"
 msgstr ""
 
-#: KrohnkiteConfigForm%23335
+#: KrohnkiteConfigForm%23337
 msgid "Log"
 msgstr ""
 
-#: KrohnkiteConfigForm%23336
+#: KrohnkiteConfigForm%23338
 msgid "Use this option to debug the script or submit detailed bug report."
 msgstr ""
 
-#: KrohnkiteConfigForm%23337
+#: KrohnkiteConfigForm%23339
 msgid "Logging"
 msgstr ""
 
-#: KrohnkiteConfigForm%23338
+#: KrohnkiteConfigForm%23340
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that "
 "Krohnkite indexes and manages</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23339
+#: KrohnkiteConfigForm%23341
 msgid "Added new windows"
 msgstr ""
 
-#: KrohnkiteConfigForm%23340
+#: KrohnkiteConfigForm%23342
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that "
 "Krohnkite does not manage for many reasons: service, dialog, etc.</span></p>"
 "</body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23341
+#: KrohnkiteConfigForm%23343
 msgid "Filtered new windows"
 msgstr ""
 
-#: KrohnkiteConfigForm%23342
+#: KrohnkiteConfigForm%23344
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that "
 "Krohkite could manage if not for the filters in the configuration</span></p>"
 "</body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23343
+#: KrohnkiteConfigForm%23345
 msgid "Unmanaged new windows"
 msgstr ""
 
-#: KrohnkiteConfigForm%23344
+#: KrohnkiteConfigForm%23346
 msgid ""
 "<html><head/><body><h4 style=\" margin-top:12px; margin-bottom:12px; margin-"
 "left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span "
@@ -1760,11 +1776,11 @@ msgid ""
 "</body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23345
+#: KrohnkiteConfigForm%23347
 msgid "filter log modules popup tooltip <<<hover me>>>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23346
+#: KrohnkiteConfigForm%23348
 msgid ""
 "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-"
 "left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span "
@@ -1779,7 +1795,7 @@ msgid ""
 "8. surfaceChanged</span></p><p><br/></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23347
+#: KrohnkiteConfigForm%23349
 msgid ""
 "<html><head/><body><p><span style=\" font-size:11pt; font-weight:700;\">All "
 "other log modules</span></p><p><span style=\" font-size:11pt;\">1. shortcut</"
@@ -1790,15 +1806,15 @@ msgid ""
 "dbus</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23348
+#: KrohnkiteConfigForm%23350
 msgid "Workspace signals"
 msgstr ""
 
-#: KrohnkiteConfigForm%23349
+#: KrohnkiteConfigForm%23351
 msgid "Window signals     "
 msgstr ""
 
-#: KrohnkiteConfigForm%23350
+#: KrohnkiteConfigForm%23352
 msgid ""
 "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-"
 "left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span "
@@ -1815,11 +1831,11 @@ msgid ""
 "10. stackingOrderChanged</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23351
+#: KrohnkiteConfigForm%23353
 msgid "Other                       "
 msgstr ""
 
-#: KrohnkiteConfigForm%23352
+#: KrohnkiteConfigForm%23354
 msgid ""
 "<html><head/><body><p><span style=\" font-size:11pt;\">Also, in addition to "
 "the fact that you can include only the modules you need, you can enable </"
@@ -1841,6 +1857,6 @@ msgid ""
 "html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23353
+#: KrohnkiteConfigForm%23355
 msgid "Filter"
 msgstr ""
