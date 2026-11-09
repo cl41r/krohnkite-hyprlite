@@ -272,30 +272,30 @@ class KWinConfig implements IConfig {
     /***************************
      ****************** Layouts
      **************************/
-    this.tileLayoutInitialAngle = KWIN.readConfig(
+    this.tileLayoutInitialAngle = readConfig(
       "tileLayoutInitialRotationAngle",
       "0",
     );
-    this.monocleMaximize = KWIN.readConfig("monocleMaximize", true);
-    this.monocleMinimizeRest = KWIN.readConfig("monocleMinimizeRest", false);
-    this.quarterLayoutReset = KWIN.readConfig("quarterLayoutReset", false);
-    this.columnsLayoutInitialAngle = KWIN.readConfig(
+    this.monocleMaximize = readConfig("monocleMaximize", true);
+    this.monocleMinimizeRest = readConfig("monocleMinimizeRest", false);
+    this.quarterLayoutReset = readConfig("quarterLayoutReset", false);
+    this.columnsLayoutInitialAngle = readConfig(
       "columnsLayoutInitialRotationAngle",
       "0",
     );
-    this.columnsBalanced = KWIN.readConfig("columnsBalanced", false);
+    this.columnsBalanced = readConfig("columnsBalanced", false);
     this.columnsLayerConf = separate(
-      KWIN.readConfig("columnsLayerConf", ""),
+      readConfig("columnsLayerConf", ""),
       ",",
     );
-    this.columnsApplyConfOnNewColumns = KWIN.readConfig(
+    this.columnsApplyConfOnNewColumns = readConfig(
       "columnsApplyConfOnNewColumns",
       false,
     );
-    this.columnsLimitColumns = KWIN.readConfig("columnsLimitColumns", false);
-    this.stairReverse = KWIN.readConfig("stairReverse", false);
+    this.columnsLimitColumns = readConfig("columnsLimitColumns", false);
+    this.stairReverse = readConfig("stairReverse", false);
     this.spreadLayoutSpace = validateNumberWithDefault(
-      KWIN.readConfig("spreadLayoutSpace", 4),
+      readConfig("spreadLayoutSpace", 4),
       4,
       "spreadLayoutSpace",
       0,
@@ -326,7 +326,7 @@ class KWinConfig implements IConfig {
     //***************************
     //****************** Surfaces
     //***************************
-    this.srfExceededToScreen = KWIN.readConfig("srfExceededToScreen", false);
+    this.srfExceededToScreen = readConfig("srfExceededToScreen", false);
     // Define the config mapping (cleaner and easier to maintain)
     const directionConfigs: {
       direction: Direction;
@@ -363,94 +363,94 @@ class KWinConfig implements IConfig {
     this.srfToScreenOrder = directionConfigs
       .map(({ direction, screenKey: key, defaultOrder }) => ({
         direction,
-        order: Number(KWIN.readConfig(key, defaultOrder)), // ensure number
+        order: Number(readConfig(key, defaultOrder)), // ensure number
       }))
       .filter((el) => el.order !== 0) // exclude if order is 0
       .sort((a, b) => a.order - b.order) // ascending order
       .map((el) => el.direction); // extract direction strings
 
-    this.srfExceededToVDesktop = KWIN.readConfig(
+    this.srfExceededToVDesktop = readConfig(
       "srfExceededToVDesktop",
       false,
     );
     this.srfToVDesktopOrder = directionConfigs
       .map(({ direction, vDesktopKey: key, defaultOrder }) => ({
         direction,
-        order: Number(KWIN.readConfig(key, defaultOrder)), // ensure number
+        order: Number(readConfig(key, defaultOrder)), // ensure number
       }))
       .filter((el) => el.order !== 0) // exclude if order is 0
       .sort((a, b) => a.order - b.order) // ascending order
       .map((el) => el.direction); // extract direction strings
     this.srfOvercapacityEviction =
-      Number(KWIN.readConfig("srfOvercapacityEviction", 1)) === 1
+      Number(readConfig("srfOvercapacityEviction", 1)) === 1
         ? "oldest"
         : "lastFocused";
     this.srfOvercapacityMode =
-      Number(KWIN.readConfig("srfOvercapacityMode", 1)) === 0
+      Number(readConfig("srfOvercapacityMode", 1)) === 0
         ? "float"
         : "minimize";
-    this.srfAllowShortcutMoveToFullSurface = KWIN.readConfig(
+    this.srfAllowShortcutMoveToFullSurface = readConfig(
       "srfAllowShortcutMoveToFullSurface",
       false,
     );
-    this.srfDefineCfg = separate(KWIN.readConfig("srfDefineCfg", ""), "\n");
+    this.srfDefineCfg = separate(readConfig("srfDefineCfg", ""), "\n");
     this.srfDefaultConfig = separate(
-      KWIN.readConfig("srfDefaultConfig", ""),
+      readConfig("srfDefaultConfig", ""),
       "\n",
     );
 
     //***************************
     //****************** Geometry
     //***************************
-    this.screenGapTop = KWIN.readConfig("screenGapTop", 0);
-    this.screenGapLeft = KWIN.readConfig("screenGapLeft", 0);
-    this.screenGapBetween = KWIN.readConfig("screenGapBetween", 0);
-    this.screenGapRight = KWIN.readConfig("screenGapRight", 0);
-    this.screenGapBottom = KWIN.readConfig("screenGapBottom", 0);
+    this.screenGapTop = readConfig("screenGapTop", 0);
+    this.screenGapLeft = readConfig("screenGapLeft", 0);
+    this.screenGapBetween = readConfig("screenGapBetween", 0);
+    this.screenGapRight = readConfig("screenGapRight", 0);
+    this.screenGapBottom = readConfig("screenGapBottom", 0);
     this.gapsOverrideConfig = separate(
-      KWIN.readConfig("gapsOverrideConfig", ""),
+      readConfig("gapsOverrideConfig", ""),
       "\n",
     );
     this.limitTileWidthRatio = 0;
-    if (KWIN.readConfig("limitTileWidth", false))
-      this.limitTileWidthRatio = KWIN.readConfig("limitTileWidthRatio", 1.6);
+    if (readConfig("limitTileWidth", false))
+      this.limitTileWidthRatio = readConfig("limitTileWidthRatio", 1.6);
 
     //***************************
     //***************** Shortcuts
     //***************************
     this.altRegisterTimeout = validateNumberWithDefault(
-      KWIN.readConfig("altRegisterTimeout", 3000),
+      readConfig("altRegisterTimeout", 3000),
       3000,
       "altRegisterTimeout",
       100,
       9999,
     );
-    this.altRegisterIsToggle = KWIN.readConfig("altRegisterIsToggle", false);
-    this.altRegisterIsPushedTwice = KWIN.readConfig(
+    this.altRegisterIsToggle = readConfig("altRegisterIsToggle", false);
+    this.altRegisterIsPushedTwice = readConfig(
       "altRegisterIsPushedTwice",
       false,
     );
     this.shortcutSequenceTime = validateNumberWithDefault(
-      KWIN.readConfig("shortcutSequenceTime", 400),
+      readConfig("shortcutSequenceTime", 400),
       400,
       "shortcutSequenceTime",
       0,
       9999,
     );
     this.shortcutConf = parseShortcutConf(
-      separate(KWIN.readConfig("shortcutConf", ""), "\n"),
+      separate(readConfig("shortcutConf", ""), "\n"),
     );
 
     //***************************
     //****************** Behavior
     //***************************
-    this.adjustLayout = KWIN.readConfig("adjustLayout", true);
-    this.adjustLayoutLive = KWIN.readConfig("adjustLayoutLive", true);
+    this.adjustLayout = readConfig("adjustLayout", true);
+    this.adjustLayoutLive = readConfig("adjustLayoutLive", true);
 
     this.focusNormalCfg =
       winTypesCfg[
         validateNumberWithDefault(
-          KWIN.readConfig("focusNormal", 0),
+          readConfig("focusNormal", 0),
           0,
           "focusNormal",
           0,
@@ -460,7 +460,7 @@ class KWinConfig implements IConfig {
     this.focusMetaCfg =
       winTypesCfg[
         validateNumberWithDefault(
-          KWIN.readConfig("focusMeta", 1),
+          readConfig("focusMeta", 1),
           1,
           "focusMeta",
           0,
@@ -468,29 +468,29 @@ class KWinConfig implements IConfig {
         )
       ];
 
-    this.focusMoveScreensNormal = KWIN.readConfig(
+    this.focusMoveScreensNormal = readConfig(
       "focusMoveScreensNormal",
       true,
     );
-    this.focusMoveVDesktopsNormal = KWIN.readConfig(
+    this.focusMoveVDesktopsNormal = readConfig(
       "focusMoveVDesktopsNormal",
       true,
     );
-    this.focusMoveScreensMeta = KWIN.readConfig("focusMoveScreensMeta", false);
-    this.focusMoveVDesktopsMeta = KWIN.readConfig(
+    this.focusMoveScreensMeta = readConfig("focusMoveScreensMeta", false);
+    this.focusMoveVDesktopsMeta = readConfig(
       "focusMoveVDesktopsMeta",
       true,
     );
-    this.movePointerOnFocus = KWIN.readConfig("movePointerOnFocus", false);
-    this.movePointerOnFocusShortcutsOnly = KWIN.readConfig(
+    this.movePointerOnFocus = readConfig("movePointerOnFocus", false);
+    this.movePointerOnFocusShortcutsOnly = readConfig(
       "movePointerOnFocusShortcutsOnly",
       false,
     );
-    this.movePointerOnResize = KWIN.readConfig("movePointerOnResize", false);
+    this.movePointerOnResize = readConfig("movePointerOnResize", false);
     this.newWindowPosition =
       (["last", "first", "second"] as const)[
         validateNumberWithDefault(
-          KWIN.readConfig("newWindowPosition", 0),
+          readConfig("newWindowPosition", 0),
           0,
           "newWindowPosition",
           0,
@@ -501,64 +501,64 @@ class KWinConfig implements IConfig {
     //***************************
     //****************** Rules
     //***************************
-    this.ignoreClass = separate(KWIN.readConfig("ignoreClass", ""), ",");
+    this.ignoreClass = separate(readConfig("ignoreClass", ""), ",");
     this.hardcodedIgnoreClass = hardcodedIgnoreClasses;
-    this.matchResourceName = KWIN.readConfig("matchResourceName", false);
-    this.ignoreTitle = separate(KWIN.readConfig("ignoreTitle", ""), ",");
-    this.ignoreRole = separate(KWIN.readConfig("ignoreRole", "quake"), ",");
-    this.ignoreActivity = separate(KWIN.readConfig("ignoreActivity", ""), ",");
-    this.ignoreScreen = separate(KWIN.readConfig("ignoreScreen", ""), ",");
-    this.ignoreVDesktop = separate(KWIN.readConfig("ignoreVDesktop", ""), ",");
-    this.tileNothing = KWIN.readConfig("tileNothing", false);
-    this.tilingClass = separate(KWIN.readConfig("tilingClass", ""), ",");
+    this.matchResourceName = readConfig("matchResourceName", false);
+    this.ignoreTitle = separate(readConfig("ignoreTitle", ""), ",");
+    this.ignoreRole = separate(readConfig("ignoreRole", "quake"), ",");
+    this.ignoreActivity = separate(readConfig("ignoreActivity", ""), ",");
+    this.ignoreScreen = separate(readConfig("ignoreScreen", ""), ",");
+    this.ignoreVDesktop = separate(readConfig("ignoreVDesktop", ""), ",");
+    this.tileNothing = readConfig("tileNothing", false);
+    this.tilingClass = separate(readConfig("tilingClass", ""), ",");
 
     this.screenDefaultLayout = separate(
-      KWIN.readConfig("screenDefaultLayout", ""),
+      readConfig("screenDefaultLayout", ""),
       ",",
     );
     //***************************
     //****************** Float
     //***************************
     this.floatConfig = {
-      isNativeSizeOverride: KWIN.readConfig("floatDefaultSizeEnable", false),
+      isNativeSizeOverride: readConfig("floatDefaultSizeEnable", false),
       floatWidth: validateNumberWithDefault(
-        KWIN.readConfig("floatDefaultWidth", 50),
+        readConfig("floatDefaultWidth", 50),
         50,
         "floatDefaultWidth",
         1,
         100,
       ),
       floatHeight: validateNumberWithDefault(
-        KWIN.readConfig("floatDefaultHeight", 50),
+        readConfig("floatDefaultHeight", 50),
         50,
         "floatDefaultHeight",
         1,
         100,
       ),
-      randomize: KWIN.readConfig("floatRandomEnable", true),
+      randomize: readConfig("floatRandomEnable", true),
       randomWidth: validateNumberWithDefault(
-        KWIN.readConfig("floatRandomWidth", 15),
+        readConfig("floatRandomWidth", 15),
         15,
         "floatRandomWidth",
         1,
         100,
       ),
       randomHeight: validateNumberWithDefault(
-        KWIN.readConfig("floatRandomHeight", 15),
+        readConfig("floatRandomHeight", 15),
         15,
         "floatRandomHeight",
         1,
         100,
       ),
       sizeStepWidth: validateNumberWithDefault(
-        KWIN.readConfig("floatSizeStepWidth", 6),
+        readConfig("floatSizeStepWidth", 6),
         6,
         "floatSizeStepWidth",
         0,
         100,
       ),
       sizeStepHeight: validateNumberWithDefault(
-        KWIN.readConfig("floatSizeStepHeight", 4),
+        readConfig("floatSizeStepHeight", 4),
         4,
         "floatSizeStepHeight",
         0,
@@ -566,72 +566,72 @@ class KWinConfig implements IConfig {
       ),
       config: parseFloatConfig(
         hardcodedFloatConfig.concat(
-          separate(KWIN.readConfig("floatConfig", ""), "\n"),
+          separate(readConfig("floatConfig", ""), "\n"),
         ),
       ),
     };
-    this.floatAsDefault = KWIN.readConfig("floatAsDefault", false);
-    this.floatUtility = KWIN.readConfig("floatUtility", true);
+    this.floatAsDefault = readConfig("floatAsDefault", false);
+    this.floatUtility = readConfig("floatUtility", true);
     //***************************
     //****************** Dock
     //***************************
     this.dockOrder = [
-      KWIN.readConfig("dockOrderLeft", 1),
-      KWIN.readConfig("dockOrderTop", 2),
-      KWIN.readConfig("dockOrderRight", 3),
-      KWIN.readConfig("dockOrderBottom", 4),
+      readConfig("dockOrderLeft", 1),
+      readConfig("dockOrderTop", 2),
+      readConfig("dockOrderRight", 3),
+      readConfig("dockOrderBottom", 4),
     ];
-    this.dockHHeight = KWIN.readConfig("dockHHeight", 15);
-    this.dockHWide = KWIN.readConfig("dockHWide", 100);
-    this.dockHGap = KWIN.readConfig("dockHGap", 0);
-    this.dockHEdgeGap = KWIN.readConfig("dockHEdgeGap", 0);
-    this.dockHAlignment = KWIN.readConfig("dockHAlignment", 0);
-    this.dockHEdgeAlignment = KWIN.readConfig("dockHEdgeAlignment", 0);
-    this.dockVHeight = KWIN.readConfig("dockVHeight", 100);
-    this.dockVWide = KWIN.readConfig("dockVWide", 15);
-    this.dockVEdgeGap = KWIN.readConfig("dockVEdgeGap", 0);
-    this.dockVGap = KWIN.readConfig("dockVGap", 0);
-    this.dockVAlignment = KWIN.readConfig("dockVAlignment", 0);
-    this.dockVEdgeAlignment = KWIN.readConfig("dockVEdgeAlignment", 0);
+    this.dockHHeight = readConfig("dockHHeight", 15);
+    this.dockHWide = readConfig("dockHWide", 100);
+    this.dockHGap = readConfig("dockHGap", 0);
+    this.dockHEdgeGap = readConfig("dockHEdgeGap", 0);
+    this.dockHAlignment = readConfig("dockHAlignment", 0);
+    this.dockHEdgeAlignment = readConfig("dockHEdgeAlignment", 0);
+    this.dockVHeight = readConfig("dockVHeight", 100);
+    this.dockVWide = readConfig("dockVWide", 15);
+    this.dockVEdgeGap = readConfig("dockVEdgeGap", 0);
+    this.dockVGap = readConfig("dockVGap", 0);
+    this.dockVAlignment = readConfig("dockVAlignment", 0);
+    this.dockVEdgeAlignment = readConfig("dockVEdgeAlignment", 0);
     this.dockSurfacesConfig = separate(
-      KWIN.readConfig("dockSurfacesConfig", ""),
+      readConfig("dockSurfacesConfig", ""),
       "\n",
     );
     this.dockWindowClassConfig = separate(
-      KWIN.readConfig("dockWindowClassConfig", ""),
+      readConfig("dockWindowClassConfig", ""),
       "\n",
     );
     this.dockFrameColor = toCssColor(
-      KWIN.readConfig("dockFrameColor", "61,135,240,77"),
+      readConfig("dockFrameColor", "61,135,240,77"),
       "#4d3d87f0",
     );
     this.dockBorderColor = toCssColor(
-      KWIN.readConfig("dockBorderColor", "61,135,240,230"),
+      readConfig("dockBorderColor", "61,135,240,230"),
       "#e63d87f0",
     );
     this.dockTopDragZone = validateNumberWithDefault(
-      KWIN.readConfig("dockTopDragZone", 15),
+      readConfig("dockTopDragZone", 15),
       15,
       "dockTopDragZone",
       0,
       999,
     );
     this.dockBottomDragZone = validateNumberWithDefault(
-      KWIN.readConfig("dockBottomDragZone", 15),
+      readConfig("dockBottomDragZone", 15),
       15,
       "dockBottomDragZone",
       0,
       999,
     );
     this.dockLeftDragZone = validateNumberWithDefault(
-      KWIN.readConfig("dockLeftDragZone", 15),
+      readConfig("dockLeftDragZone", 15),
       15,
       "dockLeftDragZone",
       0,
       999,
     );
     this.dockRightDragZone = validateNumberWithDefault(
-      KWIN.readConfig("dockRightDragZone", 15),
+      readConfig("dockRightDragZone", 15),
       15,
       "dockRightDragZone",
       0,
@@ -642,15 +642,15 @@ class KWinConfig implements IConfig {
     //****************** Options
     //***************************
     this.tiledWindowsLayer = getWindowLayer(
-      KWIN.readConfig("tiledWindowsLayer", 0),
+      readConfig("tiledWindowsLayer", 0),
     );
     this.floatedWindowsLayer = getWindowLayer(
-      KWIN.readConfig("floatedWindowsLayer", 1),
+      readConfig("floatedWindowsLayer", 1),
     );
 
     this.soleWindowDefaultProps = {
       width: validateNumberWithDefault(
-        KWIN.readConfig("soleWindowWidth", 100),
+        readConfig("soleWindowWidth", 100),
         100,
         "soleWindowDefault.Width",
         1,
@@ -658,7 +658,7 @@ class KWinConfig implements IConfig {
         true,
       ),
       height: validateNumberWithDefault(
-        KWIN.readConfig("soleWindowHeight", 100),
+        readConfig("soleWindowHeight", 100),
         100,
         "soleWindowDefault.Height",
         1,
@@ -666,54 +666,54 @@ class KWinConfig implements IConfig {
         true,
       ),
 
-      noBorders: Boolean(KWIN.readConfig("soleWindowNoBorders", false)),
-      noGaps: Boolean(KWIN.readConfig("soleWindowNoGaps", false)),
+      noBorders: Boolean(readConfig("soleWindowNoBorders", false)),
+      noGaps: Boolean(readConfig("soleWindowNoGaps", false)),
     };
 
     this.soleWindowOutputOverride = KWinConfig.getSoleWindowsOverriddenProps(
-      KWIN.readConfig("soleWindowOutputOverride", ""),
+      readConfig("soleWindowOutputOverride", ""),
       this.soleWindowDefaultProps,
     );
 
-    this.unfitLess = KWIN.readConfig("unfitLess", true);
-    this.unfitGreater = KWIN.readConfig("unfitGreater", false);
+    this.unfitLess = readConfig("unfitLess", true);
+    this.unfitGreater = readConfig("unfitGreater", false);
 
-    this.notificationDuration = KWIN.readConfig("notificationDuration", 1000);
+    this.notificationDuration = readConfig("notificationDuration", 1000);
 
-    this.layoutPerActivity = KWIN.readConfig("layoutPerActivity", true);
-    this.layoutPerDesktop = KWIN.readConfig("layoutPerDesktop", true);
-    this.noTileBorder = KWIN.readConfig("noTileBorder", false);
+    this.layoutPerActivity = readConfig("layoutPerActivity", true);
+    this.layoutPerDesktop = readConfig("layoutPerDesktop", true);
+    this.noTileBorder = readConfig("noTileBorder", false);
 
-    this.optVKeyboardSupport = KWIN.readConfig("optVKeyboardSupport", false);
+    this.optVKeyboardSupport = readConfig("optVKeyboardSupport", false);
 
-    this.keepTilingOnDrag = KWIN.readConfig("keepTilingOnDrag", true);
-    this.dragPreview = KWIN.readConfig("dragPreview", true);
-    this.preventMinimize = KWIN.readConfig("preventMinimize", false);
+    this.keepTilingOnDrag = readConfig("keepTilingOnDrag", true);
+    this.dragPreview = readConfig("dragPreview", true);
+    this.preventMinimize = readConfig("preventMinimize", false);
     if (this.preventMinimize && this.monocleMinimizeRest) {
       this.preventMinimize = false;
     }
-    this.preventProtrusion = KWIN.readConfig("preventProtrusion", true);
-    this.floatSkipPager = KWIN.readConfig("floatSkipPagerWindows", false);
+    this.preventProtrusion = readConfig("preventProtrusion", true);
+    this.floatSkipPager = readConfig("floatSkipPagerWindows", false);
 
     //***************************
     //****************** Log
     //***************************
-    const loggingEnabled = KWIN.readConfig("logging", false);
+    const loggingEnabled = readConfig("logging", false);
     if (loggingEnabled) {
       let logParts: [LogPartition, string[]][] = [];
       let newWindowSubmodules: string[] = [];
-      if (KWIN.readConfig("logNewWindows", false))
+      if (readConfig("logNewWindows", false))
         newWindowSubmodules.push("1");
-      if (KWIN.readConfig("logFilteredWindows", false))
+      if (readConfig("logFilteredWindows", false))
         newWindowSubmodules.push("2");
-      if (KWIN.readConfig("logUnmanagedWindows", false))
+      if (readConfig("logUnmanagedWindows", false))
         newWindowSubmodules.push("3");
       if (newWindowSubmodules.length > 0)
         logParts.push([LogPartitions.newWindow, newWindowSubmodules]);
 
-      if (KWIN.readConfig("logWorkspaceSignals", false)) {
+      if (readConfig("logWorkspaceSignals", false)) {
         let workspaceSignalsSubmodules = separate(
-          KWIN.readConfig("logWorkspaceSignalsSubmodules", ""),
+          readConfig("logWorkspaceSignalsSubmodules", ""),
           ",",
         );
         logParts.push([
@@ -721,22 +721,22 @@ class KWinConfig implements IConfig {
           workspaceSignalsSubmodules,
         ]);
       }
-      if (KWIN.readConfig("logWindowSignals", false)) {
+      if (readConfig("logWindowSignals", false)) {
         let windowSignalsSubmodules = separate(
-          KWIN.readConfig("logWindowSignalsSubmodules", ""),
+          readConfig("logWindowSignalsSubmodules", ""),
           ",",
         );
         logParts.push([LogPartitions.windowSignals, windowSignalsSubmodules]);
       }
-      if (KWIN.readConfig("logOther", false)) {
+      if (readConfig("logOther", false)) {
         let otherSubmodules = separate(
-          KWIN.readConfig("logOtherSubmodules", ""),
+          readConfig("logOtherSubmodules", ""),
           ",",
         );
         logParts.push([LogPartitions.other, otherSubmodules]);
       }
-      const logFilters = KWIN.readConfig("logFilter", false)
-        ? separate(KWIN.readConfig("logFilterStr", ""), ",")
+      const logFilters = readConfig("logFilter", false)
+        ? separate(readConfig("logFilterStr", ""), ",")
         : [];
       this.loggingConfig = {
         enabled: true,
@@ -813,7 +813,7 @@ class KWinConfig implements IConfig {
         warning(
           `kwinconfig: unrecognized config key "${enabledConfigKey}" for layout ${layoutClass.id}, treating layout as enabled`,
         );
-      } else if (!KWIN.readConfig(enabledConfigKey, true)) {
+      } else if (!readConfig(enabledConfigKey, true)) {
         continue;
       }
 
@@ -825,7 +825,7 @@ class KWinConfig implements IConfig {
         continue;
       }
       let validatedOrder = validateNumber(
-        KWIN.readConfig(orderConfigKey, idx + 1),
+        readConfig(orderConfigKey, idx + 1),
         1,
         12,
       );
@@ -877,7 +877,7 @@ class KWinConfig implements IConfig {
           continue;
         }
         let capacity = validateNumber(
-          KWIN.readConfig(capacityConfigKey, 99),
+          readConfig(capacityConfigKey, 99),
           0,
           99,
         );

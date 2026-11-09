@@ -37,7 +37,11 @@ function buildConfig(values = {}) {
     path.join(ROOT, 'src/driver/kwinconfig.ts'),
     'utf8',
   );
-  const transpiled = ts.transpileModule(`${definitions}\n${source}`, {
+  const reader = fs.readFileSync(
+    path.join(ROOT, 'src/driver/configreader.ts'),
+    'utf8',
+  );
+  const transpiled = ts.transpileModule(`${definitions}\n${reader}\n${source}`, {
     compilerOptions: { target: ts.ScriptTarget.ES2015 },
   }).outputText;
 
