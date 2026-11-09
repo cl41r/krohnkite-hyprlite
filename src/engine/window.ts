@@ -65,10 +65,10 @@ class WindowClass implements IWindowClass {
     return RectDelta.fromRects(this.geometry, this.actualGeometry);
   }
   public get minSize(): ISize {
-    return this._minSize;
+    return this.window.minSize;
   }
   public get maxSize(): ISize {
-    return this._maxSize;
+    return this.window.maxSize;
   }
   /**
    * The current state of the window.
@@ -200,8 +200,6 @@ class WindowClass implements IWindowClass {
   private internalState: WindowState;
   private shouldCommitFloat: boolean;
   private weightMap: { [key: string]: number };
-  private _minSize: ISize;
-  private _maxSize: ISize;
   private _dock: Dock | null;
   private _dockTemplate: Dock;
 
@@ -227,9 +225,6 @@ class WindowClass implements IWindowClass {
     this.weightMap = {};
     this._dock = null;
     this._dockTemplate = new Dock(DefaultDockCfg.instance);
-
-    this._minSize = window.minSize;
-    this._maxSize = window.maxSize;
   }
 
   public toString(): string {
