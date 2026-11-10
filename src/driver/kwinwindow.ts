@@ -124,16 +124,12 @@ class DriverWindow implements IDriverWindow {
       this.window.activities = [ksrf.activity];
   }
   public get minSize(): ISize {
-    return {
-      width: this.window.minSize.width,
-      height: this.window.minSize.height,
-    };
+    const size = this.window.minSize;
+    return { width: size.width, height: size.height };
   }
   public get maxSize(): ISize {
-    return {
-      width: this.window.maxSize.width,
-      height: this.window.maxSize.height,
-    };
+    const size = this.window.maxSize;
+    return { width: size.width, height: size.height };
   }
   public get srfTime() {
     if (this._srfTime.time === null) this._srfTime.time = getTime();
