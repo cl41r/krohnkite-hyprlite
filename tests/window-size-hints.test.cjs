@@ -15,7 +15,7 @@ const source = fs.readFileSync(
   path.join(__dirname, '../src/engine/window.ts'), 'utf8',
 );
 const compiled = ts.transpileModule(source, {
-  compilerOptions: { target: ts.ScriptTarget.ES2020 },
+  compilerOptions: { target: ts.ScriptTarget.ES2015 },
 }).outputText;
 
 // Instantiate the real WindowClass with a minimal driver stub.
