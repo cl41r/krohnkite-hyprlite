@@ -1676,10 +1676,20 @@ class KWinDriver implements IDriverContext {
         this.control.onSurfaceUpdate(this, "windowRemovedCB");
         return;
       }
-      const window = this.windowMap.get(client);
+      /* A destroyed wrapper reads its properties as undefined or throws, so
+       * mapping it back to its window can fail. The next arrange drops such a
+       * window instead (TilingEngine#pruneDeadWindows). */
+      let window: WindowClass | null = null;
+      try {
+        window = this.windowMap.get(client);
+      } catch (_) {
+        window = null;
+      }
       if (window) {
-        this.control.onWindowRemoved(this, window, "windowRemovedCB");
+        /* Drop the entry before the controller runs: onWindowRemoved arranges,
+         * and an exception there must not leave the window registered. */
         this.windowMap.remove(client);
+        this.control.onWindowRemoved(this, window, "windowRemovedCB");
       }
     });
     this._connect(this.workspace.activityRemoved, (id: string) => {

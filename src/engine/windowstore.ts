@@ -64,9 +64,36 @@ class WindowStore {
   public surfaceMaster(window: WindowClass): WindowClass | null {
     const id = window.surface.id;
     for (const win of this.list) {
+      /* A destroyed wrapper throws on every read; skip it instead of aborting
+       * the caller. pruneDead() removes it on the next arrange. */
+      if (!win.isAlive()) continue;
       if (win.surface.id === id) return win;
     }
     return null;
+  }
+
+  /**
+   * Drop windows whose driver wrapper is destroyed or unreadable.
+   *
+   * A destroyed wrapper reads its properties as undefined or throws, which
+   * aborts any pass that touches it. Normally its windowRemoved signal
+   * unmanages it first, but a removal that cannot reach this list would leave
+   * it poisoning every later pass until a reload. Sanitising before each pass
+   * bounds that to a single dropped pass.
+   *
+   * Returns the dropped windows so the engine can clean its own bookkeeping.
+   */
+  public pruneDead(): WindowClass[] {
+    const alive: WindowClass[] = [];
+    const dead: WindowClass[] = [];
+    for (const win of this.list) (win.isAlive() ? alive : dead).push(win);
+    if (dead.length === 0) return dead;
+
+    this.list = alive;
+    /* Reuse remove() so previous-master bookkeeping is cleaned the same way as
+     * for a normal removal. */
+    for (const window of dead) this.remove(window);
+    return dead;
   }
 
   /** Previous master of this surface, if still usable. */

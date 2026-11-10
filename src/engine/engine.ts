@@ -380,6 +380,10 @@ class TilingEngine {
     extraSurfaces: ISurface[],
   ) {
     this.arrangeProcessId = getRandomInt(1000000);
+    /* A wrapper destroyed around an arrange can survive in the list because its
+     * removal signal could not unmanage it. Drop such windows before anything
+     * below reads them. */
+    this.pruneDeadWindows();
     if (LOG?.isModuleOn(LogModules.arrangeScreen)) {
       LOG.send(
         LogModules.arrangeScreen,
@@ -1102,6 +1106,24 @@ class TilingEngine {
     this._overCapacityMinimized = this._overCapacityMinimized.filter(
       (win) => win !== window,
     );
+  }
+
+  /**
+   * Drop windows whose driver wrapper is gone.
+   *
+   * A destroyed wrapper reads its properties as undefined or throws, which
+   * aborts the whole arrange. Its windowRemoved signal normally unmanages it
+   * first; this bounds the damage to one pass if that did not happen (see
+   * WindowStore#pruneDead), so a single dead wrapper cannot keep a surface
+   * unmanaged until reload.
+   */
+  public pruneDeadWindows(): void {
+    for (const window of this.windows.pruneDead()) {
+      this.docks.remove(window);
+      this._overCapacityMinimized = this._overCapacityMinimized.filter(
+        (win) => win !== window,
+      );
+    }
   }
 
   /**

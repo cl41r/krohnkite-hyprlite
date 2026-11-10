@@ -364,17 +364,28 @@ class DriverWindow implements IDriverWindow {
     this.layerManaged = false;
     this.minimizedManaged = false;
   }
+  /* A destroyed KwinWindow wrapper reads its properties as undefined or throws
+   * instead of exposing deleted === true, so `!deleted` alone would let it
+   * through and the next read would abort the whole arrange. Treat such a
+   * window as gone, the same way isAlive() does. */
   public visible(srf: ISurface): boolean {
-    const ksrf = srf as KWinSurface;
-    return (
-      !this.window.deleted &&
-      !this.window.minimized &&
-      (this.window.onAllDesktops ||
-        this.window.desktops.indexOf(ksrf.vDesktop) !== -1) &&
-      (this.window.activities.length === 0 /* on all activities */ ||
-        this.window.activities.indexOf(ksrf.activity) !== -1) &&
-      this.resolvedOutput === ksrf.output
-    );
+    if (!this.isAlive()) return false;
+    try {
+      const ksrf = srf as KWinSurface;
+      return (
+        !this.window.deleted &&
+        !this.window.minimized &&
+        (this.window.onAllDesktops ||
+          this.window.desktops.indexOf(ksrf.vDesktop) !== -1) &&
+        (this.window.activities.length === 0 /* on all activities */ ||
+          this.window.activities.indexOf(ksrf.activity) !== -1) &&
+        this.resolvedOutput === ksrf.output
+      );
+    } catch (_) {
+      /* Some Qt versions throw on a destroyed wrapper's reads instead of
+       * returning undefined. */
+      return false;
+    }
   }
   public updateSrfTime(srfId: string): void {
     if (srfId !== this._srfTime.srfId) {
