@@ -141,7 +141,7 @@ You can install Kröhnkite in multiple ways.
 
 ### Using .kwinscript package file
 
-You can download `krohnkite-x.x.x.x.kwinscript` file, and install it through
+You can [download](https://codeberg.org/anametologin/Krohnkite/releases) `krohnkite-x.x.x.x.kwinscript` file, and install it through
 _System Settings_.
 
 1. Download the kwinscript file
