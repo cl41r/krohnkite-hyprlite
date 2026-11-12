@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 08:21+0300\n"
+"POT-Creation-Date: 2026-11-12 15:47+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1684,78 +1684,89 @@ msgstr ""
 
 #: KrohnkiteConfigForm%23331
 msgid ""
+"Keep a newly opened window invisible until the compositor has applied its "
+"tiled position. Prevents a window from being shown at the default position "
+"first, which is noticeable on slower systems."
+msgstr ""
+
+#: KrohnkiteConfigForm%23332
+msgid "Hide new windows until Krohnkite has placed them"
+msgstr ""
+
+#: KrohnkiteConfigForm%23333
+msgid ""
 "Draw a translucent rectangle at the dock slot a dragged window will occupy "
 "when the drag is over."
 msgstr ""
 
-#: KrohnkiteConfigForm%23332
+#: KrohnkiteConfigForm%23334
 msgid "Show a preview rectangle when dragging a window over a dock slot"
 msgstr ""
 
-#: KrohnkiteConfigForm%23333
+#: KrohnkiteConfigForm%23335
 msgid "Prevent windows from minimizing (experimental)"
 msgstr ""
 
-#: KrohnkiteConfigForm%23334
+#: KrohnkiteConfigForm%23336
 msgid "Prevent window from protruding from its screen"
 msgstr ""
 
-#: KrohnkiteConfigForm%23335
+#: KrohnkiteConfigForm%23337
 msgid ""
 "<html><head/><body><p>If enabled, all windows with property skipPager=true "
 "become floating. You can create KDE Window Rule and force  skipPager=true.</"
 "p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23336
+#: KrohnkiteConfigForm%23338
 msgid "Make the window float if its property: skipPager=true (HACK)"
 msgstr ""
 
-#: KrohnkiteConfigForm%23337
+#: KrohnkiteConfigForm%23339
 msgid "Log"
 msgstr ""
 
-#: KrohnkiteConfigForm%23338
+#: KrohnkiteConfigForm%23340
 msgid "Use this option to debug the script or submit detailed bug report."
 msgstr ""
 
-#: KrohnkiteConfigForm%23339
+#: KrohnkiteConfigForm%23341
 msgid "Logging"
 msgstr ""
 
-#: KrohnkiteConfigForm%23340
+#: KrohnkiteConfigForm%23342
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that "
 "Krohnkite indexes and manages</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23341
+#: KrohnkiteConfigForm%23343
 msgid "Added new windows"
 msgstr ""
 
-#: KrohnkiteConfigForm%23342
+#: KrohnkiteConfigForm%23344
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that "
 "Krohnkite does not manage for many reasons: service, dialog, etc.</span></p>"
 "</body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23343
+#: KrohnkiteConfigForm%23345
 msgid "Filtered new windows"
 msgstr ""
 
-#: KrohnkiteConfigForm%23344
+#: KrohnkiteConfigForm%23346
 msgid ""
 "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that "
 "Krohkite could manage if not for the filters in the configuration</span></p>"
 "</body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23345
+#: KrohnkiteConfigForm%23347
 msgid "Unmanaged new windows"
 msgstr ""
 
-#: KrohnkiteConfigForm%23346
+#: KrohnkiteConfigForm%23348
 msgid ""
 "<html><head/><body><h4 style=\" margin-top:12px; margin-bottom:12px; margin-"
 "left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span "
@@ -1776,11 +1787,11 @@ msgid ""
 "</body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23347
+#: KrohnkiteConfigForm%23349
 msgid "filter log modules popup tooltip <<<hover me>>>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23348
+#: KrohnkiteConfigForm%23350
 msgid ""
 "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-"
 "left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span "
@@ -1795,7 +1806,7 @@ msgid ""
 "8. surfaceChanged</span></p><p><br/></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23349
+#: KrohnkiteConfigForm%23351
 msgid ""
 "<html><head/><body><p><span style=\" font-size:11pt; font-weight:700;\">All "
 "other log modules</span></p><p><span style=\" font-size:11pt;\">1. shortcut</"
@@ -1806,15 +1817,15 @@ msgid ""
 "dbus</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23350
+#: KrohnkiteConfigForm%23352
 msgid "Workspace signals"
 msgstr ""
 
-#: KrohnkiteConfigForm%23351
+#: KrohnkiteConfigForm%23353
 msgid "Window signals     "
 msgstr ""
 
-#: KrohnkiteConfigForm%23352
+#: KrohnkiteConfigForm%23354
 msgid ""
 "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-"
 "left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span "
@@ -1831,11 +1842,11 @@ msgid ""
 "10. stackingOrderChanged</span></p></body></html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23353
+#: KrohnkiteConfigForm%23355
 msgid "Other                       "
 msgstr ""
 
-#: KrohnkiteConfigForm%23354
+#: KrohnkiteConfigForm%23356
 msgid ""
 "<html><head/><body><p><span style=\" font-size:11pt;\">Also, in addition to "
 "the fact that you can include only the modules you need, you can enable </"
@@ -1857,6 +1868,6 @@ msgid ""
 "html>"
 msgstr ""
 
-#: KrohnkiteConfigForm%23355
+#: KrohnkiteConfigForm%23357
 msgid "Filter"
 msgstr ""

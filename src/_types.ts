@@ -216,6 +216,7 @@ const ConfigVariables = {
   noTileBorder: "noTileBorder",
   optVKeyboardSupport: "optVKeyboardSupport",
   keepTilingOnDrag: "keepTilingOnDrag",
+  hideNewWindowsUntilTiled: "hideNewWindowsUntilTiled",
   dragPreview: "dragPreview",
   preventMinimize: "preventMinimize",
   preventProtrusion: "preventProtrusion",

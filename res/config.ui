@@ -6845,6 +6845,16 @@
         </widget>
        </item>
        <item>
+        <widget class="QCheckBox" name="kcfg_hideNewWindowsUntilTiled">
+         <property name="toolTip">
+          <string>Keep a newly opened window invisible until the compositor has applied its tiled position. Prevents a window from being shown at the default position first, which is noticeable on slower systems.</string>
+         </property>
+         <property name="text">
+          <string>Hide new windows until Krohnkite has placed them</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QCheckBox" name="kcfg_dragPreview">
          <property name="toolTip">
           <string>Draw a translucent rectangle at the dock slot a dragged window will occupy when the drag is over.</string>

@@ -156,6 +156,10 @@ class DriverWindow implements IDriverWindow {
   private keepBelowOriginal: boolean;
   private minimizedManaged: boolean;
   private minimizedOriginal: boolean;
+  /* A new window stays invisible until KWin has applied the tiled position;
+   * see hideUntilGeometryApplied(). */
+  private revealPending: boolean;
+  private opacityOriginal: number;
   /* The geometry last requested from KWin. Null before the first request, and
    * empty while KWin owns the size, so the next request counts as a resize. */
   private lastRequestedGeometry: Rect | null;
@@ -181,6 +185,8 @@ class DriverWindow implements IDriverWindow {
     this.keepBelowOriginal = window.keepBelow;
     this.minimizedManaged = false;
     this.minimizedOriginal = window.minimized;
+    this.revealPending = false;
+    this.opacityOriginal = 1;
     this.lastRequestedGeometry = null;
     this.floatConfig = this._getFloatConfig(window);
     this.isIgnoredByConfig =
@@ -343,6 +349,71 @@ class DriverWindow implements IDriverWindow {
     this.window.minimized = minimized;
   }
 
+  /**
+   * Hide a new window until KWin has applied the tiled geometry.
+   *
+   * A Wayland window is already mapped at the compositor's placement position
+   * when windowAdded arrives, while a size-changing geometry request takes
+   * effect only on the client's next commit. Keeping opacity at zero until
+   * then avoids showing the window at the placement position first, which is
+   * noticeable on slower systems.
+   */
+  public hideUntilGeometryApplied(): void {
+    if (this.revealPending || !this.isAlive()) return;
+    this.opacityOriginal = this.window.opacity;
+    this.revealPending = true;
+    this.window.opacity = 0;
+  }
+
+  public get isRevealPending(): boolean {
+    return this.revealPending;
+  }
+
+  /** Undo hideUntilGeometryApplied(); safe to call at any time. */
+  public reveal(): void {
+    if (!this.revealPending) return;
+    this.revealPending = false;
+    if (!this.isAlive()) return;
+    this.window.opacity = this.opacityOriginal;
+  }
+
+  /**
+   * Whether KWin has already applied the last geometry request.
+   *
+   * A pure move is applied immediately, but a move that comes with a size
+   * change waits until the client acknowledges the xdg configure and commits
+   * a new buffer. The client may legitimately settle on another size (it
+   * snaps to its own steps), so only the position has to match.
+   */
+  public isGeometryApplied(): boolean {
+    const requested = this.lastRequestedGeometry;
+    if (
+      requested === null ||
+      (requested.width === 0 && requested.height === 0)
+    )
+      return true;
+    try {
+      const frame = this.window.frameGeometry;
+      const applied =
+        Math.abs(frame.x - requested.x) < 1 &&
+        Math.abs(frame.y - requested.y) < 1;
+      LOG?.send(
+        LogModules.window,
+        "isGeometryApplied",
+        `id:${this.id}, requested:${requested}, frame:${frame.x},${frame.y} ${frame.width}x${frame.height}, applied:${applied}`,
+      );
+      return applied;
+    } catch (_) {
+      /* A destroyed wrapper must not keep a window hidden forever. */
+      LOG?.send(
+        LogModules.window,
+        "isGeometryApplied",
+        `id:${this.id}, destroyed wrapper`,
+      );
+      return false;
+    }
+  }
+
   /** Restore only window properties that this driver instance managed. */
   public dispose(): void {
     if (!this.window || this.window.deleted) return;
@@ -353,12 +424,14 @@ class DriverWindow implements IDriverWindow {
         this.window.keepBelow = this.keepBelowOriginal;
       }
       if (this.minimizedManaged) this.window.minimized = this.minimizedOriginal;
+      if (this.revealPending) this.window.opacity = this.opacityOriginal;
     } catch (_) {
       /* The KWin window may be destroyed while the runtime is reloading. */
     }
     this.noBorderManaged = false;
     this.layerManaged = false;
     this.minimizedManaged = false;
+    this.revealPending = false;
   }
   /* A destroyed KwinWindow wrapper reads its properties as undefined or throws
    * instead of exposing deleted === true, so `!deleted` alone would let it

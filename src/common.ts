@@ -142,6 +142,7 @@ interface IConfig {
   noTileBorder: boolean;
   optVKeyboardSupport: boolean;
   keepTilingOnDrag: boolean;
+  hideNewWindowsUntilTiled: boolean;
   dragPreview: boolean;
   preventMinimize: boolean;
   preventProtrusion: boolean;
@@ -188,6 +189,10 @@ interface IDriverWindow {
   visible(srf: ISurface): boolean;
   dispose(): void;
   setMinimizedByScript(minimized: boolean): void;
+  hideUntilGeometryApplied(): void;
+  readonly isRevealPending: boolean;
+  reveal(): void;
+  isGeometryApplied(): boolean;
   isAlive(): boolean;
 }
 

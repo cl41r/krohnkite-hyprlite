@@ -665,6 +665,11 @@
         <default>true</default>
     </entry>
 
+    <entry name="hideNewWindowsUntilTiled" type="Bool">
+        <label>Hide new windows until Krohnkite has placed them</label>
+        <default>false</default>
+    </entry>
+
     <entry name="dragPreview" type="Bool">
 	    <label>Show a preview rectangle when dragging a window over a dock slot</label>
         <default>true</default>

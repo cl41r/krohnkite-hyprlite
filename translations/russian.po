@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Krohnkite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-08 08:21+0300\n"
+"POT-Creation-Date: 2026-11-12 15:47+0300\n"
 "PO-Revision-Date: 2026-11-03 14:10+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1333,101 +1333,109 @@ msgid "Always preserve the tiling status of a window upon dragging"
 msgstr "Сохранять окно тайлинговым во время перетаскивания"
 
 #: KrohnkiteConfigForm%23331
+msgid "Keep a newly opened window invisible until the compositor has applied its tiled position. Prevents a window from being shown at the default position first, which is noticeable on slower systems."
+msgstr ""
+
+#: KrohnkiteConfigForm%23332
+msgid "Hide new windows until Krohnkite has placed them"
+msgstr ""
+
+#: KrohnkiteConfigForm%23333
 msgid "Draw a translucent rectangle at the dock slot a dragged window will occupy when the drag is over."
 msgstr "Рисовать полупрозрачный прямоугольник в слоте дока, который займёт перетаскиваемое окно после отпускания."
 
-#: KrohnkiteConfigForm%23332
+#: KrohnkiteConfigForm%23334
 msgid "Show a preview rectangle when dragging a window over a dock slot"
 msgstr "Показывать прямоугольник-предпросмотр при перетаскивании окна над слотом дока"
 
-#: KrohnkiteConfigForm%23333
+#: KrohnkiteConfigForm%23335
 msgid "Prevent windows from minimizing (experimental)"
 msgstr "Предотвращать сворачивание окон (экспериментально)"
 
-#: KrohnkiteConfigForm%23334
+#: KrohnkiteConfigForm%23336
 msgid "Prevent window from protruding from its screen"
 msgstr "Предотвращать выход окна за границы экрана"
 
-#: KrohnkiteConfigForm%23335
+#: KrohnkiteConfigForm%23337
 msgid "<html><head/><body><p>If enabled, all windows with property skipPager=true become floating. You can create KDE Window Rule and force  skipPager=true.</p></body></html>"
 msgstr "<html><head/><body><p>Если включено, все окна со свойством skipPager=true становятся плавающими. Можно создать правило окна KDE и принудительно задать skipPager=true.</p></body></html>"
 
-#: KrohnkiteConfigForm%23336
+#: KrohnkiteConfigForm%23338
 msgid "Make the window float if its property: skipPager=true (HACK)"
 msgstr "Делать окно плавающим, если его свойство: skipPager=true (HACK)"
 
-#: KrohnkiteConfigForm%23337
+#: KrohnkiteConfigForm%23339
 msgid "Log"
 msgstr "Лог"
 
-#: KrohnkiteConfigForm%23338
+#: KrohnkiteConfigForm%23340
 msgid "Use this option to debug the script or submit detailed bug report."
 msgstr "Используйте эту опцию для отладки скрипта или отправки подробного отчёта об ошибке."
 
-#: KrohnkiteConfigForm%23339
+#: KrohnkiteConfigForm%23341
 msgid "Logging"
 msgstr "Логирование"
 
-#: KrohnkiteConfigForm%23340
+#: KrohnkiteConfigForm%23342
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that Krohnkite indexes and manages</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">Логировать все окна, которые Krohnkite индексирует и которыми управляет</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23341
+#: KrohnkiteConfigForm%23343
 msgid "Added new windows"
 msgstr "Добавленные новые окна"
 
-#: KrohnkiteConfigForm%23342
+#: KrohnkiteConfigForm%23344
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that Krohnkite does not manage for many reasons: service, dialog, etc.</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">Логировать все окна, которыми Krohnkite не управляет по разным причинам: service, dialog и т.д.</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23343
+#: KrohnkiteConfigForm%23345
 msgid "Filtered new windows"
 msgstr "Отфильтрованные новые окна"
 
-#: KrohnkiteConfigForm%23344
+#: KrohnkiteConfigForm%23346
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that Krohkite could manage if not for the filters in the configuration</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">Логировать все окна, которыми Krohnkite мог бы управлять, если бы они не были отфильтрованы конфигурацией.</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23345
+#: KrohnkiteConfigForm%23347
 msgid "Unmanaged new windows"
 msgstr "Неуправляемые новые окна"
 
-#: KrohnkiteConfigForm%23346
+#: KrohnkiteConfigForm%23348
 msgid "<html><head/><body><h4 style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:medium; font-weight:700;\">Filtering log modules</span></h4><p>the group of the log modules checkbox enables the entire group of log modules at once and in order to include only certain modules there is a line-edit nearby. Examples:</p><ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">1,4-</span> - enable only the first and from the fourth to the last module</li><li style=\" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">!1,4-6</span> - the exclamation mark at the beginning turns on the exclude mode, so this line will enable all modules except 1 and from 4 to 6. <span style=\" font-family:'Hack';\">!</span> - the exclamation mark you can use only once in the beginning, to enable the exclude mode.</li></ul></body></html>"
 msgstr "<html><head/><body><h4 style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:medium; font-weight:700;\">Фильтрация лог-модулей</span></h4><p>Флажок группы лог-модулей включает всю группу сразу; чтобы включить только определённые модули, используйте поле ввода рядом. Примеры:</p><ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">1,4-</span> — включить только первый модуль и все модули с четвёртого до последнего</li><li style=\" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">!1,4-6</span> — восклицательный знак в начале включает режим исключения: эта строка включит все модули, кроме 1 и с 4 по 6. <span style=\" font-family:'Hack';\">!</span> — восклицательный знак можно использовать только один раз, в начале, чтобы включить режим исключения.</li></ul></body></html>"
 
-#: KrohnkiteConfigForm%23347
+#: KrohnkiteConfigForm%23349
 msgid "filter log modules popup tooltip <<<hover me>>>"
 msgstr "Подсказка фильтра лог-модулей <<<наведи на меня>>>"
 
-#: KrohnkiteConfigForm%23348
+#: KrohnkiteConfigForm%23350
 msgid "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">Workspace signals log modules</span></h5><p><span style=\" font-size:11pt;\">1. screensChanged</span></p><p><span style=\" font-size:11pt;\">2. virtualScreenGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. currentActivityChanged</span></p><p><span style=\" font-size:11pt;\">4. currentDesktopChanged</span></p><p><span style=\" font-size:11pt;\">5. windowAdded</span></p><p><span style=\" font-size:11pt;\">6. windowActivated</span></p><p><span style=\" font-size:11pt;\">7. windowRemoved</span></p><p><span style=\" font-size:11pt;\">8. surfaceChanged</span></p><p><br/></p></body></html>"
 msgstr "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">Лог-модули сигналов рабочего пространства</span></h5><p><span style=\" font-size:11pt;\">1. screensChanged</span></p><p><span style=\" font-size:11pt;\">2. virtualScreenGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. currentActivityChanged</span></p><p><span style=\" font-size:11pt;\">4. currentDesktopChanged</span></p><p><span style=\" font-size:11pt;\">5. windowAdded</span></p><p><span style=\" font-size:11pt;\">6. windowActivated</span></p><p><span style=\" font-size:11pt;\">7. windowRemoved</span></p><p><span style=\" font-size:11pt;\">8. surfaceChanged</span></p><p><br/></p></body></html>"
 
-#: KrohnkiteConfigForm%23349
+#: KrohnkiteConfigForm%23351
 msgid "<html><head/><body><p><span style=\" font-size:11pt; font-weight:700;\">All other log modules</span></p><p><span style=\" font-size:11pt;\">1. shortcut</span></p><p><span style=\" font-size:11pt;\">2. arrangeScreen</span></p><p><span style=\" font-size:11pt;\">3. printConfig</span></p><p><span style=\" font-size:11pt;\">4. setTimeout</span></p><p><span style=\" font-size:11pt;\">5. window</span></p><p><span style=\" font-size:11pt;\">6. dbus</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:11pt; font-weight:700;\">Все прочие лог-модули</span></p><p><span style=\" font-size:11pt;\">1. shortcut</span></p><p><span style=\" font-size:11pt;\">2. arrangeScreen</span></p><p><span style=\" font-size:11pt;\">3. printConfig</span></p><p><span style=\" font-size:11pt;\">4. setTimeout</span></p><p><span style=\" font-size:11pt;\">5. window</span></p><p><span style=\" font-size:11pt;\">6. dbus</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23350
+#: KrohnkiteConfigForm%23352
 msgid "Workspace signals"
 msgstr "Сигналы рабочего пространства"
 
-#: KrohnkiteConfigForm%23351
+#: KrohnkiteConfigForm%23353
 msgid "Window signals     "
 msgstr "Сигналы окна"
 
-#: KrohnkiteConfigForm%23352
+#: KrohnkiteConfigForm%23354
 msgid "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">Window signals log modules</span></h5><p><span style=\" font-size:11pt;\">1. activitiesChanged</span></p><p><span style=\" font-size:11pt;\">2. bufferGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. desktopsChanged</span></p><p><span style=\" font-size:11pt;\">4. fullScreenChanged</span></p><p><span style=\" font-size:11pt;\">5. interactiveMoveResizeStepped</span></p><p><span style=\" font-size:11pt;\">6. maximizedAboutToChange</span></p><p><span style=\" font-size:11pt;\">7. minimizedChanged</span></p><p><span style=\" font-size:11pt;\">8. moveResizedChanged</span></p><p><span style=\" font-size:11pt;\">9. outputChanged</span></p><p><span style=\" font-size:11pt;\">10. stackingOrderChanged</span></p></body></html>"
 msgstr "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">Лог-модули сигналов окна</span></h5><p><span style=\" font-size:11pt;\">1. activitiesChanged</span></p><p><span style=\" font-size:11pt;\">2. bufferGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. desktopsChanged</span></p><p><span style=\" font-size:11pt;\">4. fullScreenChanged</span></p><p><span style=\" font-size:11pt;\">5. interactiveMoveResizeStepped</span></p><p><span style=\" font-size:11pt;\">6. maximizedAboutToChange</span></p><p><span style=\" font-size:11pt;\">7. minimizedChanged</span></p><p><span style=\" font-size:11pt;\">8. moveResizedChanged</span></p><p><span style=\" font-size:11pt;\">9. outputChanged</span></p><p><span style=\" font-size:11pt;\">10. stackingOrderChanged</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23353
+#: KrohnkiteConfigForm%23355
 msgid "Other                       "
 msgstr "Другие                       "
 
-#: KrohnkiteConfigForm%23354
+#: KrohnkiteConfigForm%23356
 msgid "<html><head/><body><p><span style=\" font-size:11pt;\">Also, in addition to the fact that you can include only the modules you need, you can enable </span><span style=\" font-family:'Hack'; font-size:11pt;\">Filter</span><span style=\" font-size:11pt;\"> checkbox and use other filters in filter line edit:</span></p><p><span style=\" font-size:11pt;\">- </span><span style=\" font-size:11pt; font-weight:700;\">winclass</span></p><p><span style=\" font-size:11pt;\">Examples:</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">winclass=[konsole]</span><span style=\" font-size:11pt; font-weight:700;\"/><span style=\" font-size:11pt;\">- some modules may be filtered by a window class, so this logs modules will show only windows with class that contains </span><span style=\" font-family:'Hack'; font-size:11pt;\">konsole</span><span style=\" font-size:11pt;\"> word.</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">!winclass=org.kde.elisa:org.kde.ruler</span><span style=\" font-size:11pt;\"> -Exclude Elisa and Kruler from log output</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:11pt;\">Помимо выбора только нужных модулей, можно включить </span><span style=\" font-family:'Hack'; font-size:11pt;\">Фильтр</span><span style=\" font-size:11pt;\"> и использовать дополнительные фильтры в строке фильтра:</span></p><p><span style=\" font-size:11pt;\">- </span><span style=\" font-size:11pt; font-weight:700;\">winclass</span></p><p><span style=\" font-size:11pt;\">Примеры:</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">winclass=[konsole]</span><span style=\" font-size:11pt; font-weight:700;\"/><span style=\" font-size:11pt;\"> — некоторые модули можно отфильтровать по классу окна; тогда лог-модули будут показывать только окна, класс которых содержит слово </span><span style=\" font-family:'Hack'; font-size:11pt;\">konsole</span><span style=\" font-size:11pt;\">.</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">!winclass=org.kde.elisa:org.kde.ruler</span><span style=\" font-size:11pt;\"> — исключить Elisa и Kruler из вывода лога</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23355
+#: KrohnkiteConfigForm%23357
 msgid "Filter"
 msgstr "Фильтр"

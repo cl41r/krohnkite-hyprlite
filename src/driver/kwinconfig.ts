@@ -260,6 +260,7 @@ class KWinConfig implements IConfig {
   public noTileBorder: boolean;
   public optVKeyboardSupport: boolean;
   public keepTilingOnDrag: boolean;
+  public hideNewWindowsUntilTiled: boolean;
   public dragPreview: boolean;
   public preventMinimize: boolean;
   public preventProtrusion: boolean;
@@ -687,6 +688,10 @@ class KWinConfig implements IConfig {
     this.optVKeyboardSupport = readConfig("optVKeyboardSupport", false);
 
     this.keepTilingOnDrag = readConfig("keepTilingOnDrag", true);
+    this.hideNewWindowsUntilTiled = readConfig(
+      "hideNewWindowsUntilTiled",
+      false,
+    );
     this.dragPreview = readConfig("dragPreview", true);
     this.preventMinimize = readConfig("preventMinimize", false);
     if (this.preventMinimize && this.monocleMinimizeRest) {

@@ -254,6 +254,7 @@ class KWinDriver implements IDriverContext {
   private addWindow(
     client: KwinWindow,
     arrange: boolean = true,
+    hideForStart: boolean = false,
   ): WindowClass | null {
     if (client.dock) {
       // Docks reserve screen space but aren't tiled. Handle that reservation
@@ -270,6 +271,17 @@ class KWinDriver implements IDriverContext {
       client.width * client.height > 10
     ) {
       const window = this.windowMap.add(client);
+      /* Hide before the first arrange: KWin has already mapped the window at
+       * its placement position, and the tiled position is applied only after
+       * the client acknowledges the configure. */
+      if (hideForStart) {
+        window.window.hideUntilGeometryApplied();
+        LOG?.send(
+          LogModules.newWindowAdded,
+          "newWindowHidden",
+          `window: caption:${client.caption} internalID:${client.internalId}`,
+        );
+      }
       /* Record focus before arranging: a new active window must be a valid
        * "last focused" candidate for the overcapacity selection that runs
        * inside onWindowAdded(), otherwise its focusTime is still 0. */
@@ -281,6 +293,7 @@ class KWinDriver implements IDriverContext {
       }
       if (arrange) this.control.onWindowAdded(this, window, "windowAdded");
       else this.engine.manage(window);
+      if (hideForStart) this._revealIfGeometryApplied(window);
       if (window.state !== WindowState.Unmanaged) {
         this._bindWindowEvents(window, client);
         LOG?.send(LogModules.newWindowAdded, "", debugWin(client), {
@@ -288,6 +301,7 @@ class KWinDriver implements IDriverContext {
         });
         return window;
       } else {
+        window.window.reveal();
         this.windowMap.remove(client);
         LOG?.send(LogModules.newWindowUnmanaged, "", debugWin(client), {
           winClass: [`${client.resourceClass}`],
@@ -299,6 +313,42 @@ class KWinDriver implements IDriverContext {
       });
     }
     return null;
+  }
+  /**
+   * Show a new window once KWin has applied its tiled position.
+   *
+   * A pure move is applied immediately, so the check right after the first
+   * arrange covers floating windows and any window that keeps its position.
+   * A size-changing request is applied only when the client acknowledges the
+   * xdg configure and commits; the frameGeometryChanged handler in
+   * _bindWindowEvents picks that up. The timeout is a safety net for clients
+   * that never commit, so a window cannot stay invisible forever.
+   */
+  private _revealIfGeometryApplied(window: WindowClass): void {
+    if (!window.window.isRevealPending) return;
+    const caption = window.window.windowCaption;
+    if (window.window.isGeometryApplied()) {
+      LOG?.send(
+        LogModules.newWindowAdded,
+        "newWindowRevealed",
+        `window: caption:${caption}`,
+      );
+      window.window.reveal();
+      return;
+    }
+    LOG?.send(
+      LogModules.newWindowAdded,
+      "newWindowRevealPending",
+      `window: caption:${caption} waiting for the client commit`,
+    );
+    this.setTimeout(() => {
+      LOG?.send(
+        LogModules.newWindowAdded,
+        "newWindowRevealTimeout",
+        `window: caption:${caption}`,
+      );
+      window.window.reveal();
+    }, KWinDriver.NEW_WINDOW_REVEAL_TIMEOUT_MS);
   }
   private manageDock(client: KwinWindow, arrange: boolean = true): void {
     const placementArea = () =>
@@ -1639,7 +1689,11 @@ class KWinDriver implements IDriverContext {
         `window: caption:${client.caption} internalID:${client.internalId}`,
         { winClass: [`${client.resourceClass}`] },
       );
-      const window = this.addWindow(client);
+      const window = this.addWindow(
+        client,
+        true,
+        CONFIG.hideNewWindowsUntilTiled,
+      );
       if (client.active && window !== null) {
         this.control.onWindowFocused(this, window);
         /* A new window takes focus without any Krohnkite shortcut. */
@@ -1721,6 +1775,9 @@ class KWinDriver implements IDriverContext {
    * treated as its aftermath (drop re-tile, final snap), not a reason to warp
    * the pointer away from where the user just released it. */
   private static readonly INTERACTIVE_POINTER_GRACE_MS = 500;
+  /* Upper bound for a new window to become visible when its show depends on
+   * the client acknowledging the configure; see _revealIfGeometryApplied(). */
+  private static readonly NEW_WINDOW_REVEAL_TIMEOUT_MS = 500;
   /* Delay between the settled layout and the move. The move goes through DBus
    * and runs after the layout pass has returned either way; the delay only
    * covers the window server applying the new geometry. */
@@ -1810,6 +1867,21 @@ class KWinDriver implements IDriverContext {
         "activitiesChangedCB",
         "activity=" + client.activities.join(","),
       );
+    });
+    this._connect(client.frameGeometryChanged, () => {
+      if (!client || client.deleted) return;
+      /* KWin applies a size-changing geometry request only when the client
+       * commits after acknowledging the xdg configure. A new window stays
+       * hidden until the first applied frame geometry; the exact position is
+       * not compared, because a client-snapped size shifts the gravity-based
+       * result by a few pixels. */
+      if (!window.window.isRevealPending) return;
+      LOG?.send(
+        LogModules.newWindowAdded,
+        "newWindowRevealed",
+        `window: caption:${client.caption} internalID:${client.internalId}`,
+      );
+      window.window.reveal();
     });
     this._connect(client.bufferGeometryChanged, () => {
       if (!client || client.deleted) return;
