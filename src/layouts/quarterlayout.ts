@@ -20,12 +20,14 @@ class QuarterLayout implements ILayout {
   private rhsplit: number;
   private vsplit: number;
   private prevTileCount: number; // Track the last number of tiles
+  private dragState: ListLayoutDrag;
 
   public constructor() {
     this.lhsplit = 0.5;
     this.rhsplit = 0.5;
     this.vsplit = 0.5;
     this.prevTileCount = 0;
+    this.dragState = new ListLayoutDrag(true);
   }
 
   // Resets the splits to their default values.
@@ -121,6 +123,7 @@ class QuarterLayout implements ILayout {
 
     if (tileables.length === 1) {
       tileables[0].geometry = area;
+      this.dragState.record(tileables.slice(0, 4));
       return;
     }
 
@@ -143,6 +146,7 @@ class QuarterLayout implements ILayout {
         rightWidth,
         area.height
       ).gap(gap2, 0, 0, 0);
+      this.dragState.record(tileables.slice(0, 4));
       return;
     }
 
@@ -168,6 +172,7 @@ class QuarterLayout implements ILayout {
         rightWidth,
         rightBottomHeight
       ).gap(gap2, 0, gap2, 0);
+      this.dragState.record(tileables.slice(0, 4));
       return;
     }
 
@@ -200,6 +205,13 @@ class QuarterLayout implements ILayout {
         leftBottomHeight
       ).gap(0, gap2, gap2, 0);
     }
+
+    this.dragState.record(tileables.slice(0, 4));
+  }
+
+  /** Swap the dragged window with the quarter under the pointer. */
+  public drag(ctx: EngineContext, dragAction: DragAction): void {
+    this.dragState.drag(ctx, dragAction);
   }
 
   public toString(): string {
