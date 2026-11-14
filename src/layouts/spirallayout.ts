@@ -19,6 +19,7 @@ class SpiralLayout implements ILayout {
 
   private depth: number;
   private parts: SpiralLayoutPart;
+  private dragState: ListLayoutDrag;
 
   constructor(capacity?: number | null) {
     this.capacity = capacity !== undefined ? capacity : null;
@@ -28,6 +29,7 @@ class SpiralLayout implements ILayout {
       new FillLayoutPart()
     );
     this.parts.angle = 0;
+    this.dragState = new ListLayoutDrag();
   }
 
   public adjust(
@@ -53,6 +55,12 @@ class SpiralLayout implements ILayout {
     this.parts.apply(area, tileables, gap).forEach((geometry, i) => {
       tileables[i].geometry = geometry;
     });
+    this.dragState.record(tileables);
+  }
+
+  /** Reorder the tile list while a tiled window is dragged. */
+  public drag(ctx: EngineContext, dragAction: DragAction): void {
+    this.dragState.drag(ctx, dragAction);
   }
 
   //handleShortcut?(ctx: EngineContext, input: KrohnkiteAction, data?: any): boolean;
