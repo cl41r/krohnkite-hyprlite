@@ -22,6 +22,7 @@ class TileLayout implements ILayout {
   >;
 
   private master: WindowClass | null = null;
+  private dragState: ListLayoutDrag;
 
   private get numMaster(): number {
     return this.parts.inner.primarySize;
@@ -61,6 +62,11 @@ class TileLayout implements ILayout {
         break;
       }
     }
+    this.dragState = new ListLayoutDrag(
+      false,
+      (index, targetIndex) =>
+        (index < this.numMaster) === (targetIndex < this.numMaster),
+    );
   }
 
   public adjust(
@@ -98,9 +104,16 @@ class TileLayout implements ILayout {
 
     tileables.forEach((tileable) => (tileable.state = WindowState.Tiled));
 
-    this.parts.apply(area, tileables, gap).forEach((geometry, i) => {
+    const geometries = this.parts.apply(area, tileables, gap);
+    geometries.forEach((geometry, i) => {
       tileables[i].geometry = geometry;
     });
+    this.dragState.record(tileables);
+  }
+
+  /** Reorder the tile list while a tiled window is dragged. */
+  public drag(ctx: EngineContext, dragAction: DragAction): void {
+    this.dragState.drag(ctx, dragAction);
   }
 
   public clone(): ILayout {

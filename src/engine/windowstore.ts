@@ -55,6 +55,32 @@ class WindowStore {
     this.list.splice(after ? destIdx + 1 : destIdx, 0, ...removed);
   }
 
+  /**
+   * Arrange the given windows in the listed order, using the slots they
+   * currently occupy. Windows of other surfaces keep their slots.
+   *
+   * Returns false when the order is stale, e.g. a window has been closed
+   * since the order was captured.
+   */
+  public reorder(order: string[]): boolean {
+    const wanted = new Set(order);
+    const windows: WindowClass[] = [];
+    for (const id of order) {
+      const window = this.getWindowById(id);
+      if (window === null) return false;
+      windows.push(window);
+    }
+
+    const slots: number[] = [];
+    for (let i = 0; i < this.list.length; i++) {
+      if (wanted.has(this.list[i].id)) slots.push(i);
+    }
+    if (slots.length !== windows.length) return false;
+
+    slots.forEach((slot, i) => (this.list[slot] = windows[i]));
+    return true;
+  }
+
   public getWindowById(id: string): WindowClass | null {
     let idx = this.list.map((w) => w.id).indexOf(id);
     return idx < 0 ? null : this.list[idx];

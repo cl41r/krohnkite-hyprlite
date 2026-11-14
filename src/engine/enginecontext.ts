@@ -60,6 +60,19 @@ class EngineContext {
     if (target === null) return;
     this.engine.windows.moveNew(window, target, after);
   }
+
+  /** Exchange two windows in the window-store list. */
+  public swapWindows(first: WindowClass, second: WindowClass): void {
+    this.engine.windows.swap(first, second);
+  }
+
+  /**
+   * Put the given windows back into the slots they occupied before the drag.
+   * Returns false when the order is no longer valid.
+   */
+  public reorderWindows(order: string[]): boolean {
+    return this.engine.windows.reorder(order);
+  }
   public getWindowById(id: string): WindowClass | null {
     return this.engine.windows.getWindowById(id);
   }
