@@ -19,11 +19,13 @@ class ThreeColumnLayout implements ILayout {
 
   private masterRatio: number;
   private masterSize: number;
+  private dragState: ListLayoutDrag;
 
   constructor(capacity?: number | null) {
     this.capacity = capacity !== undefined ? capacity : null;
     this.masterRatio = 0.6;
     this.masterSize = 1;
+    this.dragState = new ListLayoutDrag(true);
   }
 
   public adjust(
@@ -216,6 +218,13 @@ class ThreeColumnLayout implements ILayout {
         ).forEach((tileArea, i) => (groupTiles[i].geometry = tileArea));
       });
     }
+
+    this.dragState.record(tiles);
+  }
+
+  /** Reorder the tile list while a tiled window is dragged. */
+  public drag(ctx: EngineContext, dragAction: DragAction): void {
+    this.dragState.drag(ctx, dragAction);
   }
 
   public clone(): ILayout {
