@@ -17,12 +17,14 @@ class StackedLayout implements ILayout {
   private parts: RotateLayoutPart<
     HalfSplitLayoutPart<StackLayoutPart, StackLayoutPart>
   >;
+  private dragState: ListLayoutDrag;
 
   constructor(capacity?: number | null) {
     this.capacity = capacity !== undefined ? capacity : null;
     this.parts = new RotateLayoutPart(
       new HalfSplitLayoutPart(new StackLayoutPart(), new StackLayoutPart()),
     );
+    this.dragState = new ListLayoutDrag(true);
   }
 
   public adjust(
@@ -50,6 +52,12 @@ class StackedLayout implements ILayout {
     this.parts.apply(area, tileables, gap).forEach((geometry, i) => {
       tileables[i].geometry = geometry;
     });
+    this.dragState.record(tileables);
+  }
+
+  /** Swap the dragged window with the one under the pointer. */
+  public drag(ctx: EngineContext, dragAction: DragAction): void {
+    this.dragState.drag(ctx, dragAction);
   }
 
   public clone(): ILayout {
