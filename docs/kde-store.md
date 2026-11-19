@@ -36,7 +36,7 @@ Kröhnkite is inspired by **dwm** from the suckless community and aims to stay s
 - Surface capacity: limit how many windows a layout or a custom surface can hold; extra windows are minimized (default) or floated, and can be moved to other screens or virtual desktops
 - Docks: stack several windows on the same screen side, insert, swap and reorder them
 - Floating windows with configurable size, placement and move/resize step
-- Optional pointer following: move the cursor to the focused window or screen centre on focus or resize
+- Optional pointer following: move the cursor to the focused window or screen centre on focus, on resize, or when a window opens or closes
 - Shortcut sequences: bind any action to a key sequence and override actions in register (meta) mode
 
 **Fit and finish**
