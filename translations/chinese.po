@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Krohnkite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 15:47+0300\n"
+"POT-Creation-Date: 2026-11-19 14:24+0300\n"
 "PO-Revision-Date: 2026-11-03 14:10+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -873,569 +873,577 @@ msgid "Move pointer to window/screen center on focus"
 msgstr "聚焦时将指针移到窗口/屏幕中心"
 
 #: KrohnkiteConfigForm%23216
-msgid "Move the pointer only when focus changes through a Krohnkite shortcut, never when a window gets focus some other way (mouse, newly opened window)"
-msgstr "仅当通过 Krohnkite 快捷键改变焦点时移动指针，窗口以其他方式获得焦点（鼠标、新打开的窗口）时不移动"
+msgid "Move the pointer only when focus changes through a Krohnkite shortcut, never when a new window takes focus on its own"
+msgstr ""
 
 #: KrohnkiteConfigForm%23217
 msgid "Only on Krohnkite shortcuts"
 msgstr "仅限 Krohnkite 快捷键"
 
 #: KrohnkiteConfigForm%23218
-msgid "Move mouse cursor to the center of the focused window whenever its size changes (tiling, shortcuts, new windows). Moving or resizing a window with the mouse never moves the pointer."
-msgstr "每当活动窗口尺寸变化（平铺、快捷键、新窗口）时，将鼠标指针移到活动窗口中心。用鼠标移动或调整窗口大小时从不移动指针。"
+msgid "Move mouse cursor to the center of the focused window whenever its size changes (tiling, shortcuts). Moving or resizing a window with the mouse never moves the pointer."
+msgstr ""
 
 #: KrohnkiteConfigForm%23219
-msgid "Move pointer to focused window center on resize"
-msgstr "调整大小时将指针移到活动窗口中心"
+msgid "Also when the focused window is resized"
+msgstr ""
 
 #: KrohnkiteConfigForm%23220
+msgid "Move mouse cursor to the center of a window that opens, or of the newly focused window when one closes. Only matters while \"Only on Krohnkite shortcuts\" is checked."
+msgstr ""
+
+#: KrohnkiteConfigForm%23221
+msgid "Also when a window opens or closes"
+msgstr ""
+
+#: KrohnkiteConfigForm%23222
 msgid "Position of the New Window"
 msgstr "新窗口位置"
 
-#: KrohnkiteConfigForm%23221
+#: KrohnkiteConfigForm%23223
 msgid "Last"
 msgstr "最后一个"
 
-#: KrohnkiteConfigForm%23222
+#: KrohnkiteConfigForm%23224
 msgid "Rules"
 msgstr "规则"
 
-#: KrohnkiteConfigForm%23223
+#: KrohnkiteConfigForm%23225
 msgid "Ignore Windows"
 msgstr "忽略窗口"
 
-#: KrohnkiteConfigForm%23224
+#: KrohnkiteConfigForm%23226
 msgid "By Title"
 msgstr "通过标题"
 
-#: KrohnkiteConfigForm%23225
+#: KrohnkiteConfigForm%23227
 msgid "By Class"
 msgstr "通过类型"
 
-#: KrohnkiteConfigForm%23226
+#: KrohnkiteConfigForm%23228
 msgid "Comma-separated list of window classes. Matching windows will not be tiled. These classes are always ignored: krunner, yakuake, spectacle, kded5, xwaylandvideobridge, plasmashell, ksplashqml, org.kde.plasmashell, org.kde.polkit-kde-authentication-agent-1, org.kde.kruler, kruler, kwin_wayland, ksmserver-logout-greeter, org.krohnkite.configurator"
 msgstr "逗号分隔的窗口类列表。匹配的窗口将不会被平铺。以下类始终被忽略：krunner, yakuake, spectacle, kded5, xwaylandvideobridge, plasmashell, ksplashqml, org.kde.plasmashell, org.kde.polkit-kde-authentication-agent-1, org.kde.kruler, kruler, kwin_wayland, ksmserver-logout-greeter, org.krohnkite.configurator"
 
-#: KrohnkiteConfigForm%23227
+#: KrohnkiteConfigForm%23229
 msgid "Comma-separated list of keywords(or substrings). Any windows with matching title will not be tiled."
 msgstr "逗号分隔的关键词（或子串）列表。标题匹配的窗口将不会被平铺。"
 
-#: KrohnkiteConfigForm%23228
+#: KrohnkiteConfigForm%23230
 msgid "By Role"
 msgstr "通过角色"
 
-#: KrohnkiteConfigForm%23229
+#: KrohnkiteConfigForm%23231
 msgid "Also match resource name"
 msgstr "同时匹配资源名"
 
-#: KrohnkiteConfigForm%23230
+#: KrohnkiteConfigForm%23232
 msgid "Also match the resource name in class rules, both for ignoring and for floating windows: the WM_CLASS instance name on X11, or the executable file name on Wayland. On Wayland every window of an application shares the executable name, so an entry such as \"kitty\" matches all kitty windows even when its class (app id) is changed with --class."
 msgstr "在类规则（忽略和浮动窗口）中同时匹配资源名：X11 下为 WM_CLASS 实例名，Wayland 下为可执行文件名。在 Wayland 中，同一应用的所有窗口共享同一个可执行文件名，因此像 \"kitty\" 这样的条目会匹配所有 kitty 窗口，即使通过 --class 更改了其类（app id）。"
 
-#: KrohnkiteConfigForm%23231
+#: KrohnkiteConfigForm%23233
 msgid "Disable Tiling"
 msgstr "禁用平铺"
 
-#: KrohnkiteConfigForm%23232
+#: KrohnkiteConfigForm%23234
 msgid "<html><head/><body><p>Comma-separated list of activity IDs. See Readme or Issue #125 to know IDs. Windows in corresponding activities will not be tiled.</p></body></html>"
 msgstr "<html><head/><body><p>逗号分隔的活动 ID 列表。参见 README 或 Issue #125 以了解 ID。对应活动中的窗口将不会被平铺。</p></body></html>"
 
-#: KrohnkiteConfigForm%23233
+#: KrohnkiteConfigForm%23235
 msgid "On Activity (activityId)"
 msgstr "在活动上（活动ID）"
 
-#: KrohnkiteConfigForm%23234
+#: KrohnkiteConfigForm%23236
 msgid "On Screen (name)"
 msgstr "在屏幕上（屏幕名称）"
 
-#: KrohnkiteConfigForm%23235
+#: KrohnkiteConfigForm%23237
 msgid "Comma-separated list of screen names. Windows in corresponding screens will not be tiled."
 msgstr "通过逗号分隔屏幕名称列表。对应屏幕中的窗口将不会被平铺。"
 
-#: KrohnkiteConfigForm%23236
+#: KrohnkiteConfigForm%23238
 msgid "On Virtual Desktop"
 msgstr "在虚拟桌面上"
 
-#: KrohnkiteConfigForm%23237
+#: KrohnkiteConfigForm%23239
 msgid "Comma-separated list of Virtual Desktops names. Windows corresponding to these will not be tiled."
 msgstr "通过逗号分隔虚拟桌面名称列表。对应虚拟桌面中的窗口将不会被平铺。"
 
-#: KrohnkiteConfigForm%23238
+#: KrohnkiteConfigForm%23240
 msgid "Always, except by class"
 msgstr "始终，但按类排除"
 
-#: KrohnkiteConfigForm%23239
+#: KrohnkiteConfigForm%23241
 msgid "Comma-separated list of window classes. Matching windows will become tiled automatically."
 msgstr "通过逗号分隔窗口类型列表。匹配窗口将自动平铺。"
 
-#: KrohnkiteConfigForm%23240
+#: KrohnkiteConfigForm%23242
 msgid "Screen default layout"
 msgstr "屏幕默认布局"
 
-#: KrohnkiteConfigForm%23241
+#: KrohnkiteConfigForm%23243
 msgid "<html><head/><body><p>Comma-separated list OutputName:LayoutName. 'Layout' word can be omit. </p><p>2 monitors example: HDMI-A-1:spread,DP-2:tile</p><p>Example with desktop name: HDMI-A-1:Desktop 1:1,HDMI-A-1:Desktop 2:columns</p></body></html>"
 msgstr "<html><head/><body><p>逗号分隔列表 OutputName:LayoutName。可省略“Layout”一词。 </p><p>双显示器示例：HDMI-A-1:spread,DP-2:tile</p><p>带桌面名称的示例：HDMI-A-1:Desktop 1:1,HDMI-A-1:Desktop 2:columns</p></body></html>"
 
-#: KrohnkiteConfigForm%23242
+#: KrohnkiteConfigForm%23244
 msgid "OutputName:LayoutName,..."
 msgstr "OutputName:LayoutName,..."
 
-#: KrohnkiteConfigForm%23243
+#: KrohnkiteConfigForm%23245
 msgid "Default floating windows settings"
 msgstr "默认浮动窗口设置"
 
-#: KrohnkiteConfigForm%23244
+#: KrohnkiteConfigForm%23246
 msgid "Height"
 msgstr "高度"
 
-#: KrohnkiteConfigForm%23245
+#: KrohnkiteConfigForm%23247
 msgid "<html><head/><body><p>Percentage of the range from the top of the screen to the window placed in the center of the screen.Determines the randomization spread.</p></body></html>"
 msgstr "<html><head/><body><p>从屏幕顶部到居中放置窗口的百分比范围。决定随机分布范围。</p></body></html>"
 
-#: KrohnkiteConfigForm%23246
+#: KrohnkiteConfigForm%23248
 msgid "Width "
 msgstr "宽度"
 
-#: KrohnkiteConfigForm%23247
+#: KrohnkiteConfigForm%23249
 msgid "<html><head/><body><p>The initial width of a floating window in percent of the screen width.</p></body></html>"
 msgstr "<html><head/><body><p>浮动窗口的初始宽度，占屏幕宽度的百分比。</p></body></html>"
 
-#: KrohnkiteConfigForm%23248
+#: KrohnkiteConfigForm%23250
 msgid "Randomize initial position "
 msgstr "随机初始位置"
 
-#: KrohnkiteConfigForm%23249
+#: KrohnkiteConfigForm%23251
 msgid "<html><head/><body><p>The initial height of a floating window in percent of the screen height.</p></body></html>"
 msgstr "<html><head/><body><p>浮动窗口的初始高度，占屏幕高度的百分比。</p></body></html>"
 
-#: KrohnkiteConfigForm%23250
+#: KrohnkiteConfigForm%23252
 msgid "Override native float size"
 msgstr "覆盖原生浮动窗口尺寸"
 
-#: KrohnkiteConfigForm%23251
+#: KrohnkiteConfigForm%23253
 msgid "Float window resize step"
 msgstr "浮动窗口调整步长"
 
-#: KrohnkiteConfigForm%23252
+#: KrohnkiteConfigForm%23254
 msgid "<html><head/><body><p>Percentage of the range from the left border of the screen to the window placed in the center of the screen.Determines the randomization spread.</p></body></html>"
 msgstr "<html><head/><body><p>从屏幕左侧到居中放置窗口的百分比范围。决定随机分布范围。</p></body></html>"
 
-#: KrohnkiteConfigForm%23253
+#: KrohnkiteConfigForm%23255
 msgid "<html><head/><body><p>What percentage of the screen width will the floating window expand or contract by each time the keyboard shortcut is pressed?</p></body></html>"
 msgstr "<html><head/><body><p>每次按下快捷键时，浮动窗口将按屏幕宽度的百分之多少扩展或收缩？</p></body></html>"
 
-#: KrohnkiteConfigForm%23254
+#: KrohnkiteConfigForm%23256
 msgid "<html><head/><body><p>What percentage of the screen height will the floating window expand or contract by each time the keyboard shortcut is pressed?</p></body></html>"
 msgstr "<html><head/><body><p>每次按下快捷键时，浮动窗口将按屏幕高度的百分之多少扩展或收缩？</p></body></html>"
 
-#: KrohnkiteConfigForm%23255
+#: KrohnkiteConfigForm%23257
 msgid "This is mainly for debugging purpose, but can also be used to meet some specific requirements."
 msgstr "这主要用于调试目的，但也可用于满足某些特定需求。"
 
-#: KrohnkiteConfigForm%23256
+#: KrohnkiteConfigForm%23258
 msgid "by default all new windows become floating"
 msgstr "默认情况下所有新窗口都会变为浮动"
 
-#: KrohnkiteConfigForm%23257
+#: KrohnkiteConfigForm%23259
 msgid "Float utility windows(applies to window type Dialog, Splash, Utility)"
 msgstr "浮动工具窗口（适用于 Dialog、Splash、Utility 类型）"
 
-#: KrohnkiteConfigForm%23258
+#: KrohnkiteConfigForm%23260
 msgid "Override default floating window settings"
 msgstr "覆盖默认浮动窗口设置"
 
-#: KrohnkiteConfigForm%23259
+#: KrohnkiteConfigForm%23261
 msgid "<html><head/><body><p><span style=\" font-size:10pt;\">One rule per line. Format:</span></p><p><span style=\" font-size:10pt; font-weight:700;\">&lt;ClassName&gt;[,&lt;ClassName&gt;...][:&lt;Title&gt;]:&lt;param&gt;=&lt;value&gt;[,&lt;param&gt;=&lt;value&gt;...]</span></p><p><span style=\" font-size:10pt;\">Wrap title in [brackets] for substring match, e.g. [Firefox] matches &quot;Mozilla Firefox&quot;.</span></p><p><span style=\" font-size:10pt;\">Without brackets the title is matched exactly.<br/></span></p><p><span style=\" font-size:10pt;\">Class names match the window class (app id on Wayland). Resource names are matched only when <i>Also match resource name</i> is enabled in the Rules tab.<br/></span></p><p><span style=\" font-size:10pt;\">Examples:</span></p><p><span style=\" font-size:10pt;\">Make Krohnkite settings float:</span></p><p><span style=\" font-size:10pt; font-weight:700;\">systemsettings:Configure — System Settings:auto=1</span></p><p><span style=\" font-size:10pt;\">Windows with windowClass </span><span style=\" font-size:10pt; font-weight:700;\">konsole,kate </span><span style=\" font-size:10pt;\">will always be floating with init size width/height=60% of init screen and with left indent 120 pixel and top indent 10% of init screen height. </span></p><p><span style=\" font-size:10pt; font-weight:700;\">konsole,kate:width=60,height=60,li=120px,ti=10%</span></p><p><span style=\" font-size:10pt;\">Windows with windowClass 'firefox' and title contain 'Firefox' word will have width: 60%,height: native and will float when open by could be tile later.</span></p><p><span style=\" font-size:10pt; font-weight:700;\">firefox:[Firefox]:w=60,f=false,auto=true</span></p><p><span style=\" font-size:10pt;\">window with any class and 'gimp' title will have shoudFloat=true</span></p><p><span style=\" font-size:10pt; font-weight:700;\">:gimp: (all defaults) </span><span style=\" font-size:10pt;\"><br/></span></p><p><span style=\" font-size:10pt;\">Params could be omit:</span></p><p><span style=\" font-size:10pt;\">shoudFloat, f — makes window float forever. true or false (default: true)</span></p><p><span style=\" font-size:10pt;\">auto, a — open window float. true or false (default:  'by default all new windows become floating' flag value )</span></p><p><span style=\" font-size:10pt;\">width, w — 1-100 percent of screen (default: inherit global)</span></p><p><span style=\" font-size:10pt;\">height, h — 1-100 percent of screen (default: inherit global)</span></p><p><span style=\" font-size:10pt;\">leftIndent, left, li — offset from left in px (default) or % (e.g. 100, 50px, 20%). Default: inherit native</span></p><p><span style=\" font-size:10pt;\">topIndent, top, ti — offset from top in px (default) or % (e.g. 100, 50px, 20%). Default: inherit native</span></p><p><span style=\" font-size:10pt;\">stepWidth, sw — 0-100 percent of screen width by which the floating window move,expands/contracts per resize/move shortcut press (default: inherit global)</span></p><p><span style=\" font-size:10pt;\">stepHeight, sh — 0-100 percent of screen height by which the floating window move,expands/contracts per resize/move shortcut press (default: inherit global)</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:10pt;\">每行一条规则。格式：</span></p><p><span style=\" font-size:10pt; font-weight:700;\">&lt;ClassName&gt;[,&lt;ClassName&gt;...][:&lt;Title&gt;]:&lt;param&gt;=&lt;value&gt;[,&lt;param&gt;=&lt;value&gt;...]</span></p><p><span style=\" font-size:10pt;\">将标题放在[方括号]中可进行子串匹配，例如 [Firefox] 可匹配 \"Mozilla Firefox\"。</span></p><p><span style=\" font-size:10pt;\">不加方括号时，标题必须完全匹配。<br/></span></p><p><span style=\" font-size:10pt;\">类名匹配窗口类（Wayland 下为 app id）。只有在“规则”选项卡中启用<i>同时匹配资源名</i>后，才会匹配资源名。<br/></span></p><p><span style=\" font-size:10pt;\">示例：</span></p><p><span style=\" font-size:10pt;\">让 Krohnkite 设置窗口浮动：</span></p><p><span style=\" font-size:10pt; font-weight:700;\">systemsettings:Configure — System Settings:auto=1</span></p><p><span style=\" font-size:10pt;\">windowClass 为 </span><span style=\" font-size:10pt; font-weight:700;\">konsole,kate </span><span style=\" font-size:10pt;\">的窗口将始终浮动，初始宽度/高度为初始屏幕的 60%，左侧缩进 120 像素，顶部缩进为初始屏幕高度的 10%。 </span></p><p><span style=\" font-size:10pt; font-weight:700;\">konsole,kate:width=60,height=60,li=120px,ti=10%</span></p><p><span style=\" font-size:10pt;\">windowClass 为 'firefox' 且标题包含 'Firefox' 的窗口，宽度为 60%、高度为原生高度，打开时浮动，但之后可以被平铺。</span></p><p><span style=\" font-size:10pt; font-weight:700;\">firefox:[Firefox]:w=60,f=false,auto=true</span></p><p><span style=\" font-size:10pt;\">任意 class、标题为 'gimp' 的窗口将具有 shoudFloat=true</span></p><p><span style=\" font-size:10pt; font-weight:700;\">:gimp: （全部使用默认值） </span><span style=\" font-size:10pt;\"><br/></span></p><p><span style=\" font-size:10pt;\">参数可以省略：</span></p><p><span style=\" font-size:10pt;\">shoudFloat, f — 使窗口永久浮动。true 或 false（默认：true）</span></p><p><span style=\" font-size:10pt;\">auto, a — 以浮动方式打开窗口。true 或 false（默认：'默认情况下所有新窗口都会变为浮动' 标志的值）</span></p><p><span style=\" font-size:10pt;\">width, w — 屏幕的 1–100%（默认：继承全局）</span></p><p><span style=\" font-size:10pt;\">height, h — 屏幕的 1–100%（默认：继承全局）</span></p><p><span style=\" font-size:10pt;\">leftIndent, left, li — 从左侧偏移，单位为 px（默认）或 %（例如 100、50px、20%）。默认：继承原生值</span></p><p><span style=\" font-size:10pt;\">topIndent, top, ti — 从顶部偏移，单位为 px（默认）或 %（例如 100、50px、20%）。默认：继承原生值</span></p><p><span style=\" font-size:10pt;\">stepWidth, sw — 每次按下调整大小/移动快捷键时，浮动窗口移动、扩展或收缩的幅度，为屏幕宽度的 0–100%（默认：继承全局）</span></p><p><span style=\" font-size:10pt;\">stepHeight, sh — 每次按下调整大小/移动快捷键时，浮动窗口移动、扩展或收缩的幅度，为屏幕高度的 0–100%（默认：继承全局）</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23260
+#: KrohnkiteConfigForm%23262
 msgid "Dock"
 msgstr "停靠"
 
-#: KrohnkiteConfigForm%23261
+#: KrohnkiteConfigForm%23263
 msgid "Order of docked windows"
 msgstr "停靠窗口顺序"
 
-#: KrohnkiteConfigForm%23262
+#: KrohnkiteConfigForm%23264
 msgid "Surfaces configuration"
 msgstr "表面配置"
 
-#: KrohnkiteConfigForm%23263
+#: KrohnkiteConfigForm%23265
 msgid "Default settings for a docked window"
 msgstr "停靠窗口的默认设置"
 
-#: KrohnkiteConfigForm%23264
+#: KrohnkiteConfigForm%23266
 msgid "Up/Bottom Dock"
 msgstr "顶部/底部停靠"
 
-#: KrohnkiteConfigForm%23265
+#: KrohnkiteConfigForm%23267
 msgid "Horizontal Spacer 'horizontalSpacer_5', 40 x 20"
 msgstr "水平间隔 'horizontalSpacer_5', 40 x 20"
 
-#: KrohnkiteConfigForm%23266
+#: KrohnkiteConfigForm%23268
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span><span style=\" font-weight:700;\">hh</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名:</span><span style=\" font-weight:700;\">hh</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23267
+#: KrohnkiteConfigForm%23269
 msgid " %"
 msgstr " %"
 
-#: KrohnkiteConfigForm%23268
+#: KrohnkiteConfigForm%23270
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">hw</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名: </span><span style=\" font-weight:700;\">hw</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23269
+#: KrohnkiteConfigForm%23271
 msgid "<html><head/><body><p>vw - short name</p></body></html>"
 msgstr "<html><head/><body><p>vw - 短参数名</p></body></html>"
 
-#: KrohnkiteConfigForm%23270
+#: KrohnkiteConfigForm%23272
 msgid "Wide"
 msgstr "宽度"
 
-#: KrohnkiteConfigForm%23271
+#: KrohnkiteConfigForm%23273
 msgid "Gaps"
 msgstr "间隙"
 
-#: KrohnkiteConfigForm%23272
+#: KrohnkiteConfigForm%23274
 msgid "Horizontal "
 msgstr "水平"
 
-#: KrohnkiteConfigForm%23273
+#: KrohnkiteConfigForm%23275
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">hgv</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名: </span><span style=\" font-weight:700;\">hgv</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23274
+#: KrohnkiteConfigForm%23276
 msgid " px"
 msgstr "px"
 
-#: KrohnkiteConfigForm%23275
+#: KrohnkiteConfigForm%23277
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span><span style=\" font-weight:700;\">hgh</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名:</span><span style=\" font-weight:700;\">hgh</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23276
+#: KrohnkiteConfigForm%23278
 msgid "Vertical"
 msgstr "垂直"
 
-#: KrohnkiteConfigForm%23277
+#: KrohnkiteConfigForm%23279
 msgid "Alignment"
 msgstr "对齐"
 
-#: KrohnkiteConfigForm%23278
+#: KrohnkiteConfigForm%23280
 msgid "Horizontal"
 msgstr "水平"
 
-#: KrohnkiteConfigForm%23279
+#: KrohnkiteConfigForm%23281
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">he</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名: </span><span style=\" font-weight:700;\">he</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23280
+#: KrohnkiteConfigForm%23282
 msgid "Outside"
 msgstr "外侧"
 
-#: KrohnkiteConfigForm%23281
+#: KrohnkiteConfigForm%23283
 msgid "Middle"
 msgstr "中间"
 
-#: KrohnkiteConfigForm%23282
+#: KrohnkiteConfigForm%23284
 msgid "Inside"
 msgstr "内侧"
 
-#: KrohnkiteConfigForm%23283
+#: KrohnkiteConfigForm%23285
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span><span style=\" font-weight:700;\">ha</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名:</span><span style=\" font-weight:700;\">ha</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23284
+#: KrohnkiteConfigForm%23286
 msgid "Center"
 msgstr "中心"
 
-#: KrohnkiteConfigForm%23285
+#: KrohnkiteConfigForm%23287
 msgid "Left/Right Dock"
 msgstr "左侧/右侧停靠"
 
-#: KrohnkiteConfigForm%23286
+#: KrohnkiteConfigForm%23288
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">vh</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名: </span><span style=\" font-weight:700;\">vh</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23287
+#: KrohnkiteConfigForm%23289
 msgid "Horizontal Spacer 'horizontalSpacer_4', 40 x 20"
 msgstr "水平间隔 'horizontalSpacer_4', 40 x 20"
 
-#: KrohnkiteConfigForm%23288
+#: KrohnkiteConfigForm%23290
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">vw</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名: </span><span style=\" font-weight:700;\">vw</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23289
+#: KrohnkiteConfigForm%23291
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span><span style=\" font-weight:700;\">vgh</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名:</span><span style=\" font-weight:700;\">vgh</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23290
+#: KrohnkiteConfigForm%23292
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span><span style=\" font-weight:700;\">vgv</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名:</span><span style=\" font-weight:700;\">vgv</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23291
+#: KrohnkiteConfigForm%23293
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">va</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名: </span><span style=\" font-weight:700;\">va</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23292
+#: KrohnkiteConfigForm%23294
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">ve</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">短参数名: </span><span style=\" font-weight:700;\">ve</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23293
+#: KrohnkiteConfigForm%23295
 msgid "Window class configuration"
 msgstr "窗口类配置"
 
-#: KrohnkiteConfigForm%23294
+#: KrohnkiteConfigForm%23296
 msgid "<html><head/><body><p>Overriding default parameters for the specified WindowClass. Format:</p><p><span style=\" font-weight:700;\">WindowClass</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">SpecialFlag,SpecialFlag...</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">shortname=value,shortname=value...&lt;Enter&gt;</span></p><p>format with specified titlе, you can specify only part of the title by writing it in square brackets:</p><p><span style=\" font-weight:700;\">WindowClass</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">Title</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">SpecialFlag,SpecialFlag...</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">shortname=value,shortname=value...&lt;Enter&gt;</span></p><p><span style=\" font-weight:700;\">pin - </span>docked window with this flag will displace another if their positions are equal.</p><p><span style=\" font-weight:700;\">left,right,top,bottom</span> - you can use one them to explicitly set the initial position.</p><p><span style=\" font-weight:700;\">auto</span> - automatically makes a window docked. Krohnkite version &gt;=0.9.9.1</p><p>You can only write down the parameters you want to change. You can see the short name of the parameter if you hover over any default parameter above.</p><p>Examples:</p><p>1. if Elisa switches to dock it will have higher priority, top dock position and 10% of screen height </p><p>org.kde.elisa<span style=\" font-weight:700;\">:pin,top:hh=10</span></p><p>2. Conky automatic docking:     <span style=\" font-family:'Hack'; font-weight:700;\">Conky</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-family:'Hack'; font-weight:700;\">auto</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-family:'Hack'; font-weight:700;\"/></p><p><span style=\" font-family:'Hack';\">3.With title specified: </span><span style=\" font-weight:700;\">com.obsproject.Studio</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">Scripts</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">auto,left</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">vw=50</span></p></body></html>"
 msgstr "<html><head/><body><p>为指定的 WindowClass 覆盖默认参数。格式：</p><p><span style=\" font-weight:700;\">WindowClass</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">SpecialFlag,SpecialFlag...</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">shortname=value,shortname=value...&lt;Enter&gt;</span></p><p>指定标题的格式：可以用方括号只指定标题的一部分：</p><p><span style=\" font-weight:700;\">WindowClass</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">Title</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">SpecialFlag,SpecialFlag...</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">shortname=value,shortname=value...&lt;Enter&gt;</span></p><p><span style=\" font-weight:700;\">pin - </span>带有此标志的停靠窗口在位置相同时会挤开另一个窗口。</p><p><span style=\" font-weight:700;\">left,right,top,bottom</span> - 可以使用其中之一显式设置初始位置。</p><p><span style=\" font-weight:700;\">auto</span> - 自动将窗口设为停靠。Krohnkite 版本 &gt;=0.9.9.1</p><p>只需填写需要修改的参数。将鼠标悬停在上方任意默认参数上即可查看其短名称。</p><p>示例：</p><p>1. 如果 Elisa 切换为停靠，它将拥有更高优先级、顶部停靠位置和屏幕高度的 10% </p><p>org.kde.elisa<span style=\" font-weight:700;\">:pin,top:hh=10</span></p><p>2. Conky 自动停靠：     <span style=\" font-family:'Hack'; font-weight:700;\">Conky</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-family:'Hack'; font-weight:700;\">auto</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-family:'Hack'; font-weight:700;\"/></p><p><span style=\" font-family:'Hack';\">3. 指定标题：</span><span style=\" font-weight:700;\">com.obsproject.Studio</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">Scripts</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">auto,left</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">vw=50</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23295
+#: KrohnkiteConfigForm%23297
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">Overriding default parameters for every surface. Format: </span><span style=\" font-size:12pt; font-weight:700;\">OuputName:ActivityId:VirtualDesktopName:shortname=value,shortname=value... &lt;Enter&gt;</span></p><p><span style=\" font-size:12pt;\">You can only write down parameters you want to change. You can see the short name of the parameter if you hover over any default parameter above.</span></p><p><span style=\" font-size:12pt;\">Next example override three params on all surfaces with OutputName=HDMI-A-1 </span></p><p><span style=\" font-size:12pt; font-weight:700;\">HDMI-A-1:::hh=80,vw=80,ha=left</span></p><p><span style=\" font-size:12pt;\">this one, will override two params only for defined display, virtual desktop and activity</span></p><p><span style=\" font-size:12pt; font-weight:700;\">HDMI-A-1:99e10d31-e8f3-44aa-bbed-2a543f13fa54:Desktop 1:vg=5,va=2</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">为每个表面覆盖默认参数。格式：</span><span style=\" font-size:12pt; font-weight:700;\">OuputName:ActivityId:VirtualDesktopName:shortname=value,shortname=value... &lt;Enter&gt;</span></p><p><span style=\" font-size:12pt;\">只需填写需要修改的参数。将鼠标悬停在上方任意默认参数上即可查看对应的短参数名。</span></p><p><span style=\" font-size:12pt;\">以下示例在所有 OutputName 为 HDMI-A-1 的表面上覆盖三个参数：</span></p><p><span style=\" font-size:12pt; font-weight:700;\">HDMI-A-1:::hh=80,vw=80,ha=left</span></p><p><span style=\" font-size:12pt;\">此示例仅针对指定的显示器、虚拟桌面和活动覆盖两个参数：</span></p><p><span style=\" font-size:12pt; font-weight:700;\">HDMI-A-1:99e10d31-e8f3-44aa-bbed-2a543f13fa54:Desktop 1:vg=5,va=2</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23296
+#: KrohnkiteConfigForm%23298
 msgid "Dragging settings"
 msgstr "拖动设置"
 
-#: KrohnkiteConfigForm%23297
+#: KrohnkiteConfigForm%23299
 msgid "Border"
 msgstr "边框"
 
-#: KrohnkiteConfigForm%23298
+#: KrohnkiteConfigForm%23300
 msgid "<html><head/><body><p>Fill color of the rectangle shown while dragging a window over a dock slot. <span style=\" font-weight:700; text-decoration: underline;\">Default value</span>: Red:<span style=\" font-weight:700;\">61</span>, Green:<span style=\" font-weight:700;\">135</span>, Blue:<span style=\" font-weight:700;\">240</span>, Alpha:<span style=\" font-weight:700;\">77</span></p></body></html>"
 msgstr "<html><head/><body><p>将窗口拖到停靠槽上方时显示的矩形填充颜色。<span style=\" font-weight:700; text-decoration: underline;\">默认值</span>：红：<span style=\" font-weight:700;\">61</span>，绿：<span style=\" font-weight:700;\">135</span>，蓝：<span style=\" font-weight:700;\">240</span>，Alpha：<span style=\" font-weight:700;\">77</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23299
+#: KrohnkiteConfigForm%23301
 msgid "<html><head/><body><p>Thickness in pixels of the bottom screen edge that docks a dragged window. Set to 0 to disable docking to the bottom edge.</p></body></html>"
 msgstr "<html><head/><body><p>屏幕底边用于停靠被拖动窗口的厚度（像素）。设为 0 可禁用底边停靠。</p></body></html>"
 
-#: KrohnkiteConfigForm%23300
+#: KrohnkiteConfigForm%23302
 msgid "Top "
 msgstr "顶部"
 
-#: KrohnkiteConfigForm%23301
+#: KrohnkiteConfigForm%23303
 msgid "<html><head/><body><p>Thickness in pixels of the right screen edge that docks a dragged window. Set to 0 to disable docking to the right edge.</p></body></html>"
 msgstr "<html><head/><body><p>屏幕右边用于停靠被拖动窗口的厚度（像素）。设为 0 可禁用右边停靠。</p></body></html>"
 
-#: KrohnkiteConfigForm%23302
+#: KrohnkiteConfigForm%23304
 msgid "<html><head/><body><p>Thickness in pixels of the top screen edge that docks a dragged window. Set to 0 to disable docking to the top edge.</p></body></html>"
 msgstr "<html><head/><body><p>屏幕顶边用于停靠被拖动窗口的厚度（像素）。设为 0 可禁用顶边停靠。</p></body></html>"
 
-#: KrohnkiteConfigForm%23303
+#: KrohnkiteConfigForm%23305
 msgid "<html><head/><body><p>Thickness in pixels of the left screen edge that docks a dragged window. Set to 0 to disable docking to the left edge.</p></body></html>"
 msgstr "<html><head/><body><p>屏幕左边用于停靠被拖动窗口的厚度（像素）。设为 0 可禁用左边停靠。</p></body></html>"
 
-#: KrohnkiteConfigForm%23304
+#: KrohnkiteConfigForm%23306
 msgid "Frame"
 msgstr "填充"
 
-#: KrohnkiteConfigForm%23305
+#: KrohnkiteConfigForm%23307
 msgid "<html><head/><body><p>Border color of the rectangle shown while dragging a window over a dock slot. <span style=\" font-weight:700; text-decoration: underline;\">Default value</span>: Red:<span style=\" font-weight:700;\">61</span>, Green:<span style=\" font-weight:700;\">135</span>, Blue:<span style=\" font-weight:700;\">240</span>, Alpha:<span style=\" font-weight:700;\">230</span></p></body></html>"
 msgstr "<html><head/><body><p>将窗口拖到停靠槽上方时显示的矩形边框颜色。<span style=\" font-weight:700; text-decoration: underline;\">默认值</span>：红：<span style=\" font-weight:700;\">61</span>，绿：<span style=\" font-weight:700;\">135</span>，蓝：<span style=\" font-weight:700;\">240</span>，Alpha：<span style=\" font-weight:700;\">230</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23306
+#: KrohnkiteConfigForm%23308
 msgid "Options"
 msgstr "选项"
 
-#: KrohnkiteConfigForm%23307
+#: KrohnkiteConfigForm%23309
 msgid "Window Layer"
 msgstr "窗口层"
 
-#: KrohnkiteConfigForm%23308
+#: KrohnkiteConfigForm%23310
 msgid "Above"
 msgstr "上层"
 
-#: KrohnkiteConfigForm%23309
+#: KrohnkiteConfigForm%23311
 msgid "Float  "
 msgstr "浮动"
 
-#: KrohnkiteConfigForm%23310
+#: KrohnkiteConfigForm%23312
 msgid "The Sole Window properties"
 msgstr "单窗口属性"
 
-#: KrohnkiteConfigForm%23311
+#: KrohnkiteConfigForm%23313
 msgid "No Borders"
 msgstr "无边框"
 
-#: KrohnkiteConfigForm%23312
+#: KrohnkiteConfigForm%23314
 msgid "No Gaps"
 msgstr "无间隙"
 
-#: KrohnkiteConfigForm%23313
+#: KrohnkiteConfigForm%23315
 msgid "Output Override"
 msgstr "输出覆盖"
 
-#: KrohnkiteConfigForm%23314
+#: KrohnkiteConfigForm%23316
 msgid "<html><head/><body><p>Comma-separated list to override the default Sole Window properties parameters: OutputName:Width:Height:NoBorders:NoGaps. Width and Height in % and can be from 1 to 100, NoBorders and NoGaps can be 0 or 1. You can omit parameters for example <span style=\" font-weight:700;\">DP-1:50</span> means you override only width to 50% on <span style=\" font-weight:700;\">DP-1</span> monitor. </p><p>Note. If you enable the No Gap option, this means that width and height no longer matter.</p><p><br/>Two monitors example:<span style=\" font-weight:700;\"> DP-1:::1:1,DP-2:80:70</span></p><p>on<span style=\" font-weight:700;\"> DP-1 </span>no Borders nor Gaps, on DP-2: 80% Width and 70% Height</p></body></html>"
 msgstr "<html><head/><body><p>用于覆盖默认单窗口属性参数的逗号分隔列表：OutputName:Width:Height:NoBorders:NoGaps。Width 和 Height 为 1 到 100 的百分比，NoBorders 和 NoGaps 可为 0 或 1。可以省略参数，例如 <span style=\" font-weight:700;\">DP-1:50</span> 表示仅在 <span style=\" font-weight:700;\">DP-1</span> 显示器上将宽度覆盖为 50%。 </p><p>注意：如果启用 No Gap，宽度和高度将不再生效。</p><p><br/>双显示器示例：<span style=\" font-weight:700;\"> DP-1:::1:1,DP-2:80:70</span></p><p>在<span style=\" font-weight:700;\"> DP-1 </span>上无边框且无间隙，在 DP-2 上宽度 80%、高度 70%</p></body></html>"
 
-#: KrohnkiteConfigForm%23315
+#: KrohnkiteConfigForm%23317
 msgid "OutputName:Width:Height,NoBorders,NoGaps,..."
 msgstr "OutputName:Width:Height,NoBorders,NoGaps,..."
 
-#: KrohnkiteConfigForm%23316
+#: KrohnkiteConfigForm%23318
 msgid "Unfitted Windows"
 msgstr "无法适配的窗口"
 
-#: KrohnkiteConfigForm%23317
+#: KrohnkiteConfigForm%23319
 msgid "If enable make all windows floating if the maximum size to small for tile"
 msgstr "如果启用，当窗口的最大尺寸小于平铺尺寸时，将所有窗口设为浮动。"
 
-#: KrohnkiteConfigForm%23318
+#: KrohnkiteConfigForm%23320
 msgid "make floating if  max. size of window less than Tile size "
 msgstr "如果窗口最大尺寸小于平铺尺寸，则设为浮动"
 
-#: KrohnkiteConfigForm%23319
+#: KrohnkiteConfigForm%23321
 msgid "If enable make all windows floating if they minimum size to large for tile"
 msgstr "如果启用，当窗口的最小尺寸大于平铺尺寸时，将所有窗口设为浮动。"
 
-#: KrohnkiteConfigForm%23320
+#: KrohnkiteConfigForm%23322
 msgid "(Experimental)make floating if  min. size of window greater than Tile size "
 msgstr "（实验性）如果窗口最小尺寸大于平铺尺寸，则设为浮动"
 
-#: KrohnkiteConfigForm%23321
+#: KrohnkiteConfigForm%23323
 msgid "Notifications"
 msgstr "通知"
 
-#: KrohnkiteConfigForm%23322
+#: KrohnkiteConfigForm%23324
 msgid "<html><head/><body><p>Set the time (in milliseconds) for how long a pop-up notification will remain visible before it automatically disappears. A value of 0 will disable notifications.</p></body></html>"
 msgstr "<html><head/><body><p>设置弹出通知在自动消失前保持可见的时长（毫秒）。值为 0 时将禁用通知。</p></body></html>"
 
-#: KrohnkiteConfigForm%23323
+#: KrohnkiteConfigForm%23325
 msgid " ms"
 msgstr "毫秒"
 
-#: KrohnkiteConfigForm%23324
+#: KrohnkiteConfigForm%23326
 msgid "Duration  "
 msgstr "持续时长"
 
-#: KrohnkiteConfigForm%23325
+#: KrohnkiteConfigForm%23327
 msgid "All tiled windows will have no borders. Borders will be added back if window become float."
 msgstr "所有平铺窗口将失去边框。当窗口变为浮动时，边框将恢复。"
 
-#: KrohnkiteConfigForm%23326
+#: KrohnkiteConfigForm%23328
 msgid "Use separate layouts and window split ratios for each Activity"
 msgstr "为每个活动使用单独的布局和窗口分割比例"
 
-#: KrohnkiteConfigForm%23327
+#: KrohnkiteConfigForm%23329
 msgid "Use separate layouts and window split ratios for each Desktop"
 msgstr "为每个虚拟桌面使用单独的布局和窗口分割比例"
 
-#: KrohnkiteConfigForm%23328
+#: KrohnkiteConfigForm%23330
 msgid "Remove borders of tiled windows"
 msgstr "移除平铺窗口的边框"
 
-#: KrohnkiteConfigForm%23329
+#: KrohnkiteConfigForm%23331
 msgid "Virtual Keyboard support"
 msgstr "虚拟键盘支持"
 
-#: KrohnkiteConfigForm%23330
+#: KrohnkiteConfigForm%23332
 msgid "Always preserve the tiling status of a window upon dragging"
 msgstr "在窗口拖拽期间始终维持平铺状态"
 
-#: KrohnkiteConfigForm%23331
+#: KrohnkiteConfigForm%23333
 msgid "Keep a newly opened window invisible until the compositor has applied its tiled position. Prevents a window from being shown at the default position first, which is noticeable on slower systems."
 msgstr ""
 
-#: KrohnkiteConfigForm%23332
+#: KrohnkiteConfigForm%23334
 msgid "Hide new windows until Krohnkite has placed them"
 msgstr ""
 
-#: KrohnkiteConfigForm%23333
+#: KrohnkiteConfigForm%23335
 msgid "Draw a translucent rectangle at the dock slot a dragged window will occupy when the drag is over."
 msgstr "在停靠槽处绘制半透明矩形，表示拖动结束后窗口将占据的位置。"
 
-#: KrohnkiteConfigForm%23334
+#: KrohnkiteConfigForm%23336
 msgid "Show a preview rectangle when dragging a window over a dock slot"
 msgstr "将窗口拖到停靠槽上方时显示预览矩形"
 
-#: KrohnkiteConfigForm%23335
+#: KrohnkiteConfigForm%23337
 msgid "Prevent windows from minimizing (experimental)"
 msgstr "防止窗口最小化（实验性）"
 
-#: KrohnkiteConfigForm%23336
+#: KrohnkiteConfigForm%23338
 msgid "Prevent window from protruding from its screen"
 msgstr "防止窗口超出屏幕"
 
-#: KrohnkiteConfigForm%23337
+#: KrohnkiteConfigForm%23339
 msgid "<html><head/><body><p>If enabled, all windows with property skipPager=true become floating. You can create KDE Window Rule and force  skipPager=true.</p></body></html>"
 msgstr "<html><head/><body><p>如果启用，所有具有 skipPager=true 属性的窗口都会变为浮动。你可以创建 KDE 窗口规则并强制设置 skipPager=true。</p></body></html>"
 
-#: KrohnkiteConfigForm%23338
+#: KrohnkiteConfigForm%23340
 msgid "Make the window float if its property: skipPager=true (HACK)"
 msgstr "如果窗口属性 skipPager=true，则使其浮动（HACK）"
 
-#: KrohnkiteConfigForm%23339
+#: KrohnkiteConfigForm%23341
 msgid "Log"
 msgstr "日志"
 
-#: KrohnkiteConfigForm%23340
+#: KrohnkiteConfigForm%23342
 msgid "Use this option to debug the script or submit detailed bug report."
 msgstr "使用此选项调试脚本或提交详细错误报告。"
 
-#: KrohnkiteConfigForm%23341
+#: KrohnkiteConfigForm%23343
 msgid "Logging"
 msgstr "日志"
 
-#: KrohnkiteConfigForm%23342
+#: KrohnkiteConfigForm%23344
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that Krohnkite indexes and manages</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">记录 Krohnkite 索引和管理的所有窗口</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23343
+#: KrohnkiteConfigForm%23345
 msgid "Added new windows"
 msgstr "添加新窗口"
 
-#: KrohnkiteConfigForm%23344
+#: KrohnkiteConfigForm%23346
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that Krohnkite does not manage for many reasons: service, dialog, etc.</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">记录 Krohnkite 因服务、对话框等原因而不管理的所有窗口</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23345
+#: KrohnkiteConfigForm%23347
 msgid "Filtered new windows"
 msgstr "已筛选的新窗口"
 
-#: KrohnkiteConfigForm%23346
+#: KrohnkiteConfigForm%23348
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that Krohkite could manage if not for the filters in the configuration</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">记录 Krohnkite 本可管理、但被配置中的筛选器排除的所有窗口</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23347
+#: KrohnkiteConfigForm%23349
 msgid "Unmanaged new windows"
 msgstr "未管理的新窗口"
 
-#: KrohnkiteConfigForm%23348
+#: KrohnkiteConfigForm%23350
 msgid "<html><head/><body><h4 style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:medium; font-weight:700;\">Filtering log modules</span></h4><p>the group of the log modules checkbox enables the entire group of log modules at once and in order to include only certain modules there is a line-edit nearby. Examples:</p><ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">1,4-</span> - enable only the first and from the fourth to the last module</li><li style=\" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">!1,4-6</span> - the exclamation mark at the beginning turns on the exclude mode, so this line will enable all modules except 1 and from 4 to 6. <span style=\" font-family:'Hack';\">!</span> - the exclamation mark you can use only once in the beginning, to enable the exclude mode.</li></ul></body></html>"
 msgstr "<html><head/><body><h4 style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:medium; font-weight:700;\">过滤日志模块</span></h4><p>日志模块分组复选框可一次启用整组日志模块；若只想包含特定模块，可使用旁边的行编辑框。示例：</p><ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">1,4-</span> — 仅启用第 1 个以及第 4 个到最后一个模块</li><li style=\" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">!1,4-6</span> — 开头的感叹号启用排除模式，此行将启用除 1 和 4 到 6 之外的所有模块。<span style=\" font-family:'Hack';\">!</span> — 感叹号只能在开头使用一次，以启用排除模式。</li></ul></body></html>"
 
-#: KrohnkiteConfigForm%23349
+#: KrohnkiteConfigForm%23351
 msgid "filter log modules popup tooltip <<<hover me>>>"
 msgstr "过滤日志模块弹出提示 <<<悬停我>>>"
 
-#: KrohnkiteConfigForm%23350
+#: KrohnkiteConfigForm%23352
 msgid "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">Workspace signals log modules</span></h5><p><span style=\" font-size:11pt;\">1. screensChanged</span></p><p><span style=\" font-size:11pt;\">2. virtualScreenGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. currentActivityChanged</span></p><p><span style=\" font-size:11pt;\">4. currentDesktopChanged</span></p><p><span style=\" font-size:11pt;\">5. windowAdded</span></p><p><span style=\" font-size:11pt;\">6. windowActivated</span></p><p><span style=\" font-size:11pt;\">7. windowRemoved</span></p><p><span style=\" font-size:11pt;\">8. surfaceChanged</span></p><p><br/></p></body></html>"
 msgstr "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">工作区信号日志模块</span></h5><p><span style=\" font-size:11pt;\">1. screensChanged</span></p><p><span style=\" font-size:11pt;\">2. virtualScreenGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. currentActivityChanged</span></p><p><span style=\" font-size:11pt;\">4. currentDesktopChanged</span></p><p><span style=\" font-size:11pt;\">5. windowAdded</span></p><p><span style=\" font-size:11pt;\">6. windowActivated</span></p><p><span style=\" font-size:11pt;\">7. windowRemoved</span></p><p><span style=\" font-size:11pt;\">8. surfaceChanged</span></p><p><br/></p></body></html>"
 
-#: KrohnkiteConfigForm%23351
+#: KrohnkiteConfigForm%23353
 msgid "<html><head/><body><p><span style=\" font-size:11pt; font-weight:700;\">All other log modules</span></p><p><span style=\" font-size:11pt;\">1. shortcut</span></p><p><span style=\" font-size:11pt;\">2. arrangeScreen</span></p><p><span style=\" font-size:11pt;\">3. printConfig</span></p><p><span style=\" font-size:11pt;\">4. setTimeout</span></p><p><span style=\" font-size:11pt;\">5. window</span></p><p><span style=\" font-size:11pt;\">6. dbus</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:11pt; font-weight:700;\">所有其他日志模块</span></p><p><span style=\" font-size:11pt;\">1. shortcut</span></p><p><span style=\" font-size:11pt;\">2. arrangeScreen</span></p><p><span style=\" font-size:11pt;\">3. printConfig</span></p><p><span style=\" font-size:11pt;\">4. setTimeout</span></p><p><span style=\" font-size:11pt;\">5. window</span></p><p><span style=\" font-size:11pt;\">6. dbus</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23352
+#: KrohnkiteConfigForm%23354
 msgid "Workspace signals"
 msgstr "工作区信号"
 
-#: KrohnkiteConfigForm%23353
+#: KrohnkiteConfigForm%23355
 msgid "Window signals     "
 msgstr "窗口信号"
 
-#: KrohnkiteConfigForm%23354
+#: KrohnkiteConfigForm%23356
 msgid "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">Window signals log modules</span></h5><p><span style=\" font-size:11pt;\">1. activitiesChanged</span></p><p><span style=\" font-size:11pt;\">2. bufferGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. desktopsChanged</span></p><p><span style=\" font-size:11pt;\">4. fullScreenChanged</span></p><p><span style=\" font-size:11pt;\">5. interactiveMoveResizeStepped</span></p><p><span style=\" font-size:11pt;\">6. maximizedAboutToChange</span></p><p><span style=\" font-size:11pt;\">7. minimizedChanged</span></p><p><span style=\" font-size:11pt;\">8. moveResizedChanged</span></p><p><span style=\" font-size:11pt;\">9. outputChanged</span></p><p><span style=\" font-size:11pt;\">10. stackingOrderChanged</span></p></body></html>"
 msgstr "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">窗口信号日志模块</span></h5><p><span style=\" font-size:11pt;\">1. activitiesChanged</span></p><p><span style=\" font-size:11pt;\">2. bufferGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. desktopsChanged</span></p><p><span style=\" font-size:11pt;\">4. fullScreenChanged</span></p><p><span style=\" font-size:11pt;\">5. interactiveMoveResizeStepped</span></p><p><span style=\" font-size:11pt;\">6. maximizedAboutToChange</span></p><p><span style=\" font-size:11pt;\">7. minimizedChanged</span></p><p><span style=\" font-size:11pt;\">8. moveResizedChanged</span></p><p><span style=\" font-size:11pt;\">9. outputChanged</span></p><p><span style=\" font-size:11pt;\">10. stackingOrderChanged</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23355
+#: KrohnkiteConfigForm%23357
 msgid "Other                       "
 msgstr "其他"
 
-#: KrohnkiteConfigForm%23356
+#: KrohnkiteConfigForm%23358
 msgid "<html><head/><body><p><span style=\" font-size:11pt;\">Also, in addition to the fact that you can include only the modules you need, you can enable </span><span style=\" font-family:'Hack'; font-size:11pt;\">Filter</span><span style=\" font-size:11pt;\"> checkbox and use other filters in filter line edit:</span></p><p><span style=\" font-size:11pt;\">- </span><span style=\" font-size:11pt; font-weight:700;\">winclass</span></p><p><span style=\" font-size:11pt;\">Examples:</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">winclass=[konsole]</span><span style=\" font-size:11pt; font-weight:700;\"/><span style=\" font-size:11pt;\">- some modules may be filtered by a window class, so this logs modules will show only windows with class that contains </span><span style=\" font-family:'Hack'; font-size:11pt;\">konsole</span><span style=\" font-size:11pt;\"> word.</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">!winclass=org.kde.elisa:org.kde.ruler</span><span style=\" font-size:11pt;\"> -Exclude Elisa and Kruler from log output</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:11pt;\">除了只包含所需模块外，你还可以启用 </span><span style=\" font-family:'Hack'; font-size:11pt;\">筛选</span><span style=\" font-size:11pt;\"> 复选框，并在过滤器行编辑框中使用其他筛选条件：</span></p><p><span style=\" font-size:11pt;\">- </span><span style=\" font-size:11pt; font-weight:700;\">winclass</span></p><p><span style=\" font-size:11pt;\">示例：</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">winclass=[konsole]</span><span style=\" font-size:11pt; font-weight:700;\"/><span style=\" font-size:11pt;\"> — 部分模块可以按窗口类筛选，因此这些日志模块只会显示类名包含 </span><span style=\" font-family:'Hack'; font-size:11pt;\">konsole</span><span style=\" font-size:11pt;\"> 的窗口。</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">!winclass=org.kde.elisa:org.kde.ruler</span><span style=\" font-size:11pt;\"> — 从日志输出中排除 Elisa 和 Kruler</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23357
+#: KrohnkiteConfigForm%23359
 msgid "Filter"
 msgstr "筛选"
