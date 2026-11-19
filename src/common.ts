@@ -80,6 +80,7 @@ interface IConfig {
   movePointerOnFocus: boolean;
   movePointerOnFocusShortcutsOnly: boolean;
   movePointerOnResize: boolean;
+  movePointerOnWindowOpenClose: boolean;
   focusMetaCfg: WinTypes;
   focusMoveScreensMeta: boolean;
   focusMoveVDesktopsMeta: boolean;
@@ -303,9 +304,8 @@ interface IDriverContext {
   /* The driver wrote a new frame geometry for this window. */
   onWindowSizeCommitted(client: KwinWindow): void;
   /* Focus moved as part of a Krohnkite action; the move happens once the
-   * layout settles, and `byShortcut` tells a shortcut apart from focus KWin
-   * granted on its own (mouse, newly opened window). */
-  requestPointerOnFocus(target: PointerTarget, byShortcut: boolean): void;
+   * layout settles. */
+  requestPointerOnFocus(target: PointerTarget): void;
   setTimeout(func: () => void, timeout: number): void;
   showNotification(text: string): void;
   showLayoutOSD(): void;

@@ -481,7 +481,7 @@ class TilingController {
       this.engine.handleLayoutShortcut(ctx, action, reason) ||
       this.engine.handleTiledWinShortcut(ctx, window, action, reason)
     ) {
-      if (window) ctx.requestPointerOnFocus("window", true);
+      if (window) ctx.requestPointerOnFocus("window");
       return;
     }
     switch (action) {

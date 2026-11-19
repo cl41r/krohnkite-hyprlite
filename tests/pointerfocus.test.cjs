@@ -31,11 +31,18 @@ function setup(config = {}) {
     timers: [],
   };
   const context = vm.createContext({
-    CONFIG: { movePointerOnFocus: true, movePointerOnResize: false, ...config },
+    CONFIG: {
+      movePointerOnFocus: true,
+      movePointerOnFocusShortcutsOnly: false,
+      movePointerOnResize: false,
+      movePointerOnWindowOpenClose: false,
+      ...config,
+    },
     DBUS: {
       moveMouseToFocus: () => env.toWindow++,
       moveMouseToCenter: () => env.toScreen++,
     },
+    DriverWindow: { generateID: (client) => String(client.internalId) },
     LOG: undefined,
     getTime: () => env.now,
   });
@@ -43,6 +50,8 @@ function setup(config = {}) {
     const driver = Object.create(KWinDriver.prototype);
     driver._lastInteractiveMoveResize = 0;
     driver._pointerRequest = null;
+    driver._freshWindows = new Map();
+    driver._arrangingNewWindow = false;
     driver._pointerCenterPending = false;
     driver._layoutPassActive = false;
     return driver;
@@ -54,10 +63,19 @@ function setup(config = {}) {
   return { driver, env };
 }
 
+/* A window whose tiled geometry may or may not have landed yet. */
+function windowClass(applied = () => true) {
+  return { window: { isGeometryApplied: applied } };
+}
+
+function newWindowRevealTimeout(driver) {
+  return driver.constructor.NEW_WINDOW_REVEAL_TIMEOUT_MS;
+}
+
 test('a focus change moves the pointer once the layout settles', () => {
   const { driver, env } = setup();
   driver.onLayoutStart();
-  driver.requestPointerOnFocus("window", true);
+  driver.requestPointerOnFocus("window");
   assert.equal(env.toWindow, 0);
   driver.onLayoutSettled();
   env.flush();
@@ -67,7 +85,7 @@ test('a focus change moves the pointer once the layout settles', () => {
 test('a focus change without a layout pass takes effect on its own', () => {
   const { driver, env } = setup();
   assert.equal(driver._layoutPassActive, false);
-  driver.requestPointerOnFocus("window", true);
+  driver.requestPointerOnFocus("window");
   env.flush();
   assert.equal(env.toWindow, 1);
 });
@@ -75,7 +93,7 @@ test('a focus change without a layout pass takes effect on its own', () => {
 test('a screen focus request centers on the screen, not the window', () => {
   const { driver, env } = setup();
   driver.onLayoutStart();
-  driver.requestPointerOnFocus("screen", true);
+  driver.requestPointerOnFocus("screen");
   driver.onLayoutSettled();
   env.flush();
   assert.equal(env.toScreen, 1);
@@ -90,7 +108,7 @@ test('focus and resize requests from one pass produce one move', () => {
     move: false,
     resize: false,
   });
-  resize.driver.requestPointerOnFocus("window", true);
+  resize.driver.requestPointerOnFocus("window");
   resize.driver.onLayoutSettled();
   resize.env.flush();
   assert.equal(resize.env.toWindow, 1);
@@ -99,7 +117,7 @@ test('focus and resize requests from one pass produce one move', () => {
 test('a focus request wins over a resize request from the same pass', () => {
   const { driver, env } = setup({ movePointerOnResize: true });
   driver.onLayoutStart();
-  driver.requestPointerOnFocus("screen", true);
+  driver.requestPointerOnFocus("screen");
   driver.onWindowSizeCommitted({
     active: true,
     move: false,
@@ -113,30 +131,121 @@ test('a focus request wins over a resize request from the same pass', () => {
 
 test('the latest focus request in the pending window wins', () => {
   const { driver, env } = setup();
-  driver.requestPointerOnFocus("window", true); // settled immediately
-  driver.requestPointerOnFocus("screen", true); // replaces it while queued
+  driver.requestPointerOnFocus("window"); // settled immediately
+  driver.requestPointerOnFocus("screen"); // replaces it while queued
   env.flush();
   assert.equal(env.toScreen, 1);
   assert.equal(env.toWindow, 0);
 });
 
-test('shortcuts-only ignores focus KWin granted on its own', () => {
+test('a new window moves the pointer to its center', () => {
+  const { driver, env } = setup();
+  driver.requestPointerOnNewWindow(windowClass());
+  env.flush();
+  assert.equal(env.toWindow, 1);
+  assert.equal(env.toScreen, 0);
+});
+
+test('closing a window moves the pointer to the next focus', () => {
+  const { driver, env } = setup({
+    movePointerOnFocusShortcutsOnly: true,
+    movePointerOnWindowOpenClose: true,
+  });
+  driver.requestPointerOnWindowClosed();
+  env.flush();
+  assert.equal(env.toWindow, 1);
+  assert.equal(env.toScreen, 0);
+});
+
+test('closing a window leaves the pointer alone by default', () => {
+  const { driver, env } = setup({ movePointerOnFocusShortcutsOnly: true });
+  driver.requestPointerOnWindowClosed();
+  env.flush();
+  assert.equal(env.toWindow + env.toScreen, 0);
+});
+
+test('without shortcuts-only a close moves the pointer too', () => {
+  const { driver, env } = setup({ movePointerOnFocusShortcutsOnly: false });
+  driver.requestPointerOnWindowClosed();
+  env.flush();
+  assert.equal(env.toWindow, 1);
+});
+
+test('shortcuts-only drops the automatic window-list warp', () => {
   const shortcuts = { movePointerOnFocusShortcutsOnly: true };
   const external = setup(shortcuts);
-  external.driver.requestPointerOnFocus("screen", false);
+  external.driver.requestPointerOnNewWindow(windowClass());
+  external.driver.requestPointerOnWindowClosed();
   external.env.flush();
   assert.equal(external.env.toScreen + external.env.toWindow, 0);
 
+  /* A Krohnkite shortcut still moves the pointer. */
   const shortcut = setup(shortcuts);
-  shortcut.driver.requestPointerOnFocus("screen", true);
+  shortcut.driver.requestPointerOnFocus("screen");
   shortcut.env.flush();
   assert.equal(shortcut.env.toScreen, 1);
+});
+
+test('the open/close option allows the warp under shortcuts-only', () => {
+  const { driver, env } = setup({
+    movePointerOnFocusShortcutsOnly: true,
+    movePointerOnWindowOpenClose: true,
+  });
+  driver.requestPointerOnNewWindow(windowClass());
+  env.flush();
+  assert.equal(env.toWindow, 1);
+});
+
+test('a new window waits for the applied geometry', () => {
+  let applied = false;
+  const { driver, env } = setup();
+  driver.requestPointerOnNewWindow(windowClass(() => applied));
+  env.flush();
+  assert.equal(env.toWindow, 0);
+  assert.equal(env.timers.length, 1);
+
+  applied = true;
+  env.now += 60;
+  env.flush();
+  assert.equal(env.toWindow, 1);
+});
+
+test('a new window gives up when the geometry never lands', () => {
+  let applied = false;
+  const { driver, env } = setup();
+  driver.requestPointerOnNewWindow(windowClass(() => applied));
+  env.flush();
+  env.now += newWindowRevealTimeout(driver) + 100;
+  env.flush();
+  assert.equal(env.toWindow, 0);
+
+  /* The dropped request is not resurrected by a late commit. */
+  applied = true;
+  env.now += 60;
+  env.flush();
+  assert.equal(env.toWindow, 0);
+});
+
+test('a focus request replaces a pending new-window move', () => {
+  const { driver, env } = setup();
+  driver.requestPointerOnNewWindow(windowClass(() => false));
+  driver.requestPointerOnFocus("screen");
+  env.flush();
+  assert.equal(env.toScreen, 1);
+  assert.equal(env.toWindow, 0);
+});
+
+test('the pointer stays put when the focus option is off', () => {
+  const { driver, env } = setup({ movePointerOnFocus: false });
+  driver.requestPointerOnNewWindow(windowClass());
+  env.flush();
+  assert.equal(env.toWindow + env.toScreen, 0);
 });
 
 test('the pointer stays put when movePointerOnFocus is off', () => {
   const { driver, env } = setup({ movePointerOnFocus: false });
   driver.onLayoutStart();
-  driver.requestPointerOnFocus("window", true);
+  driver.requestPointerOnFocus("window");
   driver.onLayoutSettled();
   env.flush();
   assert.equal(env.toWindow + env.toScreen, 0);
@@ -144,10 +253,10 @@ test('the pointer stays put when movePointerOnFocus is off', () => {
 
 test('a move queued by one pass uses the request of the next', () => {
   const { driver, env } = setup();
-  driver.requestPointerOnFocus("window", true); // settled immediately
+  driver.requestPointerOnFocus("window"); // settled immediately
   env.now += 10;
   driver.onLayoutStart();
-  driver.requestPointerOnFocus("screen", true);
+  driver.requestPointerOnFocus("screen");
   driver.onLayoutSettled();
   env.flush();
   /* The queued move ran once and landed on the newer request. */
@@ -158,7 +267,7 @@ test('a move queued by one pass uses the request of the next', () => {
 test('a focus shortcut still moves the pointer right after a mouse resize', () => {
   const { driver, env } = setup();
   driver._lastInteractiveMoveResize = env.now;
-  driver.requestPointerOnFocus("window", true);
+  driver.requestPointerOnFocus("window");
   env.flush();
   assert.equal(env.toWindow, 1);
 });

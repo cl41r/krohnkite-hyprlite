@@ -165,8 +165,21 @@ class KWinDriver implements IDriverContext {
   /* Pending pointer move; see onLayoutSettled. */
   private _pointerRequest: {
     target: PointerTarget;
-    reason: "focus" | "resize";
+    reason: "focus" | "resize" | "newWindow" | "windowClosed";
+    /* Window the move must land on when the move is about that window; null
+     * for focus requests, which only name a target. */
+    window: WindowClass | null;
+    requestedAt: number;
   } | null;
+  /* Windows whose initial tiling is still in progress, mapped to the time
+   * they were added; a size change there is not a resize (see
+   * onWindowSizeCommitted). The timestamp bounds how long a window stays
+   * fresh even when no further layout pass settles. */
+  private _freshWindows: Map<string, number>;
+  /* Set while a window list change (a window was added or removed) retiles the
+   * surface. Those size changes are the new or closed window's doing, so none
+   * of them is a resize; the dedicated option decides whether to move. */
+  private _arrangingWindowListChange: boolean;
   /* A pointer move is already scheduled and will use whatever request is
    * current when it runs. */
   private _pointerCenterPending: boolean;
@@ -200,6 +213,8 @@ class KWinDriver implements IDriverContext {
     this._disposed = false;
     this._lastInteractiveMoveResize = 0;
     this._pointerRequest = null;
+    this._freshWindows = new Map();
+    this._arrangingWindowListChange = false;
     this._pointerCenterPending = false;
     this._layoutPassActive = false;
     this._layoutChooserSurfaceId = null;
@@ -245,6 +260,8 @@ class KWinDriver implements IDriverContext {
     this.engine.relocationWindows.clear();
     this.engine.windows.list = [];
     this.windowMap.clear();
+    this._freshWindows.clear();
+    this._arrangingWindowListChange = false;
     this.hideDragPreview();
     this._shortcutSequences.clear();
     this._shortcuts.clear();
@@ -271,6 +288,10 @@ class KWinDriver implements IDriverContext {
       client.width * client.height > 10
     ) {
       const window = this.windowMap.add(client);
+      /* The first arrange of this window is its initial tiling, not a resize;
+       * see onWindowSizeCommitted. */
+      if (arrange)
+        this._freshWindows.set(DriverWindow.generateID(client), getTime());
       /* Hide before the first arrange: KWin has already mapped the window at
        * its placement position, and the tiled position is applied only after
        * the client acknowledges the configure. */
@@ -291,8 +312,17 @@ class KWinDriver implements IDriverContext {
         // it can set maximized to false when window start already with maximized flag
         // client.setMaximize(false, false);
       }
-      if (arrange) this.control.onWindowAdded(this, window, "windowAdded");
-      else this.engine.manage(window);
+      if (arrange) {
+        /* The arrange below retiles the whole surface. Its size changes are
+         * the new window's, so they must not be treated as resizes even when
+         * KWin keeps focus on the previous window. */
+        this._arrangingWindowListChange = true;
+        try {
+          this.control.onWindowAdded(this, window, "windowAdded");
+        } finally {
+          this._arrangingWindowListChange = false;
+        }
+      } else this.engine.manage(window);
       if (hideForStart) this._revealIfGeometryApplied(window);
       if (window.state !== WindowState.Unmanaged) {
         this._bindWindowEvents(window, client);
@@ -448,7 +478,7 @@ class KWinDriver implements IDriverContext {
         }
         idx = idx < screens.length - 1 ? idx + 1 : 0;
         this._makeActiveScreen(screens[idx]);
-        this.requestPointerOnFocus("screen", true);
+        this.requestPointerOnFocus("screen");
         return false;
       }
       case "down": {
@@ -463,13 +493,13 @@ class KWinDriver implements IDriverContext {
         let idx = windows.indexOf(window);
         if (idx < 0) {
           this.workspace.activeWindow = windows[0];
-          this.requestPointerOnFocus("window", true);
+          this.requestPointerOnFocus("window");
           return false;
         }
         if (windows.length === 1) return false;
         idx = idx < windows.length - 1 ? idx + 1 : 0;
         this.workspace.activeWindow = windows[idx];
-        this.requestPointerOnFocus("window", true);
+        this.requestPointerOnFocus("window");
         return false;
       }
       case "right":
@@ -521,7 +551,7 @@ class KWinDriver implements IDriverContext {
       direction,
       winTypes,
     );
-    this.requestPointerOnFocus("screen", true);
+    this.requestPointerOnFocus("screen");
     return result;
   }
   public getNeighborOutput(
@@ -1697,7 +1727,7 @@ class KWinDriver implements IDriverContext {
       if (client.active && window !== null) {
         this.control.onWindowFocused(this, window);
         /* A new window takes focus without any Krohnkite shortcut. */
-        this.requestPointerOnFocus("screen", false);
+        this.requestPointerOnNewWindow(window);
       }
     });
 
@@ -1712,6 +1742,10 @@ class KWinDriver implements IDriverContext {
       const window = this.windowMap.get(client);
       if (client.active && window !== null) {
         this.control.onWindowFocused(this, window);
+        /* KWin may activate a freshly added window after the windowAdded
+         * handler ran; the new-window move still has to happen. */
+        if (this._isFreshWindow(client))
+          this.requestPointerOnNewWindow(window);
       }
     });
 
@@ -1730,6 +1764,7 @@ class KWinDriver implements IDriverContext {
         this.control.onSurfaceUpdate(this, "windowRemovedCB");
         return;
       }
+      this._freshWindows.delete(DriverWindow.generateID(client));
       /* A destroyed wrapper reads its properties as undefined or throws, so
        * mapping it back to its window can fail. The next arrange drops such a
        * window instead (TilingEngine#pruneDeadWindows). */
@@ -1743,7 +1778,15 @@ class KWinDriver implements IDriverContext {
         /* Drop the entry before the controller runs: onWindowRemoved arranges,
          * and an exception there must not leave the window registered. */
         this.windowMap.remove(client);
-        this.control.onWindowRemoved(this, window, "windowRemovedCB");
+        /* Retiling after a close belongs to the window-list change, not to
+         * the resize option; requestPointerOnWindowClosed decides the move. */
+        this._arrangingWindowListChange = true;
+        try {
+          this.control.onWindowRemoved(this, window, "windowRemovedCB");
+        } finally {
+          this._arrangingWindowListChange = false;
+        }
+        this.requestPointerOnWindowClosed();
       }
     });
     this._connect(this.workspace.activityRemoved, (id: string) => {
@@ -1789,6 +1832,17 @@ class KWinDriver implements IDriverContext {
 
   public onLayoutSettled(): void {
     this._layoutPassActive = false;
+    /* The initial tiling of a window that was just added is not a resize; its
+     * move, if any, comes from requestPointerOnNewWindow. Keep the entry for
+     * the reveal timeout, so passes that follow the add still count as its
+     * opening rather than a resize. */
+    this._pruneFreshWindows();
+    this._flushPointerRequest();
+  }
+
+  /* Queue the move for the settled layout and run it once per delay window.
+   * Focus changes that do not rearrange call this on their own. */
+  private _flushPointerRequest(): void {
     if (this._pointerRequest === null) return;
     /* A move is already queued; it reads whatever request is current when it
      * runs, so a request from a later pass needs no move of its own. */
@@ -1799,53 +1853,156 @@ class KWinDriver implements IDriverContext {
       const request = this._pointerRequest;
       this._pointerRequest = null;
       if (request === null) return;
-      if (request.reason === "focus" && !CONFIG.movePointerOnFocus) return;
-      if (request.reason === "resize" && !CONFIG.movePointerOnResize) return;
-      /* Only a resize is the aftermath of a mouse move/resize; a focus
-       * shortcut right after one still has to move the pointer. */
+      if (!this._pointerMoveAllowed(request)) return;
+      /* MoveMouseToFocus centers on the frame the window has at the moment of
+       * the call, and a new window is focused before KWin applies its tiled
+       * geometry. Wait for the configure to land instead of centering on the
+       * placement position. */
       if (
-        request.reason === "resize" &&
-        getTime() - this._lastInteractiveMoveResize <
-          KWinDriver.INTERACTIVE_POINTER_GRACE_MS
-      )
+        request.reason === "newWindow" &&
+        request.window !== null &&
+        !request.window.window.isGeometryApplied()
+      ) {
+        if (
+          getTime() - request.requestedAt <
+          KWinDriver.NEW_WINDOW_REVEAL_TIMEOUT_MS
+        ) {
+          /* A request from a later pass wins; otherwise keep waiting. */
+          if (this._pointerRequest === null) this._pointerRequest = request;
+          this._flushPointerRequest();
+        }
         return;
+      }
       if (request.target === "screen") DBUS.moveMouseToCenter();
       else DBUS.moveMouseToFocus();
     }, KWinDriver.POINTER_CENTER_DELAY_MS);
+  }
+
+  private _pointerMoveAllowed(request: {
+    reason: "focus" | "resize" | "newWindow" | "windowClosed";
+  }): boolean {
+    if (!CONFIG.movePointerOnFocus) return false;
+    if (request.reason === "resize") {
+      if (!CONFIG.movePointerOnResize) return false;
+      /* Only a resize is the aftermath of a mouse move/resize; a focus
+       * shortcut right after one still has to move the pointer. */
+      if (
+        getTime() - this._lastInteractiveMoveResize <
+        KWinDriver.INTERACTIVE_POINTER_GRACE_MS
+      )
+        return false;
+    }
+    if (request.reason === "newWindow" || request.reason === "windowClosed") {
+      /* Opening and closing are automatic window-list changes, so the
+       * shortcuts-only option applies unless the dedicated option allows
+       * them. */
+      if (!this._windowListPointerAllowed()) return false;
+    }
+    return true;
+  }
+
+  /* Whether window-list changes (open, close) may move the pointer. They are
+   * not Krohnkite shortcuts, so the shortcuts-only option applies. */
+  private _windowListPointerAllowed(): boolean {
+    if (!CONFIG.movePointerOnFocus) return false;
+    return (
+      !CONFIG.movePointerOnFocusShortcutsOnly ||
+      CONFIG.movePointerOnWindowOpenClose
+    );
+  }
+
+  /* Whether this window's size changes still belong to its opening. */
+  private _isFreshWindow(client: KwinWindow): boolean {
+    const id = DriverWindow.generateID(client);
+    const addedAt = this._freshWindows.get(id);
+    if (addedAt === undefined) return false;
+    if (getTime() - addedAt < KWinDriver.NEW_WINDOW_REVEAL_TIMEOUT_MS)
+      return true;
+    this._freshWindows.delete(id);
+    return false;
+  }
+
+  private _pruneFreshWindows(): void {
+    const now = getTime();
+    for (const [id, addedAt] of this._freshWindows)
+      if (now - addedAt >= KWinDriver.NEW_WINDOW_REVEAL_TIMEOUT_MS)
+        this._freshWindows.delete(id);
   }
 
   /* Focus changes only state the intent; the move itself happens once per
    * settled layout, next to the resize-driven one. A focus request keeps
    * priority over a resize request from the same pass, because it knows
    * whether the pointer belongs on a window or on a screen. */
-  public requestPointerOnFocus(
-    target: PointerTarget,
-    byShortcut: boolean,
-  ): void {
+  public requestPointerOnFocus(target: PointerTarget): void {
     if (!CONFIG.movePointerOnFocus) return;
-    if (CONFIG.movePointerOnFocusShortcutsOnly && !byShortcut) return;
-    this._pointerRequest = { target, reason: "focus" };
+    this._pointerRequest = {
+      target,
+      reason: "focus",
+      window: null,
+      requestedAt: getTime(),
+    };
     /* Focus changes that do not rearrange (e.g. FocusNext) have no pass to
      * settle them. */
-    if (!this._layoutPassActive) this.onLayoutSettled();
+    if (!this._layoutPassActive) this._flushPointerRequest();
+  }
+
+  /* A window opened without any Krohnkite shortcut. The move lands on the
+   * window center, which is only known once the tiled geometry is applied;
+   * _flushPointerRequest waits for it. */
+  public requestPointerOnNewWindow(window: WindowClass): void {
+    if (!this._windowListPointerAllowed()) return;
+    this._pointerRequest = {
+      target: "window",
+      reason: "newWindow",
+      window,
+      requestedAt: getTime(),
+    };
+    if (!this._layoutPassActive) this._flushPointerRequest();
+  }
+
+  /* A window closed and the surface was retiled. The move lands on whatever
+   * window KWin focuses next, which is the center MoveMouseToFocus uses. */
+  public requestPointerOnWindowClosed(): void {
+    if (!this._windowListPointerAllowed()) return;
+    this._pointerRequest = {
+      target: "window",
+      reason: "windowClosed",
+      window: null,
+      requestedAt: getTime(),
+    };
+    if (!this._layoutPassActive) this._flushPointerRequest();
   }
 
   /* Called by the window wrapper right before it writes a new frame geometry,
    * so the decision relies on the geometry this layout committed instead of
    * waiting for KWin to report the applied size. */
   public onWindowSizeCommitted(client: KwinWindow): void {
+    if (!CONFIG.movePointerOnFocus) return;
     if (!CONFIG.movePointerOnResize) return;
+    if (this._arrangingWindowListChange) return;
     if (!client.active || client.move || client.resize) return;
+    /* The initial tiling of a window that was just added is not a resize;
+     * the pointer follows it only through requestPointerOnNewWindow. */
+    if (this._isFreshWindow(client)) return;
     if (
       getTime() - this._lastInteractiveMoveResize <
       KWinDriver.INTERACTIVE_POINTER_GRACE_MS
     )
       return;
-    if (this._pointerRequest?.reason !== "focus")
-      this._pointerRequest = { target: "window", reason: "resize" };
+    if (
+      this._pointerRequest?.reason !== "focus" &&
+      this._pointerRequest?.reason !== "newWindow" &&
+      this._pointerRequest?.reason !== "windowClosed"
+    )
+      this._pointerRequest = {
+        target: "window",
+        reason: "resize",
+        window: null,
+        requestedAt: getTime(),
+      };
     /* Commits made outside a layout pass (e.g. a floating-window resize
      * shortcut) have no arrange to settle them. */
-    if (!this._layoutPassActive) this.onLayoutSettled();
+    if (!this._layoutPassActive) this._flushPointerRequest();
   }
 
   private _bindWindowEvents(window: WindowClass, client: KwinWindow) {

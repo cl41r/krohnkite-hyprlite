@@ -381,10 +381,14 @@
     </entry>
     <entry name="movePointerOnFocusShortcutsOnly" type="Bool">
       <label>Move the pointer on focus only when focus changes through a Krohnkite shortcut</label>
-      <default>false</default>
+      <default>true</default>
     </entry>
     <entry name="movePointerOnResize" type="Bool">
       <label>Move mouse cursor to the center of the focused window when it is resized</label>
+      <default>true</default>
+    </entry>
+    <entry name="movePointerOnWindowOpenClose" type="Bool">
+      <label>Move mouse cursor to the center of a window that opens, or of the newly focused window when one closes</label>
       <default>false</default>
     </entry>
 

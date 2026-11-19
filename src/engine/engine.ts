@@ -1139,7 +1139,7 @@ class TilingEngine {
         ctx.currentWindow = tiles[0];
         this.restackAfterFocus(ctx);
       }
-      ctx.requestPointerOnFocus("window", true);
+      ctx.requestPointerOnFocus("window");
       return;
     }
 
@@ -1151,7 +1151,7 @@ class TilingEngine {
       /* unmanaged window -> focus master */
       ctx.currentWindow = visibles[0];
       this.restackAfterFocus(ctx);
-      ctx.requestPointerOnFocus("window", true);
+      ctx.requestPointerOnFocus("window");
       return;
     }
 
@@ -1160,7 +1160,7 @@ class TilingEngine {
 
     ctx.currentWindow = visibles[newIndex];
     this.restackAfterFocus(ctx);
-    ctx.requestPointerOnFocus("window", true);
+    ctx.requestPointerOnFocus("window");
   }
 
   /**
@@ -1173,7 +1173,7 @@ class TilingEngine {
     }
     if (ctx.focusNeighborWindow(dir, winTypes)) {
       this.restackAfterFocus(ctx);
-      ctx.requestPointerOnFocus("window", true);
+      ctx.requestPointerOnFocus("window");
       return false;
     }
     if (
@@ -1183,7 +1183,7 @@ class TilingEngine {
       const result = ctx.focusOutput(null, dir, winTypes);
       if (result) {
         this.restackAfterFocus(ctx);
-        ctx.requestPointerOnFocus("screen", true);
+        ctx.requestPointerOnFocus("screen");
         return false;
       }
     }
@@ -1375,7 +1375,7 @@ class TilingEngine {
     if (y < srfRect.y) y = srfRect.y;
     else if (y + geometry.height > srfRect.maxY)
       y = srfRect.maxY - geometry.height;
-    ctx.requestPointerOnFocus("window", true);
+    ctx.requestPointerOnFocus("window");
     window.forceSetGeometry(
       ctx,
       new Rect(x, y, geometry.width, geometry.height),
@@ -1388,7 +1388,7 @@ class TilingEngine {
       /* if no current window, select the first tile. */
       const tiles = this.windows.getVisibleTiles(ctx.currentSurface);
       if (tiles.length > 0) ctx.currentWindow = tiles[0];
-      ctx.requestPointerOnFocus("window", true);
+      ctx.requestPointerOnFocus("window");
       return false;
     }
 
@@ -1500,7 +1500,7 @@ class TilingEngine {
     const master = this.windows.surfaceMaster(window);
     if (master === null) return;
     ctx.currentWindow = master;
-    ctx.requestPointerOnFocus("window", true);
+    ctx.requestPointerOnFocus("window");
   }
 
   /**

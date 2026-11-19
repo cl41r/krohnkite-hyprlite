@@ -150,6 +150,7 @@ const ConfigVariables = {
   movePointerOnFocus: "movePointerOnFocus",
   movePointerOnFocusShortcutsOnly: "movePointerOnFocusShortcutsOnly",
   movePointerOnResize: "movePointerOnResize",
+  movePointerOnWindowOpenClose: "movePointerOnWindowOpenClose",
   newWindowPosition: "newWindowPosition",
   /* Rules */
   ignoreClass: "ignoreClass",

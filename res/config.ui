@@ -4714,7 +4714,7 @@
                   <bool>false</bool>
                  </property>
                  <property name="toolTip">
-                  <string>Move the pointer only when focus changes through a Krohnkite shortcut, never when a window gets focus some other way (mouse, newly opened window)</string>
+                  <string>Move the pointer only when focus changes through a Krohnkite shortcut, never when a new window takes focus on its own</string>
                  </property>
                  <property name="text">
                   <string>Only on Krohnkite shortcuts</string>
@@ -4724,14 +4724,44 @@
               </layout>
              </item>
              <item row="3" column="0">
-              <widget class="QCheckBox" name="kcfg_movePointerOnResize">
-               <property name="toolTip">
-                <string>Move mouse cursor to the center of the focused window whenever its size changes (tiling, shortcuts, new windows). Moving or resizing a window with the mouse never moves the pointer.</string>
+              <layout class="QHBoxLayout" name="hLayout_movePointerOnResize">
+               <property name="leftMargin">
+                <number>20</number>
                </property>
-               <property name="text">
-                <string>Move pointer to focused window center on resize</string>
+               <item>
+                <widget class="QCheckBox" name="kcfg_movePointerOnResize">
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="toolTip">
+                  <string>Move mouse cursor to the center of the focused window whenever its size changes (tiling, shortcuts). Moving or resizing a window with the mouse never moves the pointer.</string>
+                 </property>
+                 <property name="text">
+                  <string>Also when the focused window is resized</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item row="4" column="0">
+              <layout class="QHBoxLayout" name="hLayout_movePointerOnWindowOpenClose">
+               <property name="leftMargin">
+                <number>20</number>
                </property>
-              </widget>
+               <item>
+                <widget class="QCheckBox" name="kcfg_movePointerOnWindowOpenClose">
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="toolTip">
+                  <string>Move mouse cursor to the center of a window that opens, or of the newly focused window when one closes. Only matters while "Only on Krohnkite shortcuts" is checked.</string>
+                 </property>
+                 <property name="text">
+                  <string>Also when a window opens or closes</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
              </item>
             </layout>
            </widget>
@@ -7697,6 +7727,18 @@
    <sender>kcfg_movePointerOnFocus</sender>
    <signal>toggled(bool)</signal>
    <receiver>kcfg_movePointerOnFocusShortcutsOnly</receiver>
+   <slot>setEnabled(bool)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_movePointerOnFocus</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>kcfg_movePointerOnResize</receiver>
+   <slot>setEnabled(bool)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_movePointerOnFocus</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>kcfg_movePointerOnWindowOpenClose</receiver>
    <slot>setEnabled(bool)</slot>
   </connection>
  </connections>

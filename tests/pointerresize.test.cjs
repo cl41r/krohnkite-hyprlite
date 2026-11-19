@@ -35,8 +35,15 @@ function setup(config = {}) {
     timers: [],
   };
   const context = vm.createContext({
-    CONFIG: { movePointerOnResize: true, ...config },
+    CONFIG: {
+      movePointerOnFocus: true,
+      movePointerOnFocusShortcutsOnly: false,
+      movePointerOnResize: true,
+      movePointerOnWindowOpenClose: false,
+      ...config,
+    },
     DBUS: { moveMouseToFocus: () => env.moves++ },
+    DriverWindow: { generateID: (client) => String(client.internalId) },
     LOG: undefined,
     getTime: () => env.now,
   });
@@ -44,6 +51,8 @@ function setup(config = {}) {
     const driver = Object.create(KWinDriver.prototype);
     driver._lastInteractiveMoveResize = 0;
     driver._pointerRequest = null;
+    driver._freshWindows = new Map();
+    driver._arrangingWindowListChange = false;
     driver._pointerCenterPending = false;
     driver._layoutPassActive = false;
     return driver;
@@ -129,6 +138,12 @@ test('the pointer stays put when the option is off or the window is not active',
   off.driver.onLayoutSettled();
   off.env.flush();
 
+  const masterOff = setup({ movePointerOnFocus: false });
+  masterOff.driver.onLayoutStart();
+  masterOff.driver.onWindowSizeCommitted(client());
+  masterOff.driver.onLayoutSettled();
+  masterOff.env.flush();
+
   const inactive = setup();
   inactive.driver.onLayoutStart();
   inactive.driver.onWindowSizeCommitted(client({ active: false }));
@@ -142,7 +157,63 @@ test('the pointer stays put when the option is off or the window is not active',
   dragging.driver.onLayoutSettled();
   dragging.env.flush();
 
-  assert.equal(off.env.moves + inactive.env.moves + dragging.env.moves, 0);
+  assert.equal(
+    off.env.moves + masterOff.env.moves + inactive.env.moves + dragging.env.moves,
+    0,
+  );
+});
+
+test('the initial tiling of a new window is not a resize', () => {
+  const { driver, env } = setup();
+  const fresh = client({ internalId: 'fresh' });
+  driver._freshWindows.set('fresh', env.now);
+  driver.onLayoutStart();
+  driver.onWindowSizeCommitted(fresh);
+  driver.onLayoutSettled();
+  env.flush();
+  assert.equal(env.moves, 0);
+});
+
+test('every window is exempt from resize while a window list change retiles', () => {
+  const { driver, env } = setup();
+  /* Opening and closing retile the surface. Another window can still be active
+   * at that moment, so its size change must not be taken for a resize. */
+  driver._arrangingWindowListChange = true;
+  driver.onLayoutStart();
+  driver.onWindowSizeCommitted(client({ internalId: 'other' }));
+  driver.onLayoutSettled();
+  env.flush();
+  assert.equal(env.moves, 0);
+
+  driver._arrangingWindowListChange = false;
+  driver.onLayoutStart();
+  driver.onWindowSizeCommitted(client({ internalId: 'other' }));
+  driver.onLayoutSettled();
+  env.flush();
+  assert.equal(env.moves, 1);
+});
+
+test('a window stays fresh for passes that follow its add', () => {
+  const { driver, env } = setup();
+  driver._freshWindows.set('fresh', env.now);
+  driver.onLayoutSettled();
+  env.now += 100;
+  driver.onLayoutStart();
+  driver.onWindowSizeCommitted(client({ internalId: 'fresh' }));
+  driver.onLayoutSettled();
+  env.flush();
+  assert.equal(env.moves, 0);
+});
+
+test('a window stops being fresh after the reveal timeout', () => {
+  const { driver, env } = setup();
+  driver._freshWindows.set('fresh', env.now);
+  env.now += KWinDriverRevealTimeout(driver) + 1;
+  driver.onLayoutStart();
+  driver.onWindowSizeCommitted(client({ internalId: 'fresh' }));
+  driver.onLayoutSettled();
+  env.flush();
+  assert.equal(env.moves, 1);
 });
 
 test('a mouse resize suppresses the pointer move during the grace period', () => {
@@ -442,4 +513,8 @@ test('an arrange that changes nothing leaves the pointer alone on a rounding cli
 
 function KWinDriverGrace(driver) {
   return driver.constructor.INTERACTIVE_POINTER_GRACE_MS;
+}
+
+function KWinDriverRevealTimeout(driver) {
+  return driver.constructor.NEW_WINDOW_REVEAL_TIMEOUT_MS;
 }

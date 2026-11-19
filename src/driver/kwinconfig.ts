@@ -195,6 +195,7 @@ class KWinConfig implements IConfig {
   public movePointerOnFocus: boolean;
   public movePointerOnFocusShortcutsOnly: boolean;
   public movePointerOnResize: boolean;
+  public movePointerOnWindowOpenClose: boolean;
   public newWindowPosition: "last" | "first" | "second";
   /*
    * Rules
@@ -485,9 +486,10 @@ class KWinConfig implements IConfig {
     this.movePointerOnFocus = readConfig("movePointerOnFocus", false);
     this.movePointerOnFocusShortcutsOnly = readConfig(
       "movePointerOnFocusShortcutsOnly",
-      false,
+      true,
     );
-    this.movePointerOnResize = readConfig("movePointerOnResize", false);
+    this.movePointerOnResize = readConfig("movePointerOnResize", true);
+    this.movePointerOnWindowOpenClose = readConfig("movePointerOnWindowOpenClose", false);
     this.newWindowPosition =
       (["last", "first", "second"] as const)[
         validateNumberWithDefault(
