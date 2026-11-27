@@ -8,9 +8,14 @@ vars:
     sh: "git rev-parse --short HEAD | cut -b-7"
   KWINPKG_FILE_EXT: "kwinscript"
 
+  # A release package is built from the exact commit a tag points at, so its
+  # name is simply krohnkite-<tag>.kwinscript. Any other commit gets a suffix
+  # describing where it came from: -git on master, the branch name elsewhere.
+  RELEASE_TAG:
+    sh: "git describe --tags --exact-match HEAD 2>/dev/null || true"
   GIT_BRANCH:
-    sh: 'gb=$(git symbolic-ref --short -q HEAD); case "$gb" in master|main) echo "-git" ;; release|release/*) echo "" ;; *) echo "-$(printf "%s" "$gb" | tr "/" "_")" ;; esac'
-  KWINPKG_FILE: "{{.PROJECT_NAME }}-{{.PROJECT_VER }}{{.GIT_BRANCH}}_{{.PROJECT_REV }}.{{.KWINPKG_FILE_EXT}}"
+    sh: 'gb=$(git symbolic-ref --short -q HEAD 2>/dev/null || true); case "$gb" in master|main) echo "-git" ;; "") ;; *) echo "-$(printf "%s" "$gb" | tr "/" "_")" ;; esac'
+  KWINPKG_FILE: '{{if .RELEASE_TAG}}{{.PROJECT_NAME}}-{{.RELEASE_TAG}}{{else}}{{.PROJECT_NAME }}-{{.PROJECT_VER }}{{.GIT_BRANCH}}_{{.PROJECT_REV }}{{end}}.{{.KWINPKG_FILE_EXT}}'
   PACKAGE: "builds/{{.KWINPKG_FILE}}"
   KWINPKG_DIR: "pkg"
   LOCALE_DIR: "./translations/locale"
