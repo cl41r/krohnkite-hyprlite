@@ -67,6 +67,25 @@ KWin 6 (KDE Plasma 6). Per-screen virtual desktops require KWin 6.7 or later. Ex
 - [Documentation and tips](https://codeberg.org/anametologin/Krohnkite/wiki)
 ```
 
+## Changelog 0.9.11.1
+
+```markdown
+**Kröhnkite 0.9.11.1**
+
+Reorder windows by dragging in five more layouts, one switch for the pointer options, and a diagnostics collector for bug reports.
+
+- Drag to reorder: Tile, Three Column, Spiral, Quarter and Stacked accept a window dropped onto another tile
+- The pointer options hang off one master switch; resize and window open/close are dependent options, off by default for open/close
+- Moving the pointer on window open/close no longer jumps to the centre on every retile
+- Spread layout keeps windows in place on focus and restacks them as a pyramid around the focused window
+- Optional: hide new windows until Krohnkite has placed them
+- Class rules match only the window class by default; "Also match resource name" restores the previous behaviour
+- Focus shortcuts now reach tiles flush with the target screen edge
+- Size hints changed after a window is created are honored by the layout engine
+- Diagnostics collector for bug reports, shipped with the package
+- Updated Russian and Chinese translations
+```
+
 ## Changelog 0.9.11.0
 
 ```markdown
