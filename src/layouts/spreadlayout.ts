@@ -74,9 +74,15 @@ class SpreadLayout implements ILayout {
     if (this.restacking || tiles.length === 0) return;
 
     const focusedIndex = focused !== null ? tiles.indexOf(focused) : -1;
-    /* Without a focused tile (e.g. a floating window is active) keep the
-     * front slot on top, which is the order produced by a fresh apply(). */
-    const anchor = focusedIndex >= 0 ? focusedIndex : tiles.length - 1;
+    if (focusedIndex < 0) {
+      /* No focused tile: a floating window is active, since the focus moved
+       * off the spread. Where a tile sits in the pyramid only shows through
+       * the focused window, so there is nothing to restack, and rebuilding
+       * the pyramid around an arbitrary tile would move the front of the
+       * spread to a window the user is not looking at. */
+      return;
+    }
+    const anchor = focusedIndex;
     const distances = new Map<WindowClass, number>();
     tiles.forEach((tile, index) =>
       distances.set(tile, Math.abs(index - anchor)),

@@ -109,7 +109,7 @@ test('restack does nothing when the stack already is a pyramid', () => {
   assert.equal(ctx.raised.length, 0);
 });
 
-test('restack keeps the front slot on top when the focus is not a spread tile', () => {
+test('restack leaves the spread alone when the focus is not a spread tile', () => {
   const { layout, makeWindow, makeContext } = buildScene();
   const a = makeWindow(2);
   const b = makeWindow(1);
@@ -118,11 +118,8 @@ test('restack keeps the front slot on top when the focus is not a spread tile', 
 
   layout.restack(ctx, [a, b, c], null);
 
-  // Anchor is the last window (c), so the pyramid is rebuilt from a to c.
-  assert.deepEqual(
-    ctx.raised.map((window) => window.id),
-    [a.id, b.id, c.id],
-  );
+  /* A floating window is active: the tiles keep the pyramid they had. */
+  assert.deepEqual(ctx.raised, []);
 });
 
 test('restack survives a synchronous callback from raiseWindow', () => {
