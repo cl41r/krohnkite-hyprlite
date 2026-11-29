@@ -452,6 +452,9 @@ class TilingController {
 
   public onWindowFocused(ctx: IDriverContext, window: WindowClass) {
     window.focusTime = getTime();
+    /* Remember the window a new one should be placed next to. The new window
+     * itself is not committed yet, so it is ignored here. */
+    this.engine.rememberFocused(window);
     /* A focus that came with a raise brings the window to the front of the
      * spread; a focus change that left it behind other tiles (focus follows
      * mouse) does not. The engine checks which case applies. */

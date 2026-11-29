@@ -10,7 +10,8 @@
  *
  * A new window splits the window that was focused before it appeared, and the
  * new window takes the second (right/bottom) half, or the first one when
- * `newWindowPosition` is "first". Split directions follow the longer edge of
+ * `newWindowPosition` is "first" or "before_focus". Split directions follow
+ * the longer edge of
  * the area unless a split was flipped manually (`RotatePart`, `Rotate`).
  *
  * Directional moves take the window out of its tile and split the tile it
@@ -261,7 +262,10 @@ class BinaryTreeLayout implements ILayout {
   }
 
   private newWindowGoesFirst(): boolean {
-    return CONFIG.newWindowPosition === "first";
+    return (
+      CONFIG.newWindowPosition === "first" ||
+      CONFIG.newWindowPosition === "before_focus"
+    );
   }
 
   /**

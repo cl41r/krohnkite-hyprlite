@@ -174,6 +174,7 @@ test('pruneDeadWindows clears a dead window from engine bookkeeping', () => {
   const removedFromDocks = [];
   engine.docks = { remove: (window) => removedFromDocks.push(window) };
   engine._overCapacityMinimized = [dead, alive];
+  engine._lastFocused = new Map([['srf-1', dead]]);
 
   engine.pruneDeadWindows();
 
@@ -183,4 +184,6 @@ test('pruneDeadWindows clears a dead window from engine bookkeeping', () => {
   assert.equal(removedFromDocks[0], dead);
   assert.equal(engine._overCapacityMinimized.length, 1);
   assert.equal(engine._overCapacityMinimized[0], alive);
+  /* A dead window must not stay as the remembered focus. */
+  assert.equal(engine._lastFocused.size, 0);
 });

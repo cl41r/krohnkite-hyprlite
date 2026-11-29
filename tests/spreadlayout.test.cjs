@@ -141,6 +141,100 @@ test('restack survives a synchronous callback from raiseWindow', () => {
   );
 });
 
+/* The engine resolves CONFIG.newWindowPosition by reordering the window store
+ * (WindowStore.move / moveGroup) before the layout sees the list. These tests
+ * replay that rule to pin down where a new window lands in the spread. */
+function move(list, src, dest, after) {
+  const srcIdx = list.indexOf(src);
+  const destIdx = list.indexOf(dest);
+  if (srcIdx !== -1) list.splice(srcIdx, 1);
+  list.splice(after ? destIdx + 1 : destIdx, 0, src);
+}
+
+/* Anchor of the plain positions: the first committed window. */
+function insertNewWindow(list, newWindow, position) {
+  if (position === 'last') {
+    list.push(newWindow);
+    return;
+  }
+  const anchor = list[0];
+  move(list, newWindow, anchor, position === 'second');
+}
+
+/* "before/after focus" anchors on the committed window that had focus. */
+function insertBesideWindow(list, newWindow, focused, position) {
+  move(list, newWindow, focused, position === 'after_focus');
+}
+
+/* Apply the layout and return [window, x] pairs in window-store order. */
+function xOf(list, area) {
+  const { layout, makeContext } = buildScene();
+  layout.apply(makeContext(), list, area, 0);
+  return list.map((window) => [window.id, window.geometry.x]);
+}
+
+test('newWindowPosition "last" puts the new window in the front (leftmost) slot', () => {
+  const { area, makeWindow } = buildScene();
+  const a = makeWindow(0);
+  const b = makeWindow(1);
+  const list = [a, b];
+  const c = makeWindow(2);
+
+  insertNewWindow(list, c, 'last');
+
+  assert.deepEqual(
+    xOf(list, area),
+    [[a.id, 80], [b.id, 40], [c.id, 0]],
+  );
+});
+
+test('newWindowPosition "first" puts the new window in the back (rightmost) slot', () => {
+  const { area, makeWindow } = buildScene();
+  const a = makeWindow(0);
+  const b = makeWindow(1);
+  const list = [a, b];
+  const c = makeWindow(2);
+
+  insertNewWindow(list, c, 'first');
+
+  assert.deepEqual(
+    xOf(list, area),
+    [[c.id, 80], [a.id, 40], [b.id, 0]],
+  );
+});
+
+test('newWindowPosition "second" puts the new window one slot behind the anchor', () => {
+  const { area, makeWindow } = buildScene();
+  const a = makeWindow(0);
+  const b = makeWindow(1);
+  const list = [a, b];
+  const c = makeWindow(2);
+
+  insertNewWindow(list, c, 'second');
+
+  assert.deepEqual(
+    xOf(list, area),
+    [[a.id, 80], [c.id, 40], [b.id, 0]],
+  );
+});
+
+test('a new window is placed relative to the anchor, not the surface master', () => {
+  const { area, makeWindow } = buildScene();
+  const a = makeWindow(0);
+  const b = makeWindow(1);
+  const c = makeWindow(2);
+  /* The engine anchors on the first committed window, wherever it sits. */
+  const list = [a, b, c];
+  const d = makeWindow(3);
+
+  move(list, d, c, false);
+
+  assert.deepEqual(
+    xOf(list, area),
+    [[a.id, 120], [b.id, 80], [d.id, 40], [c.id, 0]],
+  );
+});
+
 test('apply establishes the pyramid around the current window', () => {
   const { layout, area, makeWindow, makeContext } = buildScene();
   const a = makeWindow(0);

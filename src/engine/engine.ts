@@ -123,6 +123,11 @@ class TilingEngine {
   /* Windows hidden by the overcapacity logic, in minimization order. The
    * array is used as a LIFO stack when space becomes available. */
   private _overCapacityMinimized: WindowClass[];
+  /* The last committed tiled window that received focus, per surface id.
+   * A new window takes focus before the arrange that places it, so
+   * `currentWindow` is already the new window by then; "before/after focus"
+   * needs the window the user was really looking at. */
+  private _lastFocused: Map<string, WindowClass>;
   private _defaultGaps: DefaultGapsCfg | null;
   private _gapsSurfacesCfg: SurfaceCfg<IGaps>[];
   private _arranging: boolean;
@@ -138,6 +143,7 @@ class TilingEngine {
     this.arrangeProcessId = null;
     this.makeWinActive = null;
     this._overCapacityMinimized = [];
+    this._lastFocused = new Map();
     this._defaultGaps = null;
     this._gapsSurfacesCfg = [];
     this._arranging = false;
@@ -725,8 +731,72 @@ class TilingEngine {
     toRestore.forEach((win) => win.window.setMinimizedByScript(false));
   }
 
-  private getTileables(srf: ISurface): ScreenData {
-    let visibles = this.windows.getVisibleWindows(srf);
+  /**
+   * Record the window the user was focused on, so that "before/after focus"
+   * can place a new window next to it.
+   *
+   * Only a committed tiled window qualifies: a window that has not been laid
+   * out yet is the new window itself, and a floating or docked one has no slot
+   * in the layout.
+   */
+  public rememberFocused(window: WindowClass): void {
+    if (!window.isAlive()) return;
+    if (!window.window.isCommittedEver || !window.isTiled) return;
+    this._lastFocused.set(window.surface.id, window);
+  }
+
+  /**
+   * Resolve where a group of new windows goes, given `newWindowPosition`.
+   *
+   * Returns null when there is no committed window to anchor on, which the
+   * caller handles as a batched startup.
+   */
+  private pickAnchor(
+    srf: ISurface,
+    tileables: WindowClass[],
+  ): { anchor: WindowClass; after: boolean } | null {
+    const position = CONFIG.newWindowPosition;
+    if (position === "before_focus" || position === "after_focus") {
+      const focused = this.resolveLastFocused(srf, tileables);
+      /* A stale entry falls back to the first committed window, keeping the
+       * side that the focused position asks for. */
+      if (focused !== null)
+        return { anchor: focused, after: position === "after_focus" };
+      const first = tileables.find((t) => t.window.isCommittedEver);
+      return first !== undefined
+        ? { anchor: first, after: position === "after_focus" }
+        : null;
+    }
+    const after = position === "second";
+    const first = tileables.find((t) => t.window.isCommittedEver);
+    return first !== undefined ? { anchor: first, after } : null;
+  }
+
+  /**
+   * Return the remembered focus on `srf` if it can still be an anchor, and
+   * drop the entry otherwise: the window may have been closed, moved to
+   * another surface, or started floating since it was focused.
+   */
+  private resolveLastFocused(
+    srf: ISurface,
+    tileables: WindowClass[],
+  ): WindowClass | null {
+    const remembered = this._lastFocused.get(srf.id);
+    if (remembered === undefined) return null;
+    const usable =
+      remembered.isAlive() &&
+      remembered.window.isCommittedEver &&
+      remembered.isTiled &&
+      remembered.surface.id === srf.id &&
+      tileables.indexOf(remembered) >= 0;
+    if (!usable) {
+      this._lastFocused.delete(srf.id);
+      return null;
+    }
+    return remembered;
+  }
+
+  private getTileables(srf: ISurface): ScreenData {    let visibles = this.windows.getVisibleWindows(srf);
     visibles.forEach((window) => {
       window.window.updateSrfTime(srf.id);
       if (!window.window.isCommittedEver && window.window.floatConfig.auto) {
@@ -751,22 +821,18 @@ class TilingEngine {
       newWins.length > 0 &&
       tileables.length > 1
     ) {
-      const anchor = tileables.find((t) => t.window.isCommittedEver);
-      if (anchor) {
-        this.windows.moveGroup(
-          newWins,
-          anchor,
-          CONFIG.newWindowPosition === "second",
-        );
+      const placement = this.pickAnchor(srf, tileables);
+      if (placement !== null) {
+        this.windows.moveGroup(newWins, placement.anchor, placement.after);
       } else {
         // A batched startup has no committed anchor. Reproduce the order that
         // sequential windowAdded arrangements would have produced without
         // arranging the whole workspace once per existing window.
+        const after = CONFIG.newWindowPosition === "second";
         let bootstrapAnchor = newWins[0];
         for (const window of newWins.slice(1)) {
-          const insertAfter = CONFIG.newWindowPosition === "second";
-          this.windows.move(window, bootstrapAnchor, insertAfter);
-          if (!insertAfter) bootstrapAnchor = window;
+          this.windows.move(window, bootstrapAnchor, after);
+          if (!after) bootstrapAnchor = window;
         }
       }
       tileables = this.windows.getVisibleTileables(srf);
@@ -1106,6 +1172,14 @@ class TilingEngine {
     this._overCapacityMinimized = this._overCapacityMinimized.filter(
       (win) => win !== window,
     );
+    this.forgetFocused(window);
+  }
+
+  /** Drop `window` from the remembered focus of every surface. */
+  private forgetFocused(window: WindowClass): void {
+    for (const [id, remembered] of this._lastFocused) {
+      if (remembered === window) this._lastFocused.delete(id);
+    }
   }
 
   /**
@@ -1123,6 +1197,7 @@ class TilingEngine {
       this._overCapacityMinimized = this._overCapacityMinimized.filter(
         (win) => win !== window,
       );
+      this.forgetFocused(window);
     }
   }
 

@@ -84,7 +84,12 @@ interface IConfig {
   focusMetaCfg: WinTypes;
   focusMoveScreensMeta: boolean;
   focusMoveVDesktopsMeta: boolean;
-  newWindowPosition: "last" | "first" | "second";
+  newWindowPosition:
+    | "last"
+    | "first"
+    | "second"
+    | "before_focus"
+    | "after_focus";
 
   //Rules
   ignoreClass: string[];

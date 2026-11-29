@@ -51,10 +51,12 @@ function buildController() {
   const restackCalls = [];
   const arrangeCalls = [];
   const focusRestackCalls = [];
+  const rememberedWindows = [];
   const engine = {
     layouts: { getCurrentLayout: () => spread },
     restackSpread: (...args) => restackCalls.push(args),
     restackSpreadOnFocus: (...args) => focusRestackCalls.push(args),
+    rememberFocused: (...args) => rememberedWindows.push(args),
     arrange: (...args) => arrangeCalls.push(args),
   };
   return {
@@ -64,6 +66,7 @@ function buildController() {
     restackCalls,
     arrangeCalls,
     focusRestackCalls,
+    rememberedWindows,
     controller: new context.TilingController(engine),
   };
 }

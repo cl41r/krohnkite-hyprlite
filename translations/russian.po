@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Krohnkite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 14:24+0300\n"
+"POT-Creation-Date: 2026-11-29 16:22+0300\n"
 "PO-Revision-Date: 2026-11-03 14:10+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -905,545 +905,553 @@ msgid "Last"
 msgstr "Последняя"
 
 #: KrohnkiteConfigForm%23224
+msgid "Before Focus"
+msgstr ""
+
+#: KrohnkiteConfigForm%23225
+msgid "After Focus"
+msgstr ""
+
+#: KrohnkiteConfigForm%23226
 msgid "Rules"
 msgstr "Правила"
 
-#: KrohnkiteConfigForm%23225
+#: KrohnkiteConfigForm%23227
 msgid "Ignore Windows"
 msgstr "Игнорировать Окна"
 
-#: KrohnkiteConfigForm%23226
+#: KrohnkiteConfigForm%23228
 msgid "By Title"
 msgstr "По Заголовку"
 
-#: KrohnkiteConfigForm%23227
+#: KrohnkiteConfigForm%23229
 msgid "By Class"
 msgstr "По Классу"
 
-#: KrohnkiteConfigForm%23228
+#: KrohnkiteConfigForm%23230
 msgid "Comma-separated list of window classes. Matching windows will not be tiled. These classes are always ignored: krunner, yakuake, spectacle, kded5, xwaylandvideobridge, plasmashell, ksplashqml, org.kde.plasmashell, org.kde.polkit-kde-authentication-agent-1, org.kde.kruler, kruler, kwin_wayland, ksmserver-logout-greeter, org.krohnkite.configurator"
 msgstr "Список классов окон (windowClass или ResourceClass) через запятую. Совпадающие окна будут игнорироваться. Эти классы игнорируются всегда: krunner, yakuake, spectacle, kded5, xwaylandvideobridge, plasmashell, ksplashqml, org.kde.plasmashell, org.kde.polkit-kde-authentication-agent-1, org.kde.kruler, kruler, kwin_wayland, ksmserver-logout-greeter, org.krohnkite.configurator"
 
-#: KrohnkiteConfigForm%23229
+#: KrohnkiteConfigForm%23231
 msgid "Comma-separated list of keywords(or substrings). Any windows with matching title will not be tiled."
 msgstr "Список ключевых слов (или подстрок) через запятую. Окна с совпадающим заголовком будут игнорироваться."
 
-#: KrohnkiteConfigForm%23230
+#: KrohnkiteConfigForm%23232
 msgid "By Role"
 msgstr "По Роли"
 
-#: KrohnkiteConfigForm%23231
+#: KrohnkiteConfigForm%23233
 msgid "Also match resource name"
 msgstr "Также сопоставлять имя ресурса"
 
-#: KrohnkiteConfigForm%23232
+#: KrohnkiteConfigForm%23234
 msgid "Also match the resource name in class rules, both for ignoring and for floating windows: the WM_CLASS instance name on X11, or the executable file name on Wayland. On Wayland every window of an application shares the executable name, so an entry such as \"kitty\" matches all kitty windows even when its class (app id) is changed with --class."
 msgstr "Также сопоставлять имя ресурса в правилах классов — как для игнорирования, так и для плавающих окон: имя экземпляра WM_CLASS в X11 или имя исполняемого файла в Wayland. В Wayland все окна приложения имеют одно и то же имя исполняемого файла, поэтому запись вроде \"kitty\" совпадёт со всеми окнами kitty, даже если их класс (app id) изменён через --class."
 
-#: KrohnkiteConfigForm%23233
+#: KrohnkiteConfigForm%23235
 msgid "Disable Tiling"
 msgstr "Отключение тайлинга"
 
-#: KrohnkiteConfigForm%23234
+#: KrohnkiteConfigForm%23236
 msgid "<html><head/><body><p>Comma-separated list of activity IDs. See Readme or Issue #125 to know IDs. Windows in corresponding activities will not be tiled.</p></body></html>"
 msgstr "<html><head/><body><p>Список ID активностей через запятую. См. README или Issue #125, чтобы узнать ID. Окна в соответствующих активностях будут игнорироваться.</p></body></html>"
 
-#: KrohnkiteConfigForm%23235
+#: KrohnkiteConfigForm%23237
 msgid "On Activity (activityId)"
 msgstr "На активности (activityId)"
 
-#: KrohnkiteConfigForm%23236
+#: KrohnkiteConfigForm%23238
 msgid "On Screen (name)"
 msgstr "На мониторе (имя)"
 
-#: KrohnkiteConfigForm%23237
+#: KrohnkiteConfigForm%23239
 msgid "Comma-separated list of screen names. Windows in corresponding screens will not be tiled."
 msgstr "Через запятую список имён мониторов. Окна на этих мониторах будут игнорироваться."
 
-#: KrohnkiteConfigForm%23238
+#: KrohnkiteConfigForm%23240
 msgid "On Virtual Desktop"
 msgstr "На Вирт.Раб.Столе"
 
-#: KrohnkiteConfigForm%23239
+#: KrohnkiteConfigForm%23241
 msgid "Comma-separated list of Virtual Desktops names. Windows corresponding to these will not be tiled."
 msgstr "Через запятую имена Виртуальных Рабочих Столов. Все окна на этих столах будут игнорироваться."
 
-#: KrohnkiteConfigForm%23240
+#: KrohnkiteConfigForm%23242
 msgid "Always, except by class"
 msgstr "Всегда, кроме классов"
 
-#: KrohnkiteConfigForm%23241
+#: KrohnkiteConfigForm%23243
 msgid "Comma-separated list of window classes. Matching windows will become tiled automatically."
 msgstr "Через запятую список классов окон. Совпадающие окна не будут проигнорированы."
 
-#: KrohnkiteConfigForm%23242
+#: KrohnkiteConfigForm%23244
 msgid "Screen default layout"
 msgstr "Схема по умолчанию для монитора"
 
-#: KrohnkiteConfigForm%23243
+#: KrohnkiteConfigForm%23245
 msgid "<html><head/><body><p>Comma-separated list OutputName:LayoutName. 'Layout' word can be omit. </p><p>2 monitors example: HDMI-A-1:spread,DP-2:tile</p><p>Example with desktop name: HDMI-A-1:Desktop 1:1,HDMI-A-1:Desktop 2:columns</p></body></html>"
 msgstr "<html><head/><body><p>Разделённый запятыми список OutputName:LayoutName. Слово 'Layout' можно опустить. </p><p>Пример для двух мониторов: HDMI-A-1:spread,DP-2:tile</p><p>Пример с именем рабочего стола: HDMI-A-1:Desktop 1:1,HDMI-A-1:Desktop 2:columns</p></body></html>"
 
-#: KrohnkiteConfigForm%23244
+#: KrohnkiteConfigForm%23246
 msgid "OutputName:LayoutName,..."
 msgstr "OutputName:LayoutName,..."
 
-#: KrohnkiteConfigForm%23245
+#: KrohnkiteConfigForm%23247
 msgid "Default floating windows settings"
 msgstr "Настройки плавающих окон по умолчанию"
 
-#: KrohnkiteConfigForm%23246
+#: KrohnkiteConfigForm%23248
 msgid "Height"
 msgstr "Высота"
 
-#: KrohnkiteConfigForm%23247
+#: KrohnkiteConfigForm%23249
 msgid "<html><head/><body><p>Percentage of the range from the top of the screen to the window placed in the center of the screen.Determines the randomization spread.</p></body></html>"
 msgstr "<html><head/><body><p>Процент диапазона от верхнего края экрана до окна, размещённого в центре экрана. Определяет разброс случайного позиционирования.</p></body></html>"
 
-#: KrohnkiteConfigForm%23248
+#: KrohnkiteConfigForm%23250
 msgid "Width "
 msgstr "Ширина"
 
-#: KrohnkiteConfigForm%23249
+#: KrohnkiteConfigForm%23251
 msgid "<html><head/><body><p>The initial width of a floating window in percent of the screen width.</p></body></html>"
 msgstr "<html><head/><body><p>Начальная ширина плавающего окна в процентах от ширины экрана.</p></body></html>"
 
-#: KrohnkiteConfigForm%23250
+#: KrohnkiteConfigForm%23252
 msgid "Randomize initial position "
 msgstr "Случайная начальная позиция "
 
-#: KrohnkiteConfigForm%23251
+#: KrohnkiteConfigForm%23253
 msgid "<html><head/><body><p>The initial height of a floating window in percent of the screen height.</p></body></html>"
 msgstr "<html><head/><body><p>Начальная высота плавающего окна в процентах от высоты экрана.</p></body></html>"
 
-#: KrohnkiteConfigForm%23252
+#: KrohnkiteConfigForm%23254
 msgid "Override native float size"
 msgstr "Переопределять собственный размер плавающего окна"
 
-#: KrohnkiteConfigForm%23253
+#: KrohnkiteConfigForm%23255
 msgid "Float window resize step"
 msgstr "Шаг изменения размера плавающего окна"
 
-#: KrohnkiteConfigForm%23254
+#: KrohnkiteConfigForm%23256
 msgid "<html><head/><body><p>Percentage of the range from the left border of the screen to the window placed in the center of the screen.Determines the randomization spread.</p></body></html>"
 msgstr "<html><head/><body><p>Процент диапазона от левого края экрана до окна, размещённого в центре экрана. Определяет разброс случайного позиционирования.</p></body></html>"
 
-#: KrohnkiteConfigForm%23255
+#: KrohnkiteConfigForm%23257
 msgid "<html><head/><body><p>What percentage of the screen width will the floating window expand or contract by each time the keyboard shortcut is pressed?</p></body></html>"
 msgstr "<html><head/><body><p>На сколько процентов ширины экрана плавающее окно будет расширяться или сужаться при каждом нажатии шортката?</p></body></html>"
 
-#: KrohnkiteConfigForm%23256
+#: KrohnkiteConfigForm%23258
 msgid "<html><head/><body><p>What percentage of the screen height will the floating window expand or contract by each time the keyboard shortcut is pressed?</p></body></html>"
 msgstr "<html><head/><body><p>На сколько процентов высоты экрана плавающее окно будет расширяться или сужаться при каждом нажатии шортката?</p></body></html>"
 
-#: KrohnkiteConfigForm%23257
+#: KrohnkiteConfigForm%23259
 msgid "This is mainly for debugging purpose, but can also be used to meet some specific requirements."
 msgstr "В основном для отладочных целей, но также может использоваться в специальных ситуациях."
 
-#: KrohnkiteConfigForm%23258
+#: KrohnkiteConfigForm%23260
 msgid "by default all new windows become floating"
 msgstr "по умолчанию все новые окна становятся плавающими"
 
-#: KrohnkiteConfigForm%23259
+#: KrohnkiteConfigForm%23261
 msgid "Float utility windows(applies to window type Dialog, Splash, Utility)"
 msgstr "Плавающие служебные окна (типы Dialog, Splash, Utility)"
 
-#: KrohnkiteConfigForm%23260
+#: KrohnkiteConfigForm%23262
 msgid "Override default floating window settings"
 msgstr "Переопределять настройки плавающих окон по умолчанию"
 
-#: KrohnkiteConfigForm%23261
+#: KrohnkiteConfigForm%23263
 msgid "<html><head/><body><p><span style=\" font-size:10pt;\">One rule per line. Format:</span></p><p><span style=\" font-size:10pt; font-weight:700;\">&lt;ClassName&gt;[,&lt;ClassName&gt;...][:&lt;Title&gt;]:&lt;param&gt;=&lt;value&gt;[,&lt;param&gt;=&lt;value&gt;...]</span></p><p><span style=\" font-size:10pt;\">Wrap title in [brackets] for substring match, e.g. [Firefox] matches &quot;Mozilla Firefox&quot;.</span></p><p><span style=\" font-size:10pt;\">Without brackets the title is matched exactly.<br/></span></p><p><span style=\" font-size:10pt;\">Class names match the window class (app id on Wayland). Resource names are matched only when <i>Also match resource name</i> is enabled in the Rules tab.<br/></span></p><p><span style=\" font-size:10pt;\">Examples:</span></p><p><span style=\" font-size:10pt;\">Make Krohnkite settings float:</span></p><p><span style=\" font-size:10pt; font-weight:700;\">systemsettings:Configure — System Settings:auto=1</span></p><p><span style=\" font-size:10pt;\">Windows with windowClass </span><span style=\" font-size:10pt; font-weight:700;\">konsole,kate </span><span style=\" font-size:10pt;\">will always be floating with init size width/height=60% of init screen and with left indent 120 pixel and top indent 10% of init screen height. </span></p><p><span style=\" font-size:10pt; font-weight:700;\">konsole,kate:width=60,height=60,li=120px,ti=10%</span></p><p><span style=\" font-size:10pt;\">Windows with windowClass 'firefox' and title contain 'Firefox' word will have width: 60%,height: native and will float when open by could be tile later.</span></p><p><span style=\" font-size:10pt; font-weight:700;\">firefox:[Firefox]:w=60,f=false,auto=true</span></p><p><span style=\" font-size:10pt;\">window with any class and 'gimp' title will have shoudFloat=true</span></p><p><span style=\" font-size:10pt; font-weight:700;\">:gimp: (all defaults) </span><span style=\" font-size:10pt;\"><br/></span></p><p><span style=\" font-size:10pt;\">Params could be omit:</span></p><p><span style=\" font-size:10pt;\">shoudFloat, f — makes window float forever. true or false (default: true)</span></p><p><span style=\" font-size:10pt;\">auto, a — open window float. true or false (default:  'by default all new windows become floating' flag value )</span></p><p><span style=\" font-size:10pt;\">width, w — 1-100 percent of screen (default: inherit global)</span></p><p><span style=\" font-size:10pt;\">height, h — 1-100 percent of screen (default: inherit global)</span></p><p><span style=\" font-size:10pt;\">leftIndent, left, li — offset from left in px (default) or % (e.g. 100, 50px, 20%). Default: inherit native</span></p><p><span style=\" font-size:10pt;\">topIndent, top, ti — offset from top in px (default) or % (e.g. 100, 50px, 20%). Default: inherit native</span></p><p><span style=\" font-size:10pt;\">stepWidth, sw — 0-100 percent of screen width by which the floating window move,expands/contracts per resize/move shortcut press (default: inherit global)</span></p><p><span style=\" font-size:10pt;\">stepHeight, sh — 0-100 percent of screen height by which the floating window move,expands/contracts per resize/move shortcut press (default: inherit global)</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:10pt;\">Одно правило на строку. Формат:</span></p><p><span style=\" font-size:10pt; font-weight:700;\">&lt;ClassName&gt;[,&lt;ClassName&gt;...][:&lt;Title&gt;]:&lt;param&gt;=&lt;value&gt;[,&lt;param&gt;=&lt;value&gt;...]</span></p><p><span style=\" font-size:10pt;\">Заключите заголовок в [квадратные скобки] для поиска по подстроке, например [Firefox] соответствует \"Mozilla Firefox\".</span></p><p><span style=\" font-size:10pt;\">Без скобок заголовок должен совпадать точно.<br/></span></p><p><span style=\" font-size:10pt;\">Имена классов сопоставляются с классом окна (app id в Wayland). Имена ресурсов сопоставляются только при включённой опции <i>Также сопоставлять имя ресурса</i> на вкладке «Правила».<br/></span></p><p><span style=\" font-size:10pt;\">Примеры:</span></p><p><span style=\" font-size:10pt;\">Сделать настройки Krohnkite плавающими:</span></p><p><span style=\" font-size:10pt; font-weight:700;\">systemsettings:Configure — System Settings:auto=1</span></p><p><span style=\" font-size:10pt;\">Окна с windowClass </span><span style=\" font-size:10pt; font-weight:700;\">konsole,kate </span><span style=\" font-size:10pt;\">всегда будут плавающими с начальным размером ширина/высота=60% от начального экрана, левым отступом 120 пикселей и верхним отступом 10% от начальной высоты экрана. </span></p><p><span style=\" font-size:10pt; font-weight:700;\">konsole,kate:width=60,height=60,li=120px,ti=10%</span></p><p><span style=\" font-size:10pt;\">Окна с windowClass 'firefox' и заголовком, содержащим слово 'Firefox', будут иметь ширину 60%, собственную высоту и открываться плавающими, но позже их можно будет затайлить.</span></p><p><span style=\" font-size:10pt; font-weight:700;\">firefox:[Firefox]:w=60,f=false,auto=true</span></p><p><span style=\" font-size:10pt;\">окно с любым классом и заголовком 'gimp' получит shoudFloat=true</span></p><p><span style=\" font-size:10pt; font-weight:700;\">:gimp: (все значения по умолчанию) </span><span style=\" font-size:10pt;\"><br/></span></p><p><span style=\" font-size:10pt;\">Параметры можно опускать:</span></p><p><span style=\" font-size:10pt;\">shoudFloat, f — делает окно плавающим навсегда. true или false (по умолчанию: true)</span></p><p><span style=\" font-size:10pt;\">auto, a — открывать окно плавающим. true или false (по умолчанию: значение флага 'по умолчанию все новые окна становятся плавающими')</span></p><p><span style=\" font-size:10pt;\">width, w — 1–100 процентов экрана (по умолчанию: наследовать глобальное)</span></p><p><span style=\" font-size:10pt;\">height, h — 1–100 процентов экрана (по умолчанию: наследовать глобальное)</span></p><p><span style=\" font-size:10pt;\">leftIndent, left, li — отступ слева в px (по умолчанию) или % (например, 100, 50px, 20%). По умолчанию: наследовать собственный</span></p><p><span style=\" font-size:10pt;\">topIndent, top, ti — отступ сверху в px (по умолчанию) или % (например, 100, 50px, 20%). По умолчанию: наследовать собственный</span></p><p><span style=\" font-size:10pt;\">stepWidth, sw — 0–100 процентов ширины экрана, на которые плавающее окно перемещается, расширяется или сужается при каждом нажатии шортката изменения размера/перемещения (по умолчанию: наследовать глобальное)</span></p><p><span style=\" font-size:10pt;\">stepHeight, sh — 0–100 процентов высоты экрана, на которые плавающее окно перемещается, расширяется или сужается при каждом нажатии шортката изменения размера/перемещения (по умолчанию: наследовать глобальное)</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23262
+#: KrohnkiteConfigForm%23264
 msgid "Dock"
 msgstr "Док"
 
-#: KrohnkiteConfigForm%23263
+#: KrohnkiteConfigForm%23265
 msgid "Order of docked windows"
 msgstr "Очерёдность пристыковки окон"
 
-#: KrohnkiteConfigForm%23264
+#: KrohnkiteConfigForm%23266
 msgid "Surfaces configuration"
 msgstr "Конфигурация поверхностей"
 
-#: KrohnkiteConfigForm%23265
+#: KrohnkiteConfigForm%23267
 msgid "Default settings for a docked window"
 msgstr "Параметры пристыкованного окна"
 
-#: KrohnkiteConfigForm%23266
+#: KrohnkiteConfigForm%23268
 msgid "Up/Bottom Dock"
 msgstr "Верхний/Нижний Док"
 
-#: KrohnkiteConfigForm%23267
+#: KrohnkiteConfigForm%23269
 msgid "Horizontal Spacer 'horizontalSpacer_5', 40 x 20"
 msgstr "Горизонтальный разделитель 'horizontalSpacer_5', 40 x 20"
 
-#: KrohnkiteConfigForm%23268
+#: KrohnkiteConfigForm%23270
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span><span style=\" font-weight:700;\">hh</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя:</span><span style=\" font-weight:700;\">hh</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23269
+#: KrohnkiteConfigForm%23271
 msgid " %"
 msgstr " %"
 
-#: KrohnkiteConfigForm%23270
+#: KrohnkiteConfigForm%23272
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">hw</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя: </span><span style=\" font-weight:700;\">hw</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23271
+#: KrohnkiteConfigForm%23273
 msgid "<html><head/><body><p>vw - short name</p></body></html>"
 msgstr "<html><head/><body><p>vw — короткое имя</p></body></html>"
 
-#: KrohnkiteConfigForm%23272
+#: KrohnkiteConfigForm%23274
 msgid "Wide"
 msgstr "Ширина"
 
-#: KrohnkiteConfigForm%23273
+#: KrohnkiteConfigForm%23275
 msgid "Gaps"
 msgstr "Отступы"
 
-#: KrohnkiteConfigForm%23274
+#: KrohnkiteConfigForm%23276
 msgid "Horizontal "
 msgstr "По ширине "
 
-#: KrohnkiteConfigForm%23275
+#: KrohnkiteConfigForm%23277
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">hgv</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя: </span><span style=\" font-weight:700;\">hgv</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23276
+#: KrohnkiteConfigForm%23278
 msgid " px"
 msgstr " px"
 
-#: KrohnkiteConfigForm%23277
+#: KrohnkiteConfigForm%23279
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span><span style=\" font-weight:700;\">hgh</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя:</span><span style=\" font-weight:700;\">hgh</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23278
+#: KrohnkiteConfigForm%23280
 msgid "Vertical"
 msgstr "По высоте"
 
-#: KrohnkiteConfigForm%23279
+#: KrohnkiteConfigForm%23281
 msgid "Alignment"
 msgstr "Выравнивание"
 
-#: KrohnkiteConfigForm%23280
+#: KrohnkiteConfigForm%23282
 msgid "Horizontal"
 msgstr "По ширине"
 
-#: KrohnkiteConfigForm%23281
+#: KrohnkiteConfigForm%23283
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">he</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя: </span><span style=\" font-weight:700;\">he</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23282
+#: KrohnkiteConfigForm%23284
 msgid "Outside"
 msgstr "Наружу"
 
-#: KrohnkiteConfigForm%23283
+#: KrohnkiteConfigForm%23285
 msgid "Middle"
 msgstr "Посередине"
 
-#: KrohnkiteConfigForm%23284
+#: KrohnkiteConfigForm%23286
 msgid "Inside"
 msgstr "Внутрь"
 
-#: KrohnkiteConfigForm%23285
+#: KrohnkiteConfigForm%23287
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span><span style=\" font-weight:700;\">ha</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя:</span><span style=\" font-weight:700;\">ha</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23286
+#: KrohnkiteConfigForm%23288
 msgid "Center"
 msgstr "По центру"
 
-#: KrohnkiteConfigForm%23287
+#: KrohnkiteConfigForm%23289
 msgid "Left/Right Dock"
 msgstr "Левый/Правый док"
 
-#: KrohnkiteConfigForm%23288
+#: KrohnkiteConfigForm%23290
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">vh</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя: </span><span style=\" font-weight:700;\">vh</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23289
+#: KrohnkiteConfigForm%23291
 msgid "Horizontal Spacer 'horizontalSpacer_4', 40 x 20"
 msgstr "Горизонтальный разделитель 'horizontalSpacer_4', 40 x 20"
 
-#: KrohnkiteConfigForm%23290
+#: KrohnkiteConfigForm%23292
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">vw</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя: </span><span style=\" font-weight:700;\">vw</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23291
+#: KrohnkiteConfigForm%23293
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span><span style=\" font-weight:700;\">vgh</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя:</span><span style=\" font-weight:700;\">vgh</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23292
+#: KrohnkiteConfigForm%23294
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name:</span><span style=\" font-weight:700;\">vgv</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя:</span><span style=\" font-weight:700;\">vgv</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23293
+#: KrohnkiteConfigForm%23295
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">va</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя: </span><span style=\" font-weight:700;\">va</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23294
+#: KrohnkiteConfigForm%23296
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">short name: </span><span style=\" font-weight:700;\">ve</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">короткое имя: </span><span style=\" font-weight:700;\">ve</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23295
+#: KrohnkiteConfigForm%23297
 msgid "Window class configuration"
 msgstr "Конфигурация класса окна"
 
-#: KrohnkiteConfigForm%23296
+#: KrohnkiteConfigForm%23298
 msgid "<html><head/><body><p>Overriding default parameters for the specified WindowClass. Format:</p><p><span style=\" font-weight:700;\">WindowClass</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">SpecialFlag,SpecialFlag...</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">shortname=value,shortname=value...&lt;Enter&gt;</span></p><p>format with specified titlе, you can specify only part of the title by writing it in square brackets:</p><p><span style=\" font-weight:700;\">WindowClass</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">Title</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">SpecialFlag,SpecialFlag...</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">shortname=value,shortname=value...&lt;Enter&gt;</span></p><p><span style=\" font-weight:700;\">pin - </span>docked window with this flag will displace another if their positions are equal.</p><p><span style=\" font-weight:700;\">left,right,top,bottom</span> - you can use one them to explicitly set the initial position.</p><p><span style=\" font-weight:700;\">auto</span> - automatically makes a window docked. Krohnkite version &gt;=0.9.9.1</p><p>You can only write down the parameters you want to change. You can see the short name of the parameter if you hover over any default parameter above.</p><p>Examples:</p><p>1. if Elisa switches to dock it will have higher priority, top dock position and 10% of screen height </p><p>org.kde.elisa<span style=\" font-weight:700;\">:pin,top:hh=10</span></p><p>2. Conky automatic docking:     <span style=\" font-family:'Hack'; font-weight:700;\">Conky</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-family:'Hack'; font-weight:700;\">auto</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-family:'Hack'; font-weight:700;\"/></p><p><span style=\" font-family:'Hack';\">3.With title specified: </span><span style=\" font-weight:700;\">com.obsproject.Studio</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">Scripts</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">auto,left</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">vw=50</span></p></body></html>"
 msgstr "<html><head/><body><p>Переопределение параметров по умолчанию для указанного WindowClass. Формат:</p><p><span style=\" font-weight:700;\">WindowClass</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">SpecialFlag,SpecialFlag...</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">shortname=value,shortname=value...&lt;Enter&gt;</span></p><p>формат с указанием заголовка: можно задать только часть заголовка, заключив её в квадратные скобки:</p><p><span style=\" font-weight:700;\">WindowClass</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">Title</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">SpecialFlag,SpecialFlag...</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">shortname=value,shortname=value...&lt;Enter&gt;</span></p><p><span style=\" font-weight:700;\">pin - </span>пристыкованное окно с этим флагом вытеснит другое, если их позиции совпадают.</p><p><span style=\" font-weight:700;\">left,right,top,bottom</span> - можно использовать один из них, чтобы явно задать начальную позицию.</p><p><span style=\" font-weight:700;\">auto</span> - автоматически делает окно пристыкованным. Krohnkite версии &gt;=0.9.9.1</p><p>Можно указывать только те параметры, которые нужно изменить. Короткое имя параметра отображается при наведении на любой параметр по умолчанию выше.</p><p>Примеры:</p><p>1. если Elisa переключится в док, у неё будет более высокий приоритет, верхняя позиция дока и 10% высоты экрана </p><p>org.kde.elisa<span style=\" font-weight:700;\">:pin,top:hh=10</span></p><p>2. Автоматическая пристыковка Conky:     <span style=\" font-family:'Hack'; font-weight:700;\">Conky</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-family:'Hack'; font-weight:700;\">auto</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-family:'Hack'; font-weight:700;\"/></p><p><span style=\" font-family:'Hack';\">3. С указанием заголовка: </span><span style=\" font-weight:700;\">com.obsproject.Studio</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">Scripts</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">auto,left</span><span style=\" font-weight:700; color:#ff0000;\">:</span><span style=\" font-weight:700;\">vw=50</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23297
+#: KrohnkiteConfigForm%23299
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">Overriding default parameters for every surface. Format: </span><span style=\" font-size:12pt; font-weight:700;\">OuputName:ActivityId:VirtualDesktopName:shortname=value,shortname=value... &lt;Enter&gt;</span></p><p><span style=\" font-size:12pt;\">You can only write down parameters you want to change. You can see the short name of the parameter if you hover over any default parameter above.</span></p><p><span style=\" font-size:12pt;\">Next example override three params on all surfaces with OutputName=HDMI-A-1 </span></p><p><span style=\" font-size:12pt; font-weight:700;\">HDMI-A-1:::hh=80,vw=80,ha=left</span></p><p><span style=\" font-size:12pt;\">this one, will override two params only for defined display, virtual desktop and activity</span></p><p><span style=\" font-size:12pt; font-weight:700;\">HDMI-A-1:99e10d31-e8f3-44aa-bbed-2a543f13fa54:Desktop 1:vg=5,va=2</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">Переопределение параметров по умолчанию для каждой поверхности. Формат: </span><span style=\" font-size:12pt; font-weight:700;\">OuputName:ActivityId:VirtualDesktopName:shortname=value,shortname=value... &lt;Enter&gt;</span></p><p><span style=\" font-size:12pt;\">Указывайте только те параметры, которые хотите изменить. Короткие имена параметров отображаются при наведении на любой параметр по умолчанию выше.</span></p><p><span style=\" font-size:12pt;\">Следующий пример переопределяет три параметра на всех поверхностях с OutputName=HDMI-A-1 </span></p><p><span style=\" font-size:12pt; font-weight:700;\">HDMI-A-1:::hh=80,vw=80,ha=left</span></p><p><span style=\" font-size:12pt;\">этот пример переопределяет два параметра только для указанного монитора, виртуального рабочего стола и активности</span></p><p><span style=\" font-size:12pt; font-weight:700;\">HDMI-A-1:99e10d31-e8f3-44aa-bbed-2a543f13fa54:Desktop 1:vg=5,va=2</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23298
+#: KrohnkiteConfigForm%23300
 msgid "Dragging settings"
 msgstr "Настройки перетаскивания"
 
-#: KrohnkiteConfigForm%23299
+#: KrohnkiteConfigForm%23301
 msgid "Border"
 msgstr "Рамка"
 
-#: KrohnkiteConfigForm%23300
+#: KrohnkiteConfigForm%23302
 msgid "<html><head/><body><p>Fill color of the rectangle shown while dragging a window over a dock slot. <span style=\" font-weight:700; text-decoration: underline;\">Default value</span>: Red:<span style=\" font-weight:700;\">61</span>, Green:<span style=\" font-weight:700;\">135</span>, Blue:<span style=\" font-weight:700;\">240</span>, Alpha:<span style=\" font-weight:700;\">77</span></p></body></html>"
 msgstr "<html><head/><body><p>Цвет заливки прямоугольника, отображаемого при перетаскивании окна над слотом дока. <span style=\" font-weight:700; text-decoration: underline;\">Значение по умолчанию</span>: красный:<span style=\" font-weight:700;\">61</span>, зелёный:<span style=\" font-weight:700;\">135</span>, синий:<span style=\" font-weight:700;\">240</span>, альфа:<span style=\" font-weight:700;\">77</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23301
+#: KrohnkiteConfigForm%23303
 msgid "<html><head/><body><p>Thickness in pixels of the bottom screen edge that docks a dragged window. Set to 0 to disable docking to the bottom edge.</p></body></html>"
 msgstr "<html><head/><body><p>Толщина в пикселях нижнего края экрана, у которого пристыковывается перетаскиваемое окно. Установите 0, чтобы отключить пристыковку к нижнему краю.</p></body></html>"
 
-#: KrohnkiteConfigForm%23302
+#: KrohnkiteConfigForm%23304
 msgid "Top "
 msgstr "Верхний"
 
-#: KrohnkiteConfigForm%23303
+#: KrohnkiteConfigForm%23305
 msgid "<html><head/><body><p>Thickness in pixels of the right screen edge that docks a dragged window. Set to 0 to disable docking to the right edge.</p></body></html>"
 msgstr "<html><head/><body><p>Толщина в пикселях правого края экрана, у которого пристыковывается перетаскиваемое окно. Установите 0, чтобы отключить пристыковку к правому краю.</p></body></html>"
 
-#: KrohnkiteConfigForm%23304
+#: KrohnkiteConfigForm%23306
 msgid "<html><head/><body><p>Thickness in pixels of the top screen edge that docks a dragged window. Set to 0 to disable docking to the top edge.</p></body></html>"
 msgstr "<html><head/><body><p>Толщина в пикселях верхнего края экрана, у которого пристыковывается перетаскиваемое окно. Установите 0, чтобы отключить пристыковку к верхнему краю.</p></body></html>"
 
-#: KrohnkiteConfigForm%23305
+#: KrohnkiteConfigForm%23307
 msgid "<html><head/><body><p>Thickness in pixels of the left screen edge that docks a dragged window. Set to 0 to disable docking to the left edge.</p></body></html>"
 msgstr "<html><head/><body><p>Толщина в пикселях левого края экрана, у которого пристыковывается перетаскиваемое окно. Установите 0, чтобы отключить пристыковку к левому краю.</p></body></html>"
 
-#: KrohnkiteConfigForm%23306
+#: KrohnkiteConfigForm%23308
 msgid "Frame"
 msgstr "Заливка"
 
-#: KrohnkiteConfigForm%23307
+#: KrohnkiteConfigForm%23309
 msgid "<html><head/><body><p>Border color of the rectangle shown while dragging a window over a dock slot. <span style=\" font-weight:700; text-decoration: underline;\">Default value</span>: Red:<span style=\" font-weight:700;\">61</span>, Green:<span style=\" font-weight:700;\">135</span>, Blue:<span style=\" font-weight:700;\">240</span>, Alpha:<span style=\" font-weight:700;\">230</span></p></body></html>"
 msgstr "<html><head/><body><p>Цвет рамки прямоугольника, отображаемого при перетаскивании окна над слотом дока. <span style=\" font-weight:700; text-decoration: underline;\">Значение по умолчанию</span>: красный:<span style=\" font-weight:700;\">61</span>, зелёный:<span style=\" font-weight:700;\">135</span>, синий:<span style=\" font-weight:700;\">240</span>, альфа:<span style=\" font-weight:700;\">230</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23308
+#: KrohnkiteConfigForm%23310
 msgid "Options"
 msgstr "Опции"
 
-#: KrohnkiteConfigForm%23309
+#: KrohnkiteConfigForm%23311
 msgid "Window Layer"
 msgstr "Слой окна"
 
-#: KrohnkiteConfigForm%23310
+#: KrohnkiteConfigForm%23312
 msgid "Above"
 msgstr "Выше"
 
-#: KrohnkiteConfigForm%23311
+#: KrohnkiteConfigForm%23313
 msgid "Float  "
 msgstr "Плавающие"
 
-#: KrohnkiteConfigForm%23312
+#: KrohnkiteConfigForm%23314
 msgid "The Sole Window properties"
 msgstr "Свойства единственного окна"
 
-#: KrohnkiteConfigForm%23313
+#: KrohnkiteConfigForm%23315
 msgid "No Borders"
 msgstr "Убрать обрамление"
 
-#: KrohnkiteConfigForm%23314
+#: KrohnkiteConfigForm%23316
 msgid "No Gaps"
 msgstr "Убрать отступы"
 
-#: KrohnkiteConfigForm%23315
+#: KrohnkiteConfigForm%23317
 msgid "Output Override"
 msgstr "Переопределение для монитора"
 
-#: KrohnkiteConfigForm%23316
+#: KrohnkiteConfigForm%23318
 msgid "<html><head/><body><p>Comma-separated list to override the default Sole Window properties parameters: OutputName:Width:Height:NoBorders:NoGaps. Width and Height in % and can be from 1 to 100, NoBorders and NoGaps can be 0 or 1. You can omit parameters for example <span style=\" font-weight:700;\">DP-1:50</span> means you override only width to 50% on <span style=\" font-weight:700;\">DP-1</span> monitor. </p><p>Note. If you enable the No Gap option, this means that width and height no longer matter.</p><p><br/>Two monitors example:<span style=\" font-weight:700;\"> DP-1:::1:1,DP-2:80:70</span></p><p>on<span style=\" font-weight:700;\"> DP-1 </span>no Borders nor Gaps, on DP-2: 80% Width and 70% Height</p></body></html>"
 msgstr "<html><head/><body><p>Список через запятую для переопределения параметров свойств единственного окна: OutputName:Width:Height:NoBorders:NoGaps. Width и Height задаются в % от 1 до 100; NoBorders и NoGaps могут быть 0 или 1. Параметры можно опускать, например <span style=\" font-weight:700;\">DP-1:50</span> означает, что на мониторе <span style=\" font-weight:700;\">DP-1</span> переопределяется только ширина до 50%. </p><p>Примечание. Если включена опция No Gap, ширина и высота больше не имеют значения.</p><p><br/>Пример с двумя мониторами:<span style=\" font-weight:700;\"> DP-1:::1:1,DP-2:80:70</span></p><p>на<span style=\" font-weight:700;\"> DP-1 </span>без рамок и отступов, на DP-2: ширина 80% и высота 70%</p></body></html>"
 
-#: KrohnkiteConfigForm%23317
+#: KrohnkiteConfigForm%23319
 msgid "OutputName:Width:Height,NoBorders,NoGaps,..."
 msgstr "OutputName:Width:Height,NoBorders,NoGaps,..."
 
-#: KrohnkiteConfigForm%23318
+#: KrohnkiteConfigForm%23320
 msgid "Unfitted Windows"
 msgstr "Не помещающиеся окна"
 
-#: KrohnkiteConfigForm%23319
+#: KrohnkiteConfigForm%23321
 msgid "If enable make all windows floating if the maximum size to small for tile"
 msgstr "Если включено, делать все окна плавающими, если их максимальный размер меньше размера плитки."
 
-#: KrohnkiteConfigForm%23320
+#: KrohnkiteConfigForm%23322
 msgid "make floating if  max. size of window less than Tile size "
 msgstr "делать плавающими, если макс. размер окна меньше размера плитки "
 
-#: KrohnkiteConfigForm%23321
+#: KrohnkiteConfigForm%23323
 msgid "If enable make all windows floating if they minimum size to large for tile"
 msgstr "Если включено, делать все окна плавающими, если их минимальный размер больше размера плитки."
 
-#: KrohnkiteConfigForm%23322
+#: KrohnkiteConfigForm%23324
 msgid "(Experimental)make floating if  min. size of window greater than Tile size "
 msgstr "(Экспериментально) делать плавающими, если мин. размер окна больше размера плитки "
 
-#: KrohnkiteConfigForm%23323
+#: KrohnkiteConfigForm%23325
 msgid "Notifications"
 msgstr "Оповещения"
 
-#: KrohnkiteConfigForm%23324
+#: KrohnkiteConfigForm%23326
 msgid "<html><head/><body><p>Set the time (in milliseconds) for how long a pop-up notification will remain visible before it automatically disappears. A value of 0 will disable notifications.</p></body></html>"
 msgstr "<html><head/><body><p>Время (в миллисекундах), в течение которого всплывающее уведомление остаётся видимым до автоматического исчезновения. Значение 0 отключает уведомления.</p></body></html>"
 
-#: KrohnkiteConfigForm%23325
+#: KrohnkiteConfigForm%23327
 msgid " ms"
 msgstr " мс"
 
-#: KrohnkiteConfigForm%23326
+#: KrohnkiteConfigForm%23328
 msgid "Duration  "
 msgstr "Длительность "
 
-#: KrohnkiteConfigForm%23327
+#: KrohnkiteConfigForm%23329
 msgid "All tiled windows will have no borders. Borders will be added back if window become float."
 msgstr "Все тайлинговые окна будут без рамок. Рамки вернутся, если окно станет плавающим."
 
-#: KrohnkiteConfigForm%23328
+#: KrohnkiteConfigForm%23330
 msgid "Use separate layouts and window split ratios for each Activity"
 msgstr "Использовать отдельные схемы и пропорции разделения окон для каждой активности"
 
-#: KrohnkiteConfigForm%23329
+#: KrohnkiteConfigForm%23331
 msgid "Use separate layouts and window split ratios for each Desktop"
 msgstr "Использовать отдельные схемы и пропорции разделения окон для каждого виртуального рабочего стола"
 
-#: KrohnkiteConfigForm%23330
+#: KrohnkiteConfigForm%23332
 msgid "Remove borders of tiled windows"
 msgstr "Удалять рамки у тайлинговых окон"
 
-#: KrohnkiteConfigForm%23331
+#: KrohnkiteConfigForm%23333
 msgid "Virtual Keyboard support"
 msgstr "Поддержка виртуальной клавиатуры"
 
-#: KrohnkiteConfigForm%23332
+#: KrohnkiteConfigForm%23334
 msgid "Always preserve the tiling status of a window upon dragging"
 msgstr "Сохранять окно тайлинговым во время перетаскивания"
 
-#: KrohnkiteConfigForm%23333
+#: KrohnkiteConfigForm%23335
 msgid "Keep a newly opened window invisible until the compositor has applied its tiled position. Prevents a window from being shown at the default position first, which is noticeable on slower systems."
 msgstr ""
 
-#: KrohnkiteConfigForm%23334
+#: KrohnkiteConfigForm%23336
 msgid "Hide new windows until Krohnkite has placed them"
 msgstr ""
 
-#: KrohnkiteConfigForm%23335
+#: KrohnkiteConfigForm%23337
 msgid "Draw a translucent rectangle at the dock slot a dragged window will occupy when the drag is over."
 msgstr "Рисовать полупрозрачный прямоугольник в слоте дока, который займёт перетаскиваемое окно после отпускания."
 
-#: KrohnkiteConfigForm%23336
+#: KrohnkiteConfigForm%23338
 msgid "Show a preview rectangle when dragging a window over a dock slot"
 msgstr "Показывать прямоугольник-предпросмотр при перетаскивании окна над слотом дока"
 
-#: KrohnkiteConfigForm%23337
+#: KrohnkiteConfigForm%23339
 msgid "Prevent windows from minimizing (experimental)"
 msgstr "Предотвращать сворачивание окон (экспериментально)"
 
-#: KrohnkiteConfigForm%23338
+#: KrohnkiteConfigForm%23340
 msgid "Prevent window from protruding from its screen"
 msgstr "Предотвращать выход окна за границы экрана"
 
-#: KrohnkiteConfigForm%23339
+#: KrohnkiteConfigForm%23341
 msgid "<html><head/><body><p>If enabled, all windows with property skipPager=true become floating. You can create KDE Window Rule and force  skipPager=true.</p></body></html>"
 msgstr "<html><head/><body><p>Если включено, все окна со свойством skipPager=true становятся плавающими. Можно создать правило окна KDE и принудительно задать skipPager=true.</p></body></html>"
 
-#: KrohnkiteConfigForm%23340
+#: KrohnkiteConfigForm%23342
 msgid "Make the window float if its property: skipPager=true (HACK)"
 msgstr "Делать окно плавающим, если его свойство: skipPager=true (HACK)"
 
-#: KrohnkiteConfigForm%23341
+#: KrohnkiteConfigForm%23343
 msgid "Log"
 msgstr "Лог"
 
-#: KrohnkiteConfigForm%23342
+#: KrohnkiteConfigForm%23344
 msgid "Use this option to debug the script or submit detailed bug report."
 msgstr "Используйте эту опцию для отладки скрипта или отправки подробного отчёта об ошибке."
 
-#: KrohnkiteConfigForm%23343
+#: KrohnkiteConfigForm%23345
 msgid "Logging"
 msgstr "Логирование"
 
-#: KrohnkiteConfigForm%23344
+#: KrohnkiteConfigForm%23346
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that Krohnkite indexes and manages</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">Логировать все окна, которые Krohnkite индексирует и которыми управляет</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23345
+#: KrohnkiteConfigForm%23347
 msgid "Added new windows"
 msgstr "Добавленные новые окна"
 
-#: KrohnkiteConfigForm%23346
+#: KrohnkiteConfigForm%23348
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that Krohnkite does not manage for many reasons: service, dialog, etc.</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">Логировать все окна, которыми Krohnkite не управляет по разным причинам: service, dialog и т.д.</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23347
+#: KrohnkiteConfigForm%23349
 msgid "Filtered new windows"
 msgstr "Отфильтрованные новые окна"
 
-#: KrohnkiteConfigForm%23348
+#: KrohnkiteConfigForm%23350
 msgid "<html><head/><body><p><span style=\" font-size:12pt;\">logs all windows that Krohkite could manage if not for the filters in the configuration</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:12pt;\">Логировать все окна, которыми Krohnkite мог бы управлять, если бы они не были отфильтрованы конфигурацией.</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23349
+#: KrohnkiteConfigForm%23351
 msgid "Unmanaged new windows"
 msgstr "Неуправляемые новые окна"
 
-#: KrohnkiteConfigForm%23350
+#: KrohnkiteConfigForm%23352
 msgid "<html><head/><body><h4 style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:medium; font-weight:700;\">Filtering log modules</span></h4><p>the group of the log modules checkbox enables the entire group of log modules at once and in order to include only certain modules there is a line-edit nearby. Examples:</p><ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">1,4-</span> - enable only the first and from the fourth to the last module</li><li style=\" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">!1,4-6</span> - the exclamation mark at the beginning turns on the exclude mode, so this line will enable all modules except 1 and from 4 to 6. <span style=\" font-family:'Hack';\">!</span> - the exclamation mark you can use only once in the beginning, to enable the exclude mode.</li></ul></body></html>"
 msgstr "<html><head/><body><h4 style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:medium; font-weight:700;\">Фильтрация лог-модулей</span></h4><p>Флажок группы лог-модулей включает всю группу сразу; чтобы включить только определённые модули, используйте поле ввода рядом. Примеры:</p><ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\"><li style=\" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">1,4-</span> — включить только первый модуль и все модули с четвёртого до последнего</li><li style=\" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'Hack';\">!1,4-6</span> — восклицательный знак в начале включает режим исключения: эта строка включит все модули, кроме 1 и с 4 по 6. <span style=\" font-family:'Hack';\">!</span> — восклицательный знак можно использовать только один раз, в начале, чтобы включить режим исключения.</li></ul></body></html>"
 
-#: KrohnkiteConfigForm%23351
+#: KrohnkiteConfigForm%23353
 msgid "filter log modules popup tooltip <<<hover me>>>"
 msgstr "Подсказка фильтра лог-модулей <<<наведи на меня>>>"
 
-#: KrohnkiteConfigForm%23352
+#: KrohnkiteConfigForm%23354
 msgid "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">Workspace signals log modules</span></h5><p><span style=\" font-size:11pt;\">1. screensChanged</span></p><p><span style=\" font-size:11pt;\">2. virtualScreenGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. currentActivityChanged</span></p><p><span style=\" font-size:11pt;\">4. currentDesktopChanged</span></p><p><span style=\" font-size:11pt;\">5. windowAdded</span></p><p><span style=\" font-size:11pt;\">6. windowActivated</span></p><p><span style=\" font-size:11pt;\">7. windowRemoved</span></p><p><span style=\" font-size:11pt;\">8. surfaceChanged</span></p><p><br/></p></body></html>"
 msgstr "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">Лог-модули сигналов рабочего пространства</span></h5><p><span style=\" font-size:11pt;\">1. screensChanged</span></p><p><span style=\" font-size:11pt;\">2. virtualScreenGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. currentActivityChanged</span></p><p><span style=\" font-size:11pt;\">4. currentDesktopChanged</span></p><p><span style=\" font-size:11pt;\">5. windowAdded</span></p><p><span style=\" font-size:11pt;\">6. windowActivated</span></p><p><span style=\" font-size:11pt;\">7. windowRemoved</span></p><p><span style=\" font-size:11pt;\">8. surfaceChanged</span></p><p><br/></p></body></html>"
 
-#: KrohnkiteConfigForm%23353
+#: KrohnkiteConfigForm%23355
 msgid "<html><head/><body><p><span style=\" font-size:11pt; font-weight:700;\">All other log modules</span></p><p><span style=\" font-size:11pt;\">1. shortcut</span></p><p><span style=\" font-size:11pt;\">2. arrangeScreen</span></p><p><span style=\" font-size:11pt;\">3. printConfig</span></p><p><span style=\" font-size:11pt;\">4. setTimeout</span></p><p><span style=\" font-size:11pt;\">5. window</span></p><p><span style=\" font-size:11pt;\">6. dbus</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:11pt; font-weight:700;\">Все прочие лог-модули</span></p><p><span style=\" font-size:11pt;\">1. shortcut</span></p><p><span style=\" font-size:11pt;\">2. arrangeScreen</span></p><p><span style=\" font-size:11pt;\">3. printConfig</span></p><p><span style=\" font-size:11pt;\">4. setTimeout</span></p><p><span style=\" font-size:11pt;\">5. window</span></p><p><span style=\" font-size:11pt;\">6. dbus</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23354
+#: KrohnkiteConfigForm%23356
 msgid "Workspace signals"
 msgstr "Сигналы рабочего пространства"
 
-#: KrohnkiteConfigForm%23355
+#: KrohnkiteConfigForm%23357
 msgid "Window signals     "
 msgstr "Сигналы окна"
 
-#: KrohnkiteConfigForm%23356
+#: KrohnkiteConfigForm%23358
 msgid "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">Window signals log modules</span></h5><p><span style=\" font-size:11pt;\">1. activitiesChanged</span></p><p><span style=\" font-size:11pt;\">2. bufferGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. desktopsChanged</span></p><p><span style=\" font-size:11pt;\">4. fullScreenChanged</span></p><p><span style=\" font-size:11pt;\">5. interactiveMoveResizeStepped</span></p><p><span style=\" font-size:11pt;\">6. maximizedAboutToChange</span></p><p><span style=\" font-size:11pt;\">7. minimizedChanged</span></p><p><span style=\" font-size:11pt;\">8. moveResizedChanged</span></p><p><span style=\" font-size:11pt;\">9. outputChanged</span></p><p><span style=\" font-size:11pt;\">10. stackingOrderChanged</span></p></body></html>"
 msgstr "<html><head/><body><h5 style=\" margin-top:12px; margin-bottom:4px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-size:11pt; font-weight:700;\">Лог-модули сигналов окна</span></h5><p><span style=\" font-size:11pt;\">1. activitiesChanged</span></p><p><span style=\" font-size:11pt;\">2. bufferGeometryChanged</span></p><p><span style=\" font-size:11pt;\">3. desktopsChanged</span></p><p><span style=\" font-size:11pt;\">4. fullScreenChanged</span></p><p><span style=\" font-size:11pt;\">5. interactiveMoveResizeStepped</span></p><p><span style=\" font-size:11pt;\">6. maximizedAboutToChange</span></p><p><span style=\" font-size:11pt;\">7. minimizedChanged</span></p><p><span style=\" font-size:11pt;\">8. moveResizedChanged</span></p><p><span style=\" font-size:11pt;\">9. outputChanged</span></p><p><span style=\" font-size:11pt;\">10. stackingOrderChanged</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23357
+#: KrohnkiteConfigForm%23359
 msgid "Other                       "
 msgstr "Другие                       "
 
-#: KrohnkiteConfigForm%23358
+#: KrohnkiteConfigForm%23360
 msgid "<html><head/><body><p><span style=\" font-size:11pt;\">Also, in addition to the fact that you can include only the modules you need, you can enable </span><span style=\" font-family:'Hack'; font-size:11pt;\">Filter</span><span style=\" font-size:11pt;\"> checkbox and use other filters in filter line edit:</span></p><p><span style=\" font-size:11pt;\">- </span><span style=\" font-size:11pt; font-weight:700;\">winclass</span></p><p><span style=\" font-size:11pt;\">Examples:</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">winclass=[konsole]</span><span style=\" font-size:11pt; font-weight:700;\"/><span style=\" font-size:11pt;\">- some modules may be filtered by a window class, so this logs modules will show only windows with class that contains </span><span style=\" font-family:'Hack'; font-size:11pt;\">konsole</span><span style=\" font-size:11pt;\"> word.</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">!winclass=org.kde.elisa:org.kde.ruler</span><span style=\" font-size:11pt;\"> -Exclude Elisa and Kruler from log output</span></p></body></html>"
 msgstr "<html><head/><body><p><span style=\" font-size:11pt;\">Помимо выбора только нужных модулей, можно включить </span><span style=\" font-family:'Hack'; font-size:11pt;\">Фильтр</span><span style=\" font-size:11pt;\"> и использовать дополнительные фильтры в строке фильтра:</span></p><p><span style=\" font-size:11pt;\">- </span><span style=\" font-size:11pt; font-weight:700;\">winclass</span></p><p><span style=\" font-size:11pt;\">Примеры:</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">winclass=[konsole]</span><span style=\" font-size:11pt; font-weight:700;\"/><span style=\" font-size:11pt;\"> — некоторые модули можно отфильтровать по классу окна; тогда лог-модули будут показывать только окна, класс которых содержит слово </span><span style=\" font-family:'Hack'; font-size:11pt;\">konsole</span><span style=\" font-size:11pt;\">.</span></p><p><span style=\" font-family:'Hack'; font-size:11pt;\">- </span><span style=\" font-family:'Hack'; font-size:11pt; font-weight:700;\">!winclass=org.kde.elisa:org.kde.ruler</span><span style=\" font-size:11pt;\"> — исключить Elisa и Kruler из вывода лога</span></p></body></html>"
 
-#: KrohnkiteConfigForm%23359
+#: KrohnkiteConfigForm%23361
 msgid "Filter"
 msgstr "Фильтр"

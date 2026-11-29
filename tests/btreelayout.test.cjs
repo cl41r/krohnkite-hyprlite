@@ -203,6 +203,30 @@ test('newWindowPosition "first" puts the new window in the first half', () => {
   assert.deepEqual(geometryOf(b), [0, 0, 795, 900]);
 });
 
+test('newWindowPosition "before_focus" puts the new window in the first half', () => {
+  const scene = buildScene();
+  const a = addWindow(scene, 'a');
+  const b = addWindow(scene, 'b');
+  scene.api.CONFIG.newWindowPosition = 'before_focus';
+
+  applyLayout(scene, ['a', 'b']);
+
+  assert.deepEqual(geometryOf(a), [805, 0, 795, 900]);
+  assert.deepEqual(geometryOf(b), [0, 0, 795, 900]);
+});
+
+test('newWindowPosition "after_focus" keeps the second (default) half', () => {
+  const scene = buildScene();
+  const a = addWindow(scene, 'a');
+  const b = addWindow(scene, 'b');
+  scene.api.CONFIG.newWindowPosition = 'after_focus';
+
+  applyLayout(scene, ['a', 'b']);
+
+  assert.deepEqual(geometryOf(a), [0, 0, 795, 900]);
+  assert.deepEqual(geometryOf(b), [805, 0, 795, 900]);
+});
+
 test('every new window splits the previously inserted one', () => {
   const scene = buildScene();
   const a = addWindow(scene, 'a');

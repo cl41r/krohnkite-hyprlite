@@ -4798,6 +4798,16 @@
               <string>Second</string>
              </property>
             </item>
+            <item>
+             <property name="text">
+              <string>Before Focus</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>After Focus</string>
+             </property>
+            </item>
            </widget>
           </item>
          </layout>

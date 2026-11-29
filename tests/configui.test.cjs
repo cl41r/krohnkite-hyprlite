@@ -75,6 +75,41 @@ for (const { key, def } of SUBOPTIONS) {
   });
 }
 
+test('the new-window position combo box matches the config array', () => {
+  const ui = fs.readFileSync(path.join(ROOT, 'res/config.ui'), 'utf8');
+  const kwinconfig = fs.readFileSync(
+    path.join(ROOT, 'src/driver/kwinconfig.ts'),
+    'utf8',
+  );
+
+  const combo = ui.match(
+    /<widget class="QComboBox" name="kcfg_newWindowPosition">[\s\S]*?<\/widget>/,
+  );
+  assert.ok(combo, 'kcfg_newWindowPosition combo box missing');
+
+  /* The selected index is stored as an int, so the UI order must be exactly
+   * the order of the lookup array, or every entry would shift. */
+  const labels = [...combo[0].matchAll(/<string>([^<]+)<\/string>/g)].map(
+    (match) => match[1],
+  );
+  assert.deepEqual(labels, [
+    'Last',
+    'First',
+    'Second',
+    'Before Focus',
+    'After Focus',
+  ]);
+
+  const values = kwinconfig.match(
+    /\(\[("(?:last|first|second|before_focus|after_focus)",?\s*)+\] as const\)/,
+  );
+  assert.ok(values, 'newWindowPosition value array missing');
+  assert.deepEqual(
+    [...values[0].matchAll(/"([a-z_]+)"/g)].map((match) => match[1]),
+    ['last', 'first', 'second', 'before_focus', 'after_focus'],
+  );
+});
+
 test('the pointer master option gates every kind of move', () => {
   const driver = fs.readFileSync(
     path.join(ROOT, 'src/driver/kwindriver.ts'),
