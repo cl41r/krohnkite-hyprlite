@@ -1,19 +1,40 @@
 # Releasing Kröhnkite
 
 A release is a commit on `master` and an annotated tag on that same commit.
-There are no release branches: `master` is what was shipped, `dev` is what is
-being worked on, and tags mark the shipped points. A package is a release
-package exactly when it is built from the commit a tag points at.
+There are no release branches: `master` is what was shipped plus the fixes
+released since, `dev` is what is being worked on, and tags mark the shipped
+points. A package is a release package exactly when it is built from the commit
+a tag points at; a fix package is built from the fix commit on `master`.
 
 ## Branches
 
 | Branch | Purpose |
 | --- | --- |
-| `dev` | Ongoing work. Every feature and fix lands here. |
-| `master` | What has been released. Only release commits move it forward. |
+| `dev` | Ongoing work. Every feature lands here. |
+| `master` | What has been released, plus fixes that are released the moment they land, see [Fixes](#fixes). Only fixes and release commits move it forward. |
 | `support/X.Y.Z.W` | Optional. Only for backporting fixes to an already released version, see [Hotfix](#hotfix-for-an-already-released-version). Created on demand, never at release time. |
 
-`dev` is merged into `master` only as part of a release, never directly.
+Features reach `master` only as part of a release, when `dev` is merged into it
+as described below. Fixes are different, see [Fixes](#fixes).
+
+## Fixes
+
+A fix does not wait for the next release and does not go through `dev` or a
+pull request. It is committed on `master` and pushed straight away:
+
+```sh
+git switch master
+git pull --ff-only
+# apply the fix, with its tests and checks
+git commit -m "fix(scope): what it fixes"
+git push origin master
+```
+
+The tree on `master` is therefore what users get from `git clone` and from the
+system install, so every fix is expected to be installable on its own. Builds
+from such a commit are `krohnkite-<last tag>-git_<rev>.kwinscript`, see
+[Package names](#package-names). Port the fix into `dev` as well, otherwise the
+next release line does not contain it: `git switch dev && git cherry-pick <fix>`.
 
 ## Cutting a release
 
@@ -28,6 +49,7 @@ package exactly when it is built from the commit a tag points at.
 
    ```sh
    git switch master
+   git pull --ff-only
    git merge dev
    git status --short
    ```
@@ -88,8 +110,9 @@ package exactly when it is built from the commit a tag points at.
 | Any other commit on `master` or `main` | `krohnkite-<last tag>-git_<rev>.kwinscript` |
 | Any other commit on another branch | `krohnkite-<last tag>-<branch>_<rev>.kwinscript` |
 
-Only the first row is a release package. The rest are development builds and
-must not be uploaded as releases.
+Only the first row is a release package. Builds from a fix commit on `master`
+are the packages fixes are distributed as, see [Fixes](#fixes). Builds from any
+other branch are development builds and must not be uploaded as releases.
 
 `metadata.json` in the package records the package version and the build
 commit, which KWin shows as `Krohnkite (<rev>)` in System Settings. The version
@@ -125,9 +148,10 @@ git push origin 0.9.11.2
 ```
 
 Then port the same fix forward: `git switch dev && git cherry-pick <fix>`, and
-let it reach `master` with the next release. A support branch receives only
-cherry-picked fixes — never merge `dev` or `master` into it, or the release
-branch picks up untested work.
+let it reach `master` with the next release. A fix for the current release is
+not a hotfix: it goes on `master` directly, see [Fixes](#fixes). A support
+branch receives only cherry-picked fixes — never merge `dev` or `master` into
+it, or the release branch picks up untested work.
 
 A support branch exists only while the version is still supported. Delete it
 once users are expected to be on a newer release:
