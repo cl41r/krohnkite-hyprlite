@@ -561,6 +561,23 @@ class KWinDriver implements IDriverContext {
     let retOutput = null;
     let intersection = 0;
     let sourceRect = toRect(source.geometry);
+    /* KWin reports output geometries as rounded logical pixels, and with
+     * fractional scaling adjacent outputs do not land on exact edges: a 1.1
+     * scaled 2560x1440 output is 1745x982 while its neighbor is 1920x1080, so
+     * exact edge comparisons miss the neighbor and a 1 px rounding gap is
+     * normal instead of a real separation. */
+    const gapTolerance = (): number =>
+      Math.max(
+        1,
+        Math.round(
+          Math.min(
+            Math.abs(sourceRect.width),
+            Math.abs(sourceRect.height),
+          ) * 0.004,
+        ),
+      );
+    const withinGap = (gap: number): boolean =>
+      gap >= -gapTolerance() && gap <= gapTolerance();
     function isOutputCandidate(
       targetRect: Rect,
       coordinate: "x" | "y",
@@ -577,25 +594,25 @@ class KWinDriver implements IDriverContext {
       let targetRect = toRect(target.geometry);
       switch (direction) {
         case "left": {
-          if (sourceRect.x === targetRect.maxX) {
+          if (withinGap(sourceRect.x - targetRect.maxX)) {
             if (isOutputCandidate(targetRect, "y")) retOutput = target;
           }
           break;
         }
         case "right": {
-          if (sourceRect.maxX === targetRect.x) {
+          if (withinGap(targetRect.x - sourceRect.maxX)) {
             if (isOutputCandidate(targetRect, "y")) retOutput = target;
           }
           break;
         }
         case "up": {
-          if (sourceRect.y === targetRect.maxY) {
+          if (withinGap(sourceRect.y - targetRect.maxY)) {
             if (isOutputCandidate(targetRect, "x")) retOutput = target;
           }
           break;
         }
         case "down": {
-          if (sourceRect.maxY === targetRect.y) {
+          if (withinGap(targetRect.y - sourceRect.maxY)) {
             if (isOutputCandidate(targetRect, "x")) retOutput = target;
           }
           break;
