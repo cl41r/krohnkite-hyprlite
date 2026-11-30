@@ -1,0 +1,8 @@
+#!/bin/sh
+# This repository keeps its hooks in .githooks, so a global hook directory set
+# with core.hooksPath is out of reach. Run the global commit-msg hook here to
+# keep the checks it performs.
+global=$(git config --global --path --get core.hooksPath 2>/dev/null || true)
+if [ -n "$global" ] && [ -x "$global/commit-msg" ]; then
+  "$global/commit-msg" "$@"
+fi

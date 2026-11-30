@@ -1,0 +1,21 @@
+#!/bin/sh
+# master only moves by merging dev, never by a hand-made commit.
+# Install with: git config core.hooksPath .githooks
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)
+[ "$branch" = "master" ] || exit 0
+
+if [ -e "$(git rev-parse --git-dir)/MERGE_HEAD" ] && git rev-parse --verify --quiet dev >/dev/null; then
+  # A merge is acceptable only when everything it brings came from dev.
+  for head in $(cat "$(git rev-parse --git-dir)/MERGE_HEAD"); do
+    if ! git merge-base --is-ancestor "$head" dev; then
+      echo "pre-commit: master only accepts merges of dev (got $head)." >&2
+      echo "Merge the change into dev first, then merge dev into master." >&2
+      exit 1
+    fi
+  done
+  exit 0
+fi
+
+echo "pre-commit: commits on master are not allowed." >&2
+echo "Commit on dev (or on a branch merged into dev) and merge dev into master." >&2
+exit 1
