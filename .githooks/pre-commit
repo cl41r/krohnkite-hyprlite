@@ -1,9 +1,8 @@
 #!/bin/sh
-# master never receives a commit of its own, and never a merge commit: it
-# only fast-forwards to dev. This guard covers the ways git lets a hook see
-# commits into master: `git merge`, `git pull` and `git commit`. Pushes are
-# checked by pre-push. A deliberate exception can bypass any hook with
-# --no-verify.
+# master never receives a commit of its own: it only fast-forwards to dev.
+# This guard covers the ways git lets a hook see commits into master: `git
+# merge`, `git pull` and `git commit`. Pushes are checked by pre-push. A
+# deliberate exception can bypass any hook with --no-verify.
 # Install with: git config core.hooksPath .githooks
 branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)
 [ "$branch" = "master" ] || exit 0
@@ -19,8 +18,10 @@ if [ -e "$gitdir/MERGE_HEAD" ]; then
     echo "Merge the change into dev first, then run 'git merge --ff-only dev'." >&2
     exit 1
   fi
-  if ! git merge-base --is-ancestor HEAD dev; then
-    echo "pre-commit: master cannot fast-forward to dev; sync them by hand first." >&2
+  # During the merge HEAD is already the tip of dev, so this checks that the
+  # pre-merge master is an ancestor of dev: the merge really is a fast-forward.
+  if ! git merge-base --is-ancestor ORIG_HEAD dev; then
+    echo "pre-commit: master cannot fast-forward to dev; bring dev onto master first." >&2
     exit 1
   fi
   echo "pre-commit: master takes dev by fast-forward, never by a merge commit." >&2
