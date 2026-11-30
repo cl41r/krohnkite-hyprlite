@@ -1,21 +1,33 @@
 #!/bin/sh
-# master only moves by merging dev, never by a hand-made commit.
+# master never receives a commit of its own, and never a merge commit: it
+# only fast-forwards to dev. This guard covers the ways git lets a hook see
+# commits into master: `git merge`, `git pull` and `git commit`. Pushes are
+# checked by pre-push. A deliberate exception can bypass any hook with
+# --no-verify.
 # Install with: git config core.hooksPath .githooks
 branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)
 [ "$branch" = "master" ] || exit 0
+gitdir=$(git rev-parse --git-dir)
 
-if [ -e "$(git rev-parse --git-dir)/MERGE_HEAD" ] && git rev-parse --verify --quiet dev >/dev/null; then
-  # A merge is acceptable only when everything it brings came from dev.
-  for head in $(cat "$(git rev-parse --git-dir)/MERGE_HEAD"); do
-    if ! git merge-base --is-ancestor "$head" dev; then
-      echo "pre-commit: master only accepts merges of dev (got $head)." >&2
-      echo "Merge the change into dev first, then merge dev into master." >&2
-      exit 1
-    fi
-  done
-  exit 0
+if [ -e "$gitdir/MERGE_HEAD" ]; then
+  if ! git rev-parse --verify --quiet dev >/dev/null; then
+    echo "pre-commit: master only fast-forwards to dev, and dev is missing." >&2
+    exit 1
+  fi
+  if [ "$(git rev-parse dev)" != "$(git rev-parse MERGE_HEAD)" ]; then
+    echo "pre-commit: master only fast-forwards to dev; this merges something else." >&2
+    echo "Merge the change into dev first, then run 'git merge --ff-only dev'." >&2
+    exit 1
+  fi
+  if ! git merge-base --is-ancestor HEAD dev; then
+    echo "pre-commit: master cannot fast-forward to dev; sync them by hand first." >&2
+    exit 1
+  fi
+  echo "pre-commit: master takes dev by fast-forward, never by a merge commit." >&2
+  echo "Run 'git merge --ff-only dev' instead." >&2
+  exit 1
 fi
 
 echo "pre-commit: commits on master are not allowed." >&2
-echo "Commit on dev (or on a branch merged into dev) and merge dev into master." >&2
+echo "Commit on dev (or on a branch merged into dev), then run 'git merge --ff-only dev'." >&2
 exit 1
