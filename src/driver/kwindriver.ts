@@ -963,26 +963,80 @@ class KWinDriver implements IDriverContext {
     mayBeOverviewDrop: boolean = false,
   ): void {
     const token = ++window.surfaceArrangeToken;
-    const overviewWasActive =
+    const overviewIsActive =
       mayBeOverviewDrop &&
       typeof this.workspace.isEffectActive === "function" &&
       this.workspace.isEffectActive("overview");
+    /* Once a cross-output drop starts, later desktop callbacks belong to the
+     * same KWin sequence even if Overview closes or the cursor moves back.
+     * They must not downgrade the wait and arrange the old output early. */
+    const waitForOutput =
+      mayBeOverviewDrop &&
+      (window.isOverviewOutputChangePending ||
+        (overviewIsActive && this._cursorIsOnAnotherOutput(window)));
+    const overviewDrop =
+      mayBeOverviewDrop && (overviewIsActive || waitForOutput);
+    if (mayBeOverviewDrop) {
+      if (waitForOutput) window.isOverviewOutputChangePending = true;
+    } else {
+      window.isOverviewOutputChangePending = false;
+    }
     window.isRelocationPending = true;
+    if (waitForOutput) {
+      const client = (window.window as DriverWindow).window;
+      LOG?.send(
+        LogModules.desktopsChanged,
+        "awaitingOutputChanged",
+        `window: caption:${client.caption} internalID:${client.internalId}, ` +
+          `token:${token}, output:${client.output.name}, ` +
+          `desktops:${client.desktops}, relocationPending:true`,
+        { winClass: [`${client.resourceClass}`] },
+      );
+    }
     this.setTimeout(() => {
-      if (window.surfaceArrangeToken !== token) return;
+      if (window.surfaceArrangeToken !== token) {
+        if (waitForOutput) {
+          LOG?.send(
+            LogModules.desktopsChanged,
+            "awaitingOutputChangedSuperseded",
+            `window:${window.id}, token:${token}, ` +
+              `currentToken:${window.surfaceArrangeToken}, ` +
+              `relocationPending:${window.isRelocationPending}`,
+          );
+        }
+        return;
+      }
       if (!window.isAlive()) {
+        window.isOverviewOutputChangePending = false;
         window.isRelocationPending = false;
         return;
       }
-      window.isRelocationPending = false;
 
-      if (overviewWasActive && this._moveOverviewDropToCursorOutput(window)) {
+      if (
+        overviewDrop &&
+        this._moveOverviewDropToCursorOutput(window, waitForOutput)
+      ) {
         /* The direct geometry write fires output/desktop signals
          * synchronously. If it did, a newer token owns the next arrange;
          * otherwise fall through and lay out the window at its new surface. */
         if (window.surfaceArrangeToken !== token) return;
       }
 
+      if (waitForOutput) window.isOverviewOutputChangePending = false;
+      window.isRelocationPending = false;
+      if (waitForOutput || reason === "outputChangedCB") {
+        const client = (window.window as DriverWindow).window;
+        LOG?.send(
+          reason === "outputChangedCB"
+            ? LogModules.outputChanged
+            : LogModules.desktopsChanged,
+          "surfaceArrangeReleased",
+          `window: caption:${client.caption} internalID:${client.internalId}, ` +
+            `token:${token}, output:${client.output.name}, ` +
+            `desktops:${client.desktops}, relocationPending:false`,
+          { winClass: [`${client.resourceClass}`] },
+        );
+      }
       this.control.onWindowChanged(
         this,
         window,
@@ -990,7 +1044,21 @@ class KWinDriver implements IDriverContext {
         "deferred surface change",
         [window.surface],
       );
-    }, 0);
+    }, waitForOutput ? KWinDriver.OVERVIEW_OUTPUT_CHANGE_WAIT_MS : 0);
+  }
+  private _cursorIsOnAnotherOutput(window: WindowClass): boolean {
+    const client = (window.window as DriverWindow).window;
+    if (!client || client.deleted) return false;
+    try {
+      const cursorOutput = this.workspace.screenAt(this.workspace.cursorPos);
+      return (
+        outputIsAlive(cursorOutput) &&
+        outputIsAlive(client.output) &&
+        cursorOutput!.name !== client.output.name
+      );
+    } catch (e) {
+      return false;
+    }
   }
   /**
    * Work around KWin's Grid View drop path.
@@ -1001,12 +1069,17 @@ class KWinDriver implements IDriverContext {
    * targeted the desktop currently shown on the output under the cursor,
    * move the window there explicitly.
    *
-   * Returns true when a move was attempted.
+   * Returns true when a move was attempted. The fallback may use the drop
+   * context captured before outputChanged even if Overview has since closed.
    */
-  private _moveOverviewDropToCursorOutput(window: WindowClass): boolean {
+  private _moveOverviewDropToCursorOutput(
+    window: WindowClass,
+    allowWhenOverviewInactive: boolean = false,
+  ): boolean {
     if (
-      typeof this.workspace.isEffectActive !== "function" ||
-      !this.workspace.isEffectActive("overview")
+      !allowWhenOverviewInactive &&
+      (typeof this.workspace.isEffectActive !== "function" ||
+        !this.workspace.isEffectActive("overview"))
     )
       return false;
 
@@ -1835,6 +1908,10 @@ class KWinDriver implements IDriverContext {
    * treated as its aftermath (drop re-tile, final snap), not a reason to warp
    * the pointer away from where the user just released it. */
   private static readonly INTERACTIVE_POINTER_GRACE_MS = 500;
+  /* A Grid View drop can emit several desktopsChanged signals before KWin
+   * confirms the output move. If that confirmation never comes, run the
+   * original direct-move fallback instead of leaving the window pending. */
+  private static readonly OVERVIEW_OUTPUT_CHANGE_WAIT_MS = 100;
   /* Upper bound for a new window to become visible when its show depends on
    * the client acknowledging the configure; see _revealIfGeometryApplied(). */
   private static readonly NEW_WINDOW_REVEAL_TIMEOUT_MS = 500;
@@ -1898,6 +1975,14 @@ class KWinDriver implements IDriverContext {
   private _pointerMoveAllowed(request: {
     reason: "focus" | "resize" | "newWindow" | "windowClosed";
   }): boolean {
+    /* Overview owns pointer-driven window and desktop interactions. Automatic
+     * centering can move the drag away from its target; this also drops a
+     * request that was queued before Overview opened but runs inside it. */
+    if (
+      typeof this.workspace.isEffectActive === "function" &&
+      this.workspace.isEffectActive("overview")
+    )
+      return false;
     if (!CONFIG.movePointerOnFocus) return false;
     if (request.reason === "resize") {
       if (!CONFIG.movePointerOnResize) return false;

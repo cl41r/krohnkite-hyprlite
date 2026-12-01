@@ -188,6 +188,8 @@ class WindowClass implements IWindowClass {
   public focusTime: number;
   public isSendingToOutput: boolean;
   public isRelocationPending: boolean;
+  /* Captured cross-output Grid View drop waiting for KWin's outputChanged. */
+  public isOverviewOutputChangePending: boolean;
   /* Surface id where this window must survive the first overcapacity pass.
    * Set when a shortcut moves the window onto a full surface, cleared once
    * the target surface has arranged it. */
@@ -211,6 +213,7 @@ class WindowClass implements IWindowClass {
     this.focusTime = 0;
     this.isSendingToOutput = false;
     this.isRelocationPending = false;
+    this.isOverviewOutputChangePending = false;
     this.preserveOnSurface = null;
     this.surfaceArrangeToken = 0;
     this.relocationTargetOutput = null;
@@ -233,6 +236,17 @@ class WindowClass implements IWindowClass {
 
   public commit(ctx: IDriverContext, noBorders?: boolean) {
     if (this.isDragging) return;
+    /* An unrelated arrange can run while KWin is still emitting the desktop
+     * part of a cross-output drop. The layout geometry then belongs to the
+     * old surface and writing it would undo the move before outputChanged. */
+    if (this.isRelocationPending) {
+      LOG?.send(
+        LogModules.arrangeScreen,
+        "commitSuppressed",
+        `id: ${this.id}, commitGeometry: ${this.geometry}, relocationPending:true`,
+      );
+      return;
+    }
     if (!this.window.isCommittedEver) this.window.isCommittedEver = true;
     const state = this.state;
     LOG?.send(

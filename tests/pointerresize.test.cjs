@@ -57,6 +57,7 @@ function setup(config = {}) {
     driver._layoutPassActive = false;
     return driver;
   })()`, context);
+  driver.workspace = { isEffectActive: () => false };
   driver.setTimeout = (func) => env.timers.push(func);
   env.flush = () => {
     for (const func of env.timers.splice(0)) func();

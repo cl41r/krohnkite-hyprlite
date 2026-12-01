@@ -114,3 +114,22 @@ test("repeating the same state does not forget again", () => {
 
   assert.equal(driver.forgets, 1);
 });
+
+test("a relocation-pending window is not committed", () => {
+  const { WindowClass, WindowState, Rect } = setup();
+  const driver = fakeWindow(Rect);
+  driver.commits = 0;
+  driver.commit = () => driver.commits++;
+  const window = new WindowClass(driver);
+  window.state = WindowState.Tiled;
+
+  window.isRelocationPending = true;
+  window.commit({});
+
+  assert.equal(driver.commits, 0);
+  assert.notEqual(driver.isCommittedEver, true);
+
+  window.isRelocationPending = false;
+  window.commit({});
+  assert.equal(driver.commits, 1);
+});

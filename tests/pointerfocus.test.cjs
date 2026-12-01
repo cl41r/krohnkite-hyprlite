@@ -29,6 +29,7 @@ function setup(config = {}) {
     toWindow: 0,
     toScreen: 0,
     timers: [],
+    overviewActive: false,
   };
   const context = vm.createContext({
     CONFIG: {
@@ -56,6 +57,9 @@ function setup(config = {}) {
     driver._layoutPassActive = false;
     return driver;
   })()`, context);
+  driver.workspace = {
+    isEffectActive: (effect) => effect === 'overview' && env.overviewActive,
+  };
   driver.setTimeout = (func) => env.timers.push(func);
   env.flush = () => {
     for (const func of env.timers.splice(0)) func();
@@ -232,6 +236,43 @@ test('a focus request replaces a pending new-window move', () => {
   driver.requestPointerOnFocus("screen");
   env.flush();
   assert.equal(env.toScreen, 1);
+  assert.equal(env.toWindow, 0);
+});
+
+test('Overview suppresses every automatic pointer move', () => {
+  const { driver, env } = setup({
+    movePointerOnResize: true,
+    movePointerOnWindowOpenClose: true,
+  });
+  env.overviewActive = true;
+
+  driver.requestPointerOnFocus('window');
+  env.flush();
+  driver.requestPointerOnFocus('screen');
+  env.flush();
+  driver.requestPointerOnNewWindow(windowClass());
+  env.flush();
+  driver.requestPointerOnWindowClosed();
+  env.flush();
+  driver.onWindowSizeCommitted({ active: true, move: false, resize: false });
+  env.flush();
+
+  assert.equal(env.toWindow + env.toScreen, 0);
+
+  env.overviewActive = false;
+  driver.requestPointerOnFocus('window');
+  env.flush();
+  assert.equal(env.toWindow, 1);
+});
+
+test('a pointer request queued before Overview opens is dropped', () => {
+  const { driver, env } = setup();
+  driver.requestPointerOnFocus('screen');
+  env.overviewActive = true;
+
+  env.flush();
+
+  assert.equal(env.toScreen, 0);
   assert.equal(env.toWindow, 0);
 });
 
