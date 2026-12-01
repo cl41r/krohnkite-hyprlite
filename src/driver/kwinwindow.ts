@@ -328,6 +328,17 @@ class DriverWindow implements IDriverWindow {
       this.lastRequestedGeometry = new Rect(0, 0, 0, 0);
     }
   }
+  /**
+   * Put the window straight at `geometry`, which may be on another output:
+   * KWin then moves the window to that output. Used to move a window to
+   * another output and into its tile in one step.
+   */
+  public moveTo(geometry: Rect): void {
+    if (this.window.deleted) return;
+    geometry = this.adjustGeometry(geometry);
+    this.lastRequestedGeometry = geometry;
+    this.window.frameGeometry = toQRect(geometry);
+  }
   /* The window's size is no longer ours to compare against -- it floats, so the
    * user owns it, or the window left the layout. The next request has to be
    * compared with the frame, with the rounding tolerance, instead of with a

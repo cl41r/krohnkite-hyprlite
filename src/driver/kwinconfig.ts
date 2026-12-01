@@ -135,6 +135,8 @@ class KWinConfig implements IConfig {
   public tileLayoutInitialAngle: string;
   public monocleMaximize: boolean;
   public monocleMinimizeRest: boolean;
+  public monocleRaiseFocused: boolean;
+  public binaryTreeMoveSwaps: boolean;
   public quarterLayoutReset: boolean;
   public columnsLayoutInitialAngle: string;
   public columnsBalanced: boolean;
@@ -258,6 +260,9 @@ class KWinConfig implements IConfig {
 
   public unfitLess: boolean;
   public unfitGreater: boolean;
+  public fitGuardEnabled: boolean;
+  public fitGuardMinWidth: number;
+  public fitGuardMinHeight: number;
 
   public notificationDuration: number;
 
@@ -285,6 +290,8 @@ class KWinConfig implements IConfig {
     );
     this.monocleMaximize = readConfig("monocleMaximize", true);
     this.monocleMinimizeRest = readConfig("monocleMinimizeRest", false);
+    this.monocleRaiseFocused = readConfig("monocleRaiseFocused", true);
+    this.binaryTreeMoveSwaps = readConfig("binaryTreeMoveSwaps", true);
     this.quarterLayoutReset = readConfig("quarterLayoutReset", false);
     this.columnsLayoutInitialAngle = readConfig(
       "columnsLayoutInitialRotationAngle",
@@ -685,6 +692,21 @@ class KWinConfig implements IConfig {
 
     this.unfitLess = readConfig("unfitLess", true);
     this.unfitGreater = readConfig("unfitGreater", false);
+    this.fitGuardEnabled = readConfig("fitGuardEnabled", true);
+    this.fitGuardMinWidth = validateNumberWithDefault(
+      readConfig("fitGuardMinWidth", 400),
+      400,
+      "fitGuardMinWidth",
+      0,
+      10000,
+    );
+    this.fitGuardMinHeight = validateNumberWithDefault(
+      readConfig("fitGuardMinHeight", 300),
+      300,
+      "fitGuardMinHeight",
+      0,
+      10000,
+    );
 
     this.notificationDuration = readConfig("notificationDuration", 1000);
 

@@ -911,8 +911,13 @@ class KWinDriver implements IDriverContext {
 
     window.isSendingToOutput = true;
     window.relocationTargetOutput = targetOutput;
+    /* A screen swap planned the window's tile on the target output: go
+     * straight there instead of to KWin's spot on that output first. */
+    const target = window.relocationTargetGeometry;
+    window.relocationTargetGeometry = null;
     try {
-      this.workspace.sendClientToScreen(client, targetOutput);
+      if (target !== null) (window.window as DriverWindow).moveTo(target);
+      else this.workspace.sendClientToScreen(client, targetOutput);
     } catch (e) {
       window.isSendingToOutput = false;
       window.relocationTargetOutput = null;

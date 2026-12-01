@@ -1,4 +1,4 @@
-PROJECT_NAME = krohnkite
+PROJECT_NAME = krohnkite-hyprlite
 PROJECT_VER  = $(shell git describe --tags --abbrev=0)
 PROJECT_REV  = $(shell git rev-parse HEAD | cut -b-7)
 
@@ -7,7 +7,7 @@ KWINPKG_DIR  = pkg
 
 KWIN_META    = $(KWINPKG_DIR)/metadata.json
 KWIN_QML     = $(KWINPKG_DIR)/contents/ui/main.qml
-NODE_SCRIPT  = $(PROJECT_NAME).js
+NODE_SCRIPT  = krohnkite.js
 NODE_FILES   = $(NODE_SCRIPT) package-lock.json
 
 SRC = $(shell find src -name "*.ts")
@@ -37,9 +37,9 @@ package: $(KWINPKG_FILE) package_json
 test:
 	npm run check
 
-# run/stop load pkg under the krohnkite-test plugin name through a local
+# run/stop load pkg under the krohnkite-hyprlite-test plugin name through a local
 # bin/load-script.sh, which is not tracked; reload installs and reloads the real
-# krohnkite plugin instead.
+# krohnkite-hyprlite plugin instead.
 run: $(KWINPKG_DIR)
 	bin/load-script.sh "$(KWIN_QML)" "$(PROJECT_NAME)-test"
 	@find "$(KWINPKG_DIR)" '(' -name "*.qmlc" -o -name "*.jsc" ')' -delete

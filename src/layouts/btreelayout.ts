@@ -5,6 +5,15 @@
     SPDX-License-Identifier: MIT
 */
 
+/** The state `BinaryTreeLayout.snapshot` saves and `restore` puts back. */
+type BinaryTreeSnapshot = {
+  nodes: DwindleNode | null;
+  rendered: Map<string, Rect>;
+  lastArea: Rect | null;
+  lastGap: number;
+  lastMetrics: DwindleMetrics | null;
+};
+
 /**
  * Dwindle ("BTree") layout.
  *
@@ -16,7 +25,9 @@
  *
  * Directional moves take the window out of its tile and split the tile it
  * enters along that tile's longer edge; a lone sibling across the parent's
- * split trades sides with the moving window.
+ * split trades sides with the moving window. With `binaryTreeMoveSwaps` the
+ * window trades places with the window in that direction instead (like
+ * Hyprland's swapwindow), so the shape of the layout stays the same.
  *
  * The tree itself lives in `DwindleTree`.
  */
@@ -79,7 +90,66 @@ class BinaryTreeLayout implements ILayout {
     gap: number,
   ): void {
     if (this.tree.find(basis.id) === null) return;
-    this.tree.adjust(area, gap, this.metrics(tiles), basis.id, delta);
+    this.tree.adjust(area, gap, this.resizeMetrics(tiles), basis.id, delta);
+  }
+
+  /**
+   * Save the tree and the record of the last pass, so a change can be tried
+   * and undone (the fit guard does this for moves and placements). The record
+   * matters too: dragging finds the window under the pointer in `rendered`,
+   * and a trial `apply` overwrites it.
+   */
+  public snapshot(): BinaryTreeSnapshot {
+    return {
+      nodes: this.tree.cloneNodes(),
+      rendered: new Map(this.rendered),
+      lastArea: this.lastArea,
+      lastGap: this.lastGap,
+      lastMetrics: this.lastMetrics,
+    };
+  }
+
+  public restore(snapshot: BinaryTreeSnapshot): void {
+    this.tree.restoreNodes(snapshot.nodes);
+    this.rendered = new Map(snapshot.rendered);
+    this.lastArea = snapshot.lastArea;
+    this.lastGap = snapshot.lastGap;
+    this.lastMetrics = snapshot.lastMetrics;
+  }
+
+  /** Whether the tree has a slot for the window (shown or not). */
+  public hasWindow(windowId: string): boolean {
+    return this.tree.find(windowId) !== null;
+  }
+
+  /** Drop the window's slot; its sibling takes over the space. */
+  public forgetWindow(windowId: string): boolean {
+    return this.tree.remove(windowId);
+  }
+
+  /** Give the window's slot to another window, leaving every tile in place. */
+  public replaceWindow(windowId: string, replacementId: string): boolean {
+    const leaf = this.tree.find(windowId);
+    if (leaf === null || this.tree.find(replacementId) !== null) return false;
+    leaf.windowId = replacementId;
+    return true;
+  }
+
+  /**
+   * Put the window next to `anchorId` by splitting the anchor's tile along
+   * `dir`; `before` puts it in the left/top half. The window's current slot,
+   * if any, is dropped first. The split is locked, so the next pass keeps it.
+   */
+  public placeNextTo(
+    windowId: string,
+    anchorId: string,
+    before: boolean,
+    dir: DwindleDir,
+  ): boolean {
+    if (windowId === anchorId || this.tree.find(anchorId) === null)
+      return false;
+    this.tree.remove(windowId);
+    return this.tree.insert(windowId, anchorId, before, dir, true);
   }
 
   /**
@@ -296,6 +366,33 @@ class BinaryTreeLayout implements ILayout {
     return metrics;
   }
 
+  /**
+   * Minimum sizes for resizing by hand (mouse or keyboard). With the fit
+   * guard on, a tile can't be shrunk below `fitGuardMinWidth` x
+   * `fitGuardMinHeight` (or the window's maximum size, if smaller), and a tile
+   * that is already smaller keeps its size but can't shrink further. Arranging
+   * keeps using the real minimum sizes, so nothing jumps when this kicks in.
+   */
+  private resizeMetrics(tileables: WindowClass[]): DwindleMetrics {
+    if (!CONFIG.fitGuardEnabled) return this.metrics(tileables);
+    const metrics: DwindleMetrics = new Map();
+    for (const tileable of tileables) {
+      const shown = this.rendered.get(tileable.id) ?? tileable.geometry;
+      const floor = fitGuardFloor(tileable);
+      metrics.set(tileable.id, {
+        width: Math.max(
+          tileable.minSize.width,
+          Math.min(floor.width, shown.width),
+        ),
+        height: Math.max(
+          tileable.minSize.height,
+          Math.min(floor.height, shown.height),
+        ),
+      });
+    }
+    return metrics;
+  }
+
   /** The working-area edge the pointer is near, if any. */
   private edgeAt(area: Rect, pointer: QPoint): Direction | null {
     const marginX = Math.max(1, Math.floor(area.width * 0.1));
@@ -384,7 +481,23 @@ class BinaryTreeLayout implements ILayout {
       if (leaf === null || !(root instanceof DwindleSplit)) return false;
       const outer = before ? root.first : root.second;
       if (outer === leaf && root.horizontal === horizontal) return false;
-      return this.tree.moveToRoot(window.id, before, dir, true);
+      if (!CONFIG.binaryTreeMoveSwaps)
+        return this.tree.moveToRoot(window.id, before, dir, true);
+
+      /* The tree keeps the slots of windows that went to another screen, so
+       * a window can be outermost on screen without being outermost in the
+       * tree. Making it outermost in the tree would then change nothing
+       * visible and use up the key press. Fall through instead, so the engine
+       * moves it on to the next screen. */
+      const saved = this.tree.cloneNodes();
+      if (!this.tree.moveToRoot(window.id, before, dir, true)) return false;
+      const next = this.tree.geometry(area, gap, metrics);
+      for (const [id, rect] of this.rendered) {
+        const moved = next.get(id);
+        if (moved === undefined || !moved.equals(rect)) return true;
+      }
+      this.tree.restoreNodes(saved);
+      return false;
     }
 
     /* A lone sibling across the parent's own split trades sides. */
@@ -406,6 +519,10 @@ class BinaryTreeLayout implements ILayout {
      * next to it: removing it reflows the tree and moves that group away. */
     const neighborId = this.neighbor(ctx, window.id, direction);
     if (neighborId === null) return false;
+    /* Like Hyprland's swapwindow: trade places with the window in that
+     * direction instead of splitting its tile. */
+    if (CONFIG.binaryTreeMoveSwaps)
+      return this.tree.swapContents(window.id, neighborId);
     const target = this.rendered.get(neighborId);
     if (target === undefined) return false;
     const targetHorizontal = target.width >= target.height;

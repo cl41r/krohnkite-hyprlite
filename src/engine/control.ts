@@ -236,7 +236,18 @@ class TilingController {
       return markActionTime();
     }
     this.dragAction.isLayoutHasDragStep = true;
+    /* Spots where something wouldn't fit are skipped: the layout stays as it
+     * was until the pointer reaches a spot that works. */
+    const snapshot = this.engine.fitGuard.snapshot(layout);
     layout.drag(new EngineContext(ctx, this.engine), this.dragAction);
+    if (
+      this.dragAction.result.isArrangeNeeded &&
+      snapshot !== null &&
+      !this.engine.fitGuard.surfaceFits(ctx, srf, layout)
+    ) {
+      this.engine.fitGuard.restore(layout, snapshot);
+      this.dragAction.result.isArrangeNeeded = false;
+    }
     if (this.dragAction.result.isArrangeNeeded)
       this.engine.arrange(ctx, reason, getMethodName());
     this.updateDragPreview(ctx);
@@ -360,11 +371,7 @@ class TilingController {
       window.state === WindowState.Tiled
     ) {
       this.engine.adjustLayout(window);
-      this.engine.arrange(
-        ctx,
-        reason,
-        `${getMethodName()}:windowState=${window.state}`,
-      );
+      this.arrangeUserResize(ctx, reason);
     } else if (window.state === WindowState.Docked) {
       this.engine.adjustDock(window);
       this.engine.arrange(
@@ -382,11 +389,7 @@ class TilingController {
   ): void {
     if (CONFIG.adjustLayout && window.isTiled) {
       this.engine.adjustLayout(window);
-      this.engine.arrange(
-        ctx,
-        reason,
-        `${getMethodName()}:windowState=${window.state}`,
-      );
+      this.arrangeUserResize(ctx, reason);
     } else if (window.state === WindowState.Docked) {
       this.engine.adjustDock(window);
       this.engine.arrange(
@@ -395,6 +398,17 @@ class TilingController {
         `${getMethodName()}:windowState=${window.state}`,
       );
     } else if (!CONFIG.adjustLayout) this.engine.enforceSize(ctx, window);
+  }
+
+  /** An arrangement after the user resized a tile; the fit guard skips it. */
+  private arrangeUserResize(
+    ctx: IDriverContext,
+    reason: keyof typeof ArrangeReason,
+  ): void {
+    const message = `${getMethodName()}:userResize`;
+    this.engine.fitGuard.duringUserResize(() =>
+      this.engine.arrange(ctx, reason, message),
+    );
   }
 
   public onWindowMaximizeChanged(
@@ -415,6 +429,13 @@ class TilingController {
       `Window: id:${window.id} actualGeometry: ${window.actualGeometry}, commitGeometry:${window.geometry}`,
       { winClass: [`${(window.window as DriverWindow).window.resourceClass}`] },
     );
+    /* A tiled app raised its minimum size above its tile (Steam does this
+     * right after its window appears): arrange now so the fit guard can move
+     * or float it, instead of forcing it back into a tile it can't fit. */
+    if (this.engine.fitGuard.minSizeGrew(window)) {
+      this.engine.arrange(ctx, "fitGuardMinSizeGrew", getMethodName());
+      return;
+    }
     this.engine.enforceSize(ctx, window);
   }
 
@@ -477,6 +498,9 @@ class TilingController {
     let isArrangeNeeded = true;
     let currentCapacity: number | null;
     const window = ctx.currentWindow;
+    const layoutBefore = CONFIG.monocleRaiseFocused
+      ? this.engine.layouts.getCurrentLayout(ctx.currentSurface)
+      : null;
 
     if (
       this.engine.handleDockWinShortcut(ctx, window, action, reason) ||
@@ -584,5 +608,35 @@ class TilingController {
     if (isArrangeNeeded) {
       this.engine.arrange(ctx, reason, `${getMethodName()}:shortcut=${action}`);
     }
+    this.raiseFocusedInMonocle(ctx, window, layoutBefore);
+  }
+
+  /**
+   * Monocle stacks every tiled window in the same spot, and whichever window
+   * was on top stays visible. With focus follows mouse the focused window
+   * (the one under the pointer) is often not the top one, because focusing
+   * doesn't raise. When a shortcut has just switched the screen to Monocle,
+   * bring the window that was focused to the front: now, and again once KWin
+   * has applied the new sizes (`monocleRaiseFocused`).
+   */
+  private raiseFocusedInMonocle(
+    ctx: IDriverContext,
+    window: WindowClass | null,
+    layoutBefore: ILayout | null,
+  ): void {
+    if (layoutBefore === null || window === null || !window.isTiled) return;
+    const layoutNow = this.engine.layouts.getCurrentLayout(ctx.currentSurface);
+    if (
+      !(layoutNow instanceof MonocleLayout) ||
+      layoutBefore instanceof MonocleLayout
+    )
+      return;
+    const bringToFront = () => {
+      if (!window.isAlive() || !window.isTiled) return;
+      ctx.currentWindow = window;
+      ctx.raiseWindow(window);
+    };
+    bringToFront();
+    ctx.setTimeout(bringToFront, 60);
   }
 }

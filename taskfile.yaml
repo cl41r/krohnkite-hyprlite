@@ -1,7 +1,7 @@
 version: "3"
 
 vars:
-  PROJECT_NAME: "krohnkite"
+  PROJECT_NAME: "krohnkite-hyprlite"
   PROJECT_VER:
     sh: "git describe --tags --abbrev=0 || echo ''"
   PROJECT_REV:
@@ -9,7 +9,7 @@ vars:
   KWINPKG_FILE_EXT: "kwinscript"
 
   # A release package is built from the exact commit a tag points at, so its
-  # name is simply krohnkite-<tag>.kwinscript. Any other commit gets a suffix
+  # name is simply krohnkite-hyprlite-<tag>.kwinscript. Any other commit gets a suffix
   # describing where it came from: -git on master, the branch name elsewhere.
   RELEASE_TAG:
     sh: "git describe --tags --exact-match HEAD 2>/dev/null || true"
@@ -22,7 +22,7 @@ vars:
 
   KWIN_META: "{{.KWINPKG_DIR}}/metadata.json"
   KWIN_QML: "{{.KWINPKG_DIR}}/contents/ui/main.qml"
-  NODE_SCRIPT: "{{.PROJECT_NAME}}.js"
+  NODE_SCRIPT: "krohnkite.js"
 
   SRC:
     sh: 'find src -name "*.ts"'

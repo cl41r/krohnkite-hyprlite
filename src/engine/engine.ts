@@ -90,11 +90,20 @@ class RelocationWindows implements IRelocationWindows {
     this.activeWindow = null;
     this.direction = null;
   }
+  /** Whether the window is part of the relocation in progress. */
+  public includes(window: WindowClass): boolean {
+    if (!this.isSending) return false;
+    for (const windows of this.toOutputs) {
+      if (windows.indexOf(window) >= 0) return true;
+    }
+    return false;
+  }
   public clear() {
     for (const windows of this.toOutputs) {
       windows.forEach((w) => {
         w.isSendingToOutput = false;
         w.relocationTargetOutput = null;
+        w.relocationTargetGeometry = null;
       });
     }
     this.isSending = false;
@@ -118,6 +127,8 @@ class TilingEngine {
   public windows: WindowStore;
   public docks: DockStore;
   public relocationWindows: RelocationWindows;
+  public fitGuard: FitGuard;
+  public screenSwap: ScreenSwap;
   public makeWinActive: WindowClass | null;
   public arrangeProcessId: number | null;
   /* Windows hidden by the overcapacity logic, in minimization order. The
@@ -140,6 +151,8 @@ class TilingEngine {
     this.windows = new WindowStore();
     this.docks = new DockStore();
     this.relocationWindows = new RelocationWindows();
+    this.fitGuard = new FitGuard(this);
+    this.screenSwap = new ScreenSwap(this);
     this.arrangeProcessId = null;
     this.makeWinActive = null;
     this._overCapacityMinimized = [];
@@ -419,11 +432,20 @@ class TilingEngine {
     }
     extraScreensData.forEach((screenData: ScreenData) => {
       this.arrangeScreen(ctx, screenData, reason, this.arrangeProcessId!);
+      this.fitGuard.remember(screenData);
     });
     let screensData: ScreenData[] = [];
     surfaces.forEach((srf) => {
       screensData.push(this.getTileables(srf));
     });
+    /* Not while windows are being sent between surfaces: halfway through, a
+     * surface can hold both the arriving and the leaving window, which looks
+     * overfull, and the guard would undo the move. The arrangement after the
+     * move checks everything. */
+    if (!this.relocationWindows.isSending)
+      screensData.forEach((screenData) =>
+        this.fitGuard.check(ctx, screenData, reason),
+      );
     if (
       this._isCheckCapacity(reason) &&
       (CONFIG.srfExceededToScreen || CONFIG.srfExceededToVDesktop)
@@ -466,11 +488,12 @@ class TilingEngine {
 
     screensData.forEach((screenData: ScreenData) => {
       this.arrangeScreen(ctx, screenData, reason, this.arrangeProcessId!);
+      this.fitGuard.remember(screenData);
     });
     this.arrangeProcessId = null;
   }
 
-  private _isCheckCapacity(reason: keyof typeof ArrangeReason) {
+  public _isCheckCapacity(reason: keyof typeof ArrangeReason) {
     /* These reasons are part of the relocation process itself; checking
      * capacity again while they run would re-enter the relocation logic. */
     const reasons: string[] = [
@@ -890,6 +913,70 @@ class TilingEngine {
     return screenData;
   }
 
+  private soleWindowProps(srf: ISurface): ISoleWindowProps {
+    return (
+      CONFIG.soleWindowOutputOverride[srf.output.name] ||
+      CONFIG.soleWindowDefaultProps
+    );
+  }
+
+  /**
+   * The area the layout fills on a surface with `tileablesLen` tiles: the
+   * working area minus the gaps, or the sole window's area.
+   */
+  public tilingArea(
+    srf: ISurface,
+    workingArea: Rect,
+    tileablesLen: number,
+    layout: ILayout,
+  ): Rect {
+    const gaps = this.getGaps(srf);
+    const soleWindowProps = this.soleWindowProps(srf);
+    if (
+      (CONFIG.monocleMaximize && layout instanceof MonocleLayout) ||
+      (tileablesLen === 1 && soleWindowProps.noGaps)
+    ) {
+      return workingArea;
+    } else if (
+      tileablesLen === 1 &&
+      (soleWindowProps.width < 100 || soleWindowProps.height < 100)
+    ) {
+      const h_gap =
+        (workingArea.height -
+          workingArea.height * (soleWindowProps.height / 100)) /
+        2;
+      const v_gap =
+        (workingArea.width - workingArea.width * (soleWindowProps.width / 100)) /
+        2;
+      return workingArea.gap(v_gap, v_gap, h_gap, h_gap);
+    }
+    return workingArea.gap(gaps.left, gaps.right, gaps.top, gaps.bottom);
+  }
+
+  /** Narrow tiles wider than `limitTileWidthRatio` allows, centered. */
+  public limitTileWidth(
+    tiles: WindowClass[],
+    workingArea: Rect,
+    layout: ILayout,
+  ): void {
+    if (CONFIG.limitTileWidthRatio <= 0 || layout instanceof MonocleLayout)
+      return;
+    const maxWidth = Math.floor(
+      workingArea.height * CONFIG.limitTileWidthRatio,
+    );
+    tiles
+      .filter((tile) => tile.isTiled && tile.geometry.width > maxWidth)
+      .forEach((tile) => {
+        const g = tile.geometry;
+        tile.geometry = new Rect(
+          g.x + Math.floor((g.width - maxWidth) / 2),
+          g.y,
+          maxWidth,
+          g.height,
+        );
+      });
+  }
+
   /**
    * Arrange tiles on a screen.
    */
@@ -908,36 +995,14 @@ class TilingEngine {
     this._handleOverCapacityWindows(screenData);
     const gaps = this.getGaps(screenData.srf);
 
-    let tilingArea: Rect;
     let tileablesLen = screenData.tileables.length;
-    const soleWindowProps =
-      CONFIG.soleWindowOutputOverride[outputName] ||
-      CONFIG.soleWindowDefaultProps;
-    if (
-      (CONFIG.monocleMaximize && screenData.layout instanceof MonocleLayout) ||
-      (tileablesLen === 1 && soleWindowProps.noGaps)
-    ) {
-      tilingArea = screenData.workingArea;
-    } else if (
-      tileablesLen === 1 &&
-      (soleWindowProps.width < 100 || soleWindowProps.height < 100)
-    ) {
-      const h_gap =
-        (screenData.workingArea.height -
-          screenData.workingArea.height * (soleWindowProps.height / 100)) /
-        2;
-      const v_gap =
-        (screenData.workingArea.width -
-          screenData.workingArea.width * (soleWindowProps.width / 100)) /
-        2;
-      tilingArea = screenData.workingArea.gap(v_gap, v_gap, h_gap, h_gap);
-    } else
-      tilingArea = screenData.workingArea.gap(
-        gaps.left,
-        gaps.right,
-        gaps.top,
-        gaps.bottom,
-      );
+    const soleWindowProps = this.soleWindowProps(screenData.srf);
+    const tilingArea = this.tilingArea(
+      screenData.srf,
+      screenData.workingArea,
+      tileablesLen,
+      screenData.layout,
+    );
 
     if (tileablesLen > 0) {
       let engineCtx = new EngineContext(ctx, this);
@@ -1036,25 +1101,11 @@ class TilingEngine {
       }
     }
 
-    if (
-      CONFIG.limitTileWidthRatio > 0 &&
-      !(screenData.layout instanceof MonocleLayout)
-    ) {
-      const maxWidth = Math.floor(
-        screenData.workingArea.height * CONFIG.limitTileWidthRatio,
-      );
-      screenData.tileables
-        .filter((tile) => tile.isTiled && tile.geometry.width > maxWidth)
-        .forEach((tile) => {
-          const g = tile.geometry;
-          tile.geometry = new Rect(
-            g.x + Math.floor((g.width - maxWidth) / 2),
-            g.y,
-            maxWidth,
-            g.height,
-          );
-        });
-    }
+    this.limitTileWidth(
+      screenData.tileables,
+      screenData.workingArea,
+      screenData.layout,
+    );
 
     if (soleWindowProps.noBorders && tileablesLen === 1) {
       screenData.visibles.forEach((window) => {
@@ -1127,6 +1178,11 @@ class TilingEngine {
      * geometry legitimately differs from the last layout rect. Enforcing the
      * old rect here would undo the relocation. */
     if (window.isRelocationPending || window.isSendingToOutput) return;
+    /* A window that already arrived while others of the same relocation are
+     * still on their way: its planned geometry is still the old surface's
+     * until the arrangement at the end of the relocation. Committing it now
+     * would send it back (in a swap, the faster window bounced back). */
+    if (this.relocationWindows.includes(window)) return;
     if (window.isTiled && !window.actualGeometry.equals(window.geometry)) {
       /* The deferred commit is meant to undo application-driven geometry
        * changes on the current surface. If the window moves to another
@@ -1139,6 +1195,7 @@ class TilingEngine {
           window.isAlive() &&
           !window.isRelocationPending &&
           !window.isSendingToOutput &&
+          !this.relocationWindows.includes(window) &&
           window.isTiled &&
           window.surface.id === srfId
         )
@@ -1302,11 +1359,14 @@ class TilingEngine {
       this.windows.swap(window, neighbor);
       return true;
     }
-    if (
-      ctx.isRegister
-        ? CONFIG.focusMoveScreensMeta
-        : CONFIG.focusMoveScreensNormal
-    ) {
+    const moveScreens = ctx.isRegister
+      ? CONFIG.focusMoveScreensMeta
+      : CONFIG.focusMoveScreensNormal;
+    /* The screen swap arranges by itself (the relocation does), or refuses
+     * the move; either way no arrange is needed here. */
+    if (moveScreens && this.screenSwap.tryMove(ctx, window, direction))
+      return false;
+    if (moveScreens) {
       const sd = this.getTileables(window.surface);
       const idx = sd.tileables.indexOf(window);
       if (idx < 0) {
@@ -1667,10 +1727,28 @@ class TilingEngine {
   ): boolean {
     const layout = this.layouts.getCurrentLayout(ctx.currentSurface);
     if (layout.handleShortcut) {
+      const snapshot = this.fitGuard.snapshot(layout);
       const isHandled = layout.handleShortcut(
         new EngineContext(ctx, this),
         action,
       );
+      if (
+        isHandled &&
+        snapshot !== null &&
+        !this.fitGuard.surfaceFits(ctx, ctx.currentSurface, layout)
+      ) {
+        this.fitGuard.restore(layout, snapshot);
+        /* A move toward an edge with another screen beyond it goes on to
+         * that screen (handleTiledWinShortcut) instead of stopping here. */
+        const direction = moveActionDirection(action);
+        if (
+          direction !== null &&
+          ctx.getNeighborOutput(direction, ctx.currentSurface.output)
+        )
+          return false;
+        ctx.showNotification("Not enough room there");
+        return true;
+      }
       if (isHandled) {
         this.arrange(ctx, reason, `${getMethodName()}:shortcut=${action}`);
         return true;
@@ -1801,7 +1879,7 @@ class TilingEngine {
     return closest.sort((a, b) => b.focusTime - a.focusTime)[0];
   }
 
-  private getGaps(srf: ISurface): IGaps {
+  public getGaps(srf: ISurface): IGaps {
     if (this._defaultGaps === null) {
       this._defaultGaps = DefaultGapsCfg.instance;
       this._gapsSurfacesCfg = gapsSurfaceCfg.parseGapsUserSurfacesCfg();

@@ -42,6 +42,10 @@
 	    <label>Minimize other tiles than the current one in Monocle layout</label>
         <default>false</default>
     </entry>
+    <entry name="monocleRaiseFocused" type="Bool">
+        <label>Bring the focused window to the front when switching to Monocle layout</label>
+        <default>true</default>
+    </entry>
 
     <entry name="threeColumnLayoutEnabled" type="Bool">
         <label>Enable Three Column layout</label>
@@ -182,6 +186,10 @@
     <entry name="binaryTreeLayoutCapacity" type="Int">
 	    <label>How many tiles can a layout contain before windows start floating or moving to another screen</label>
         <default>0</default>
+    </entry>
+    <entry name="binaryTreeMoveSwaps" type="Bool">
+        <label>Moving a window swaps it with its neighbor instead of splitting the neighbor's tile</label>
+        <default>true</default>
     </entry>
 
     <entry name="cascadeLayoutEnabled" type="Bool">
@@ -637,6 +645,18 @@
     <entry name="unfitLess" type="Bool">
       <label>If enable make all windows floating if the maximum size to small for tile</label>
         <default>true</default>
+    </entry>
+    <entry name="fitGuardEnabled" type="Bool">
+      <label>Only tile a window where it and its neighbors fit; otherwise move it to the next screen or float it</label>
+        <default>true</default>
+    </entry>
+    <entry name="fitGuardMinWidth" type="Int">
+      <label>Smallest tile width the fit guard accepts</label>
+        <default>400</default>
+    </entry>
+    <entry name="fitGuardMinHeight" type="Int">
+      <label>Smallest tile height the fit guard accepts</label>
+        <default>300</default>
     </entry>
 
     <entry name="notificationDuration" type="Int">

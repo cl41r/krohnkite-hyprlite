@@ -88,7 +88,7 @@ const output = (stdout) => ({ stdout });
 const error = (stderr, code = 1) => ({ error: stderr, code });
 const command = (method, ...args) => ['org.kde.KWin', '/Scripting', `org.kde.kwin.Scripting.${method}`, ...args];
 const success = ['false', '42', ''];
-const cacheDir = (f) => path.join(f.env.XDG_CACHE_HOME, 'krohnkite');
+const cacheDir = (f) => path.join(f.env.XDG_CACHE_HOME, 'krohnkite-hyprlite');
 const bundles = (f) => fs.existsSync(cacheDir(f))
   ? fs.readdirSync(cacheDir(f)).filter((name) => name.startsWith('reload-'))
   : [];
@@ -137,8 +137,8 @@ test('dry run prints the plan without touching KWin or the cache', () => {
   assert.equal(fs.existsSync(f.env.XDG_CACHE_HOME), false);
   const lines = result.stdout.trim().split('\n');
   assert.equal(lines.length, 4);
-  assert.match(lines[0], /^qdbus6 org\.kde\.KWin \/Scripting org\.kde\.kwin\.Scripting\.isScriptLoaded krohnkite$/);
-  assert.match(lines[1], /^qdbus6 org\.kde\.KWin \/Scripting org\.kde\.kwin\.Scripting\.unloadScript krohnkite$/);
+  assert.match(lines[0], /^qdbus6 org\.kde\.KWin \/Scripting org\.kde\.kwin\.Scripting\.isScriptLoaded krohnkite-hyprlite$/);
+  assert.match(lines[1], /^qdbus6 org\.kde\.KWin \/Scripting org\.kde\.kwin\.Scripting\.unloadScript krohnkite-hyprlite$/);
   assert.match(lines[2], /loadDeclarativeScript .*<fresh-bundle>\/contents\/ui\/main\.qml/);
   assert.match(lines[3], /^qdbus6 org\.kde\.KWin \/Scripting org\.kde\.kwin\.Scripting\.start$/);
 });
@@ -147,10 +147,10 @@ test('uses exact qdbus6 argv and safe subprocess capture', () => {
   const f = fixture([output('false'), output('42'), output('')]);
   assert.equal(f.run().status, 0);
   const calls = f.calls();
-  assert.deepEqual(calls[0], command('isScriptLoaded', 'krohnkite'));
+  assert.deepEqual(calls[0], command('isScriptLoaded', 'krohnkite-hyprlite'));
   assert.deepEqual(calls[1].slice(0, 3), command('loadDeclarativeScript').slice(0, 3));
   assert.match(calls[1][3], /\/reload-[^/]+\/contents\/ui\/main\.qml$/);
-  assert.equal(calls[1][4], 'krohnkite');
+  assert.equal(calls[1][4], 'krohnkite-hyprlite');
   assert.deepEqual(calls.slice(2), [command('start')]);
 });
 
@@ -160,7 +160,7 @@ test('loaded script unloads, loads and runs in order with paths containing space
   const calls = f.calls();
   assert.deepEqual(calls.map((args) => args[2].split('.').at(-1)), ['isScriptLoaded', 'unloadScript', 'loadDeclarativeScript', 'start']);
   assert.match(calls[2][3], /krohnkite reload tests/);
-  assert.equal(calls[2][4], 'krohnkite');
+  assert.equal(calls[2][4], 'krohnkite-hyprlite');
   assert.deepEqual(calls[3], command('start'));
 });
 
@@ -192,7 +192,7 @@ test('failed start is reported', () => {
 test('successful reload atomically records bundle for future recovery', () => {
   const f = fixture(success);
   assert.equal(f.run().status, 0);
-  const marker = path.join(f.env.XDG_CACHE_HOME, 'krohnkite/last-good-main-qml');
+  const marker = path.join(f.env.XDG_CACHE_HOME, 'krohnkite-hyprlite/last-good-main-qml');
   const main = f.calls()[1][3];
   assert.equal(fs.readFileSync(marker, 'utf8'), main);
   assert.deepEqual(fs.readdirSync(path.dirname(marker)).filter((name) => name.startsWith('last-good-main-qml.tmp-')), []);
@@ -200,7 +200,7 @@ test('successful reload atomically records bundle for future recovery', () => {
 
 test('rejected replacement recovers using last-good bundle', () => {
   const f = fixture([output('true'), output('true'), output('-1'), output('31'), output('')]);
-  const cache = path.join(f.env.XDG_CACHE_HOME, 'krohnkite');
+  const cache = path.join(f.env.XDG_CACHE_HOME, 'krohnkite-hyprlite');
   const previous = path.join(cache, 'previous/contents/ui/main.qml');
   fs.mkdirSync(path.dirname(previous), { recursive: true });
   fs.writeFileSync(previous, 'prior');
@@ -247,7 +247,7 @@ test('failed first reload leaves no staged bundle', () => {
 
 test('DBus exception reports primary and recovery failure', () => {
   const f = fixture([output('true'), output('true'), error('DBus unavailable'), output('22'), error('recovery start failed')]);
-  const cache = path.join(f.env.XDG_CACHE_HOME, 'krohnkite');
+  const cache = path.join(f.env.XDG_CACHE_HOME, 'krohnkite-hyprlite');
   const previous = path.join(cache, 'previous/contents/ui/main.qml');
   fs.mkdirSync(path.dirname(previous), { recursive: true });
   fs.writeFileSync(previous, 'prior');
@@ -262,7 +262,7 @@ test('DBus exception reports primary and recovery failure', () => {
 
 test('start failure recovers last-good bundle', () => {
   const f = fixture([output('true'), output('true'), output('12'), error('start failed'), output('13'), output('')]);
-  const cache = path.join(f.env.XDG_CACHE_HOME, 'krohnkite');
+  const cache = path.join(f.env.XDG_CACHE_HOME, 'krohnkite-hyprlite');
   const previous = path.join(cache, 'previous/contents/ui/main.qml');
   fs.mkdirSync(path.dirname(previous), { recursive: true });
   fs.writeFileSync(previous, 'prior');
@@ -282,7 +282,7 @@ test('first reload and missing recovery bundle report limitation', () => {
 
 test('initially disabled script is not recovered after failure', () => {
   const f = fixture([output('false'), output('-1')]);
-  const cache = path.join(f.env.XDG_CACHE_HOME, 'krohnkite');
+  const cache = path.join(f.env.XDG_CACHE_HOME, 'krohnkite-hyprlite');
   fs.mkdirSync(cache, { recursive: true });
   const previous = path.join(cache, 'previous.qml');
   fs.writeFileSync(previous, 'prior');
@@ -303,8 +303,8 @@ test('archive is staged and reloaded like a package directory', () => {
     assert.equal(fs.readFileSync(path.join(bundleDir(main), relative), 'utf8'), content);
   }
   assert.deepEqual(f.calls(), [
-    command('isScriptLoaded', 'krohnkite'),
-    command('loadDeclarativeScript', main, 'krohnkite'),
+    command('isScriptLoaded', 'krohnkite-hyprlite'),
+    command('loadDeclarativeScript', main, 'krohnkite-hyprlite'),
     command('start'),
   ]);
   assert.equal(bundles(f).length, 1);
@@ -367,7 +367,7 @@ test('only-if-loaded skips a script that is not loaded', () => {
   const result = f.runOn(archive, ['--only-if-loaded']);
   assert.equal(result.status, 3);
   assert.match(result.stdout, /Skipped: Krohnkite is not loaded/);
-  assert.deepEqual(f.calls(), [command('isScriptLoaded', 'krohnkite')]);
+  assert.deepEqual(f.calls(), [command('isScriptLoaded', 'krohnkite-hyprlite')]);
   assert.deepEqual(bundles(f), []);
 });
 

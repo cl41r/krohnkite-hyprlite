@@ -231,6 +231,33 @@ class DwindleTree {
     return true;
   }
 
+  /** A deep copy of the tree's nodes, for `restoreNodes`. */
+  public cloneNodes(): DwindleNode | null {
+    return DwindleTree.cloneNode(this.root);
+  }
+
+  /**
+   * Replace the tree with a copy of nodes taken by `cloneNodes`. The copy is
+   * fresh every time, so the same saved nodes can be restored again after the
+   * tree was modified.
+   */
+  public restoreNodes(nodes: DwindleNode | null): void {
+    this.root = DwindleTree.cloneNode(nodes);
+    if (this.root !== null) this.root.parent = null;
+  }
+
+  private static cloneNode(node: DwindleNode | null): DwindleNode | null {
+    if (node === null) return null;
+    if (node instanceof DwindleLeaf) return new DwindleLeaf(node.windowId);
+    return new DwindleSplit(
+      DwindleTree.cloneNode(node.first)!,
+      DwindleTree.cloneNode(node.second)!,
+      node.dir,
+      node.ratio,
+      node.locked,
+    );
+  }
+
   /** Rotate every split in the tree. */
   public rotateAll(): boolean {
     let changed = false;

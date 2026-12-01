@@ -196,6 +196,11 @@ class WindowClass implements IWindowClass {
   public preserveOnSurface: string | null;
   public surfaceArrangeToken: number;
   public relocationTargetOutput: Output | null;
+  /**
+   * The tile a window moving to another output goes straight into (screen
+   * swap), instead of KWin's spot for it on that output first.
+   */
+  public relocationTargetGeometry: Rect | null;
   public isDragging: boolean;
   public previousState: ToggleableState;
 
@@ -217,6 +222,7 @@ class WindowClass implements IWindowClass {
     this.preserveOnSurface = null;
     this.surfaceArrangeToken = 0;
     this.relocationTargetOutput = null;
+    this.relocationTargetGeometry = null;
     this.isDragging = false;
     this.internalState = WindowState.Unmanaged;
     this.previousState = WindowState.Tiled;

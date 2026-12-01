@@ -33,6 +33,8 @@ interface IConfig {
   tileLayoutInitialAngle: string;
   monocleMaximize: boolean;
   monocleMinimizeRest: boolean;
+  monocleRaiseFocused: boolean;
+  binaryTreeMoveSwaps: boolean;
   quarterLayoutReset: boolean;
   columnsLayoutInitialAngle: string;
   columnsBalanced: boolean;
@@ -140,6 +142,9 @@ interface IConfig {
 
   unfitLess: boolean;
   unfitGreater: boolean;
+  fitGuardEnabled: boolean;
+  fitGuardMinWidth: number;
+  fitGuardMinHeight: number;
 
   notificationDuration: number;
 

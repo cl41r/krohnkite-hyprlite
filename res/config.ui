@@ -595,6 +595,27 @@
             </property>
            </widget>
           </item>
+          <item>
+           <widget class="QCheckBox" name="kcfg_monocleRaiseFocused">
+            <property name="font">
+             <font>
+              <family>Noto Sans</family>
+              <pointsize>12</pointsize>
+              <italic>false</italic>
+              <bold>false</bold>
+             </font>
+            </property>
+            <property name="toolTip">
+             <string>When a shortcut switches a screen to Monocle, the focused window (e.g. the one under the mouse with focus follows mouse) is brought to the front instead of whichever window happened to be on top</string>
+            </property>
+            <property name="text">
+             <string>Bring the focused window to the front when switching to Monocle</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
          </layout>
         </widget>
        </item>
@@ -2507,6 +2528,27 @@
             </property>
             <property name="buddy">
              <cstring>kcfg_binaryTreeLayoutEnabled</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0" colspan="8">
+           <widget class="QCheckBox" name="kcfg_binaryTreeMoveSwaps">
+            <property name="font">
+             <font>
+              <family>Noto Sans</family>
+              <pointsize>12</pointsize>
+              <italic>false</italic>
+              <bold>false</bold>
+             </font>
+            </property>
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Move left/right/up/down trades places with the window in that direction (like Hyprland's swapwindow) instead of splitting its tile. Moving past the screen edge swaps with, or joins, the facing window on the next screen. Moving toward an edge without a window still makes a full-height/width tile.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Moving a window swaps it with its neighbor</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
             </property>
            </widget>
           </item>
@@ -6783,6 +6825,75 @@
             </property>
            </widget>
           </item>
+          <item>
+           <widget class="QCheckBox" name="kcfg_fitGuardEnabled">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A window that becomes tiled is kept tiled only if, after the layout makes room for it, every tile is at least its window's minimum size and no tile is smaller than the size below. If it doesn't fit next to the focused window, other spots in the Binary Tree are tried; if none fits, it moves to the next screen or floats. Keyboard and mouse moves that would squish a window are refused, and resizing by hand stops at the same size.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Only tile windows where they fit (fit guard)</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_fitGuardMin">
+            <item>
+             <widget class="QLabel" name="label_fitGuardMin">
+              <property name="text">
+               <string>Smallest tile (width × height):</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="kcfg_fitGuardMinWidth">
+              <property name="toolTip">
+               <string>Smallest tile width the fit guard accepts, for new and existing windows</string>
+              </property>
+              <property name="suffix">
+               <string> px</string>
+              </property>
+              <property name="maximum">
+               <number>10000</number>
+              </property>
+              <property name="value">
+               <number>400</number>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QSpinBox" name="kcfg_fitGuardMinHeight">
+              <property name="toolTip">
+               <string>Smallest tile height the fit guard accepts, for new and existing windows</string>
+              </property>
+              <property name="suffix">
+               <string> px</string>
+              </property>
+              <property name="maximum">
+               <number>10000</number>
+              </property>
+              <property name="value">
+               <number>300</number>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_fitGuardMin">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
          </layout>
         </widget>
        </item>
@@ -7749,6 +7860,18 @@
    <sender>kcfg_movePointerOnFocus</sender>
    <signal>toggled(bool)</signal>
    <receiver>kcfg_movePointerOnWindowOpenClose</receiver>
+   <slot>setEnabled(bool)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_fitGuardEnabled</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>kcfg_fitGuardMinWidth</receiver>
+   <slot>setEnabled(bool)</slot>
+  </connection>
+  <connection>
+   <sender>kcfg_fitGuardEnabled</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>kcfg_fitGuardMinHeight</receiver>
    <slot>setEnabled(bool)</slot>
   </connection>
  </connections>

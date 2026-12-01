@@ -33,8 +33,8 @@ from functools import lru_cache
 from pathlib import Path
 
 COLLECTOR_VERSION = "1"
-PROGRAM = "krohnkite"
-CONFIG_GROUP = "Script-krohnkite"
+PROGRAM = "krohnkite-hyprlite"
+CONFIG_GROUP = f"Script-{PROGRAM}"
 KWINRC = "kwinrc"
 SHORTCUTSRC = "kglobalshortcutsrc"
 
@@ -754,7 +754,7 @@ def settings_lines(schema, values, include_user_rules):
     unknown = sorted(set(values) - known)
     if unknown:
         lines.append("")
-        lines.append("Unknown/legacy keys in [Script-krohnkite]:")
+        lines.append(f"Unknown/legacy keys in [{CONFIG_GROUP}]:")
         for name in unknown:
             lines.append(
                 format_setting(name, values[name], "unknown/legacy", include_user_rules)
@@ -939,7 +939,7 @@ def build_report(include_user_rules):
         krohnkite_body.append(f"Version: {metadata['version']}")
         krohnkite_body.append(f"Revision: {metadata['revision']}")
 
-    enabled_value = plugins.get("krohnkiteEnabled")
+    enabled_value = plugins.get(f"{PROGRAM}Enabled")
     if enabled_value is None:
         krohnkite_body.append("Enabled in kwinrc: not set")
     elif enabled_value.strip().lower() == "true":

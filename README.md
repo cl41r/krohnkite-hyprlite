@@ -1,23 +1,76 @@
-# Kröhnkite
+# Krohnkite Hyprlite
 
-[Documentation](https://codeberg.org/anametologin/Krohnkite/wiki) | [Tips](https://codeberg.org/anametologin/Krohnkite/wiki/Tips)
+A personal fork of [Kröhnkite](https://codeberg.org/anametologin/Krohnkite),
+the dynamic tiling script for KWin 6, that makes its Binary Tree layout feel
+closer to [Hyprland](https://hyprland.org/)'s dwindle layout.
 
-Author of [Kröhnkite](https://github.com/esjeon/krohnkite). A dynamic tiling extension for KWin 6 only.
-Kröhnkite is mainly inspired by [dwm][] from suckless folks, and aims to
-provide rock solid stability while fully integrating into KWin.
-
-The name of the script is from mineral [Kröhnkite][wikipedia]; it starts with
-K and looks cool.
-
-[dwm]: https://dwm.suckless.org/
-[wikipedia]: https://en.wikipedia.org/wiki/Kr%C3%B6hnkite
+**This is not the official Krohnkite.** It is a separate KWin script with its
+own plugin id (`krohnkite-hyprlite`). Bugs in this fork should not be reported
+upstream. Everything else in Krohnkite (layouts, docks, settings, shortcuts)
+works as upstream documents it; see the
+[upstream wiki](https://codeberg.org/anametologin/Krohnkite/wiki).
 
 ![Kröhnkite binary tree layout](img/demo.gif)
+
+## Why this fork exists
+
+Krohnkite tiles every window and lets minimum sizes decide who gets how much
+room. With apps that can't shrink, that goes wrong:
+
+- **A new window gets squished to a sliver.** The Binary Tree splits the
+  focused window; if that one can't shrink (Steam: 1010×600), the new window
+  gets whatever is left, down to about 20px.
+- **A window already tiled gets squished by a new one.** The other way round:
+  Steam opens next to a terminal and the terminal ends up 20px wide.
+- **Windows overlap.** A window whose minimum size is bigger than its tile
+  (System Settings) is drawn on top of its neighbors.
+- **Moving windows reshapes the layout.** "Move left/right/up/down" splits the
+  tile it moves into, instead of trading places like Hyprland's `swapwindow`.
+- **Monocle hides the window you are on.** With focus follows mouse, switching
+  to Monocle shows whichever window happened to be on top, not the focused one.
+
+Upstream's `unfitGreater` option only covers the overlap case, and floats the
+*oldest* window instead of the new one. Surface capacity counts windows, not
+their sizes. None of the other settings help, so this fork adds the following.
+
+## What it changes
+
+| Feature | What it does | Setting (default) |
+|---|---|---|
+| **Fit guard** | A window is tiled only where it and its neighbors fit: every tile at least its window's minimum size and at least 400×300. If the spot next to the focused window doesn't work, every other spot in the tree is tried; if none does, the window moves to the next screen, or floats ("Not enough room: …"). Keyboard moves and drags that would squish a window are refused, and resizing by hand stops at 400×300. Apps that raise their minimum after opening (Steam) are rechecked. | `fitGuardEnabled` (on), `fitGuardMinWidth` (400), `fitGuardMinHeight` (300) |
+| **Swap moves** | Moving a window trades places with its neighbor; the layout keeps its shape. Moving past the screen edge swaps with, or joins, the facing window on the next screen, and every window goes straight into its final tile. | `binaryTreeMoveSwaps` (on) |
+| **Monocle focus** | Switching to Monocle by shortcut brings the focused window to the front. | `monocleRaiseFocused` (on) |
+
+All settings are in the settings dialog (fit guard: Options → Unfitted
+Windows; swap moves: Layouts → Binary Tree; monocle focus: Layouts →
+Monocle). With all of them off, the fork behaves like upstream. Design notes,
+code locations and tests: [docs/hyprlite.md](docs/hyprlite.md).
+
+## Differences from upstream to keep in mind
+
+- **Plugin id `krohnkite-hyprlite`.** Its settings live under
+  `[Script-krohnkite-hyprlite]` in `~/.config/kwinrc` (not
+  `[Script-krohnkite]`), it is enabled by `krohnkite-hyprliteEnabled` under
+  `[Plugins]`, and it installs to
+  `~/.local/share/kwin/scripts/krohnkite-hyprlite`.
+- **Don't enable it together with the original.** Both would tile the same
+  windows. The shortcut names are the same as upstream's (`Krohnkite…`), so
+  existing key bindings keep working, but only one of the two scripts can
+  own them.
+- **Built from source only.** There are no release packages; build it as
+  described under *Installing from Git repository* below.
+- Based on upstream `master` at 99a9c98 (0.9.11.1 plus later fixes). Upstream
+  changes are merged from the `upstream` remote.
+
+---
+
+The rest of this file is upstream's README, with commands adjusted to the
+fork's plugin id.
 
 ## Features
 
 - DWM-like window tiling
-  - Dynamically tile windows, rather than manually placing each
+  - Dynamically tiled windows similar to hyprland
   - Floating windows
 - Fully integrates into KWin features, including:
   - **Multi-screen**
@@ -72,7 +125,7 @@ For a command preview: `python3 tools/reload-script.py pkg --dry-run`.
 A package that is already built or downloaded needs no rebuild:
 
 ```sh
-go-task reload-file -- path/to/krohnkite-*.kwinscript
+go-task reload-file -- path/to/krohnkite-hyprlite-*.kwinscript
 ```
 
 The helper accepts a build directory or a `.kwinscript` archive.
@@ -86,11 +139,11 @@ installed by it while the script is not loaded is used on the next login.
 
 ### Enable Krohnkite
 ```
-kwriteconfig6 --file kwinrc --group Plugins --key krohnkiteEnabled true && qdbus6 org.kde.KWin /KWin reconfigure
+kwriteconfig6 --file kwinrc --group Plugins --key krohnkite-hyprliteEnabled true && qdbus6 org.kde.KWin /KWin reconfigure
 ```
 ### Disable Krohnkite
 ```
-kwriteconfig6 --file kwinrc --group Plugins --key krohnkiteEnabled false && qdbus6 org.kde.KWin /KWin reconfigure
+kwriteconfig6 --file kwinrc --group Plugins --key krohnkite-hyprliteEnabled false && qdbus6 org.kde.KWin /KWin reconfigure
 ```
 ### Troubleshooting
 
@@ -111,7 +164,7 @@ kwriteconfig6 --file kwinrc --group Plugins --key krohnkiteEnabled false && qdbu
 Krohnkite ships a read-only diagnostics collector (Python 3 is required):
 
 ```sh
-python3 ~/.local/share/kwin/scripts/krohnkite/contents/code/collect-diagnostics.py
+python3 ~/.local/share/kwin/scripts/krohnkite-hyprlite/contents/code/collect-diagnostics.py
 ```
 
 It writes `krohnkite-diagnostics-*.txt` with the Plasma, KWin and Qt versions,
@@ -123,12 +176,11 @@ user name, home directory paths, IP or MAC addresses, UUIDs, monitor serial
 numbers or EDID data, open windows, window titles, KWin window rules, or journal
 contents.
 
-If Krohnkite is installed system-wide or the path above does not exist, download
-the latest collector:
+If the path above does not exist, run the collector from this repository
+(upstream's copy looks for the original `krohnkite` plugin instead):
 
 ```sh
-curl -fsSLO https://codeberg.org/anametologin/Krohnkite/raw/branch/master/tools/collect-diagnostics.py
-python3 collect-diagnostics.py
+python3 tools/collect-diagnostics.py
 ```
 
 Review the generated file before attaching it to an issue. If a maintainer asks
@@ -141,7 +193,7 @@ You can install Kröhnkite in multiple ways.
 
 ### Using .kwinscript package file
 
-You can [download](https://codeberg.org/anametologin/Krohnkite/releases) `krohnkite-x.x.x.x.kwinscript` file, and install it through
+Build `krohnkite-hyprlite-x.x.x.x.kwinscript` (see *Installing from Git repository* below; this fork has no downloadable releases), and install it through
 _System Settings_.
 
 1. Download the kwinscript file
@@ -153,25 +205,25 @@ Alternatively, through command-line:
 get info about package:
 
 ```
-kpackagetool6 -t KWin/Script -s krohnkite
+kpackagetool6 -t KWin/Script -s krohnkite-hyprlite
 ```
 
 install:
 
 ```
-kpackagetool6 -t KWin/Script -i krohnkite-x.x.x.x.kwinscript
+kpackagetool6 -t KWin/Script -i krohnkite-hyprlite-x.x.x.x.kwinscript
 ```
 
 upgrade:
 
 ```
-kpackagetool6 -t KWin/Script -u krohnkite-x.x.x.x.kwinscript
+kpackagetool6 -t KWin/Script -u krohnkite-hyprlite-x.x.x.x.kwinscript
 ```
 
 uninstall:
 
 ```
-kpackagetool6 -t KWin/Script -r krohnkite
+kpackagetool6 -t KWin/Script -r krohnkite-hyprlite
 ```
 
 ### Installing from Git repository
@@ -269,7 +321,7 @@ logs a warning, and the icons are not installed automatically; run the
 package's `contents/code/install-icons.py` manually, for example:
 
 ```
-python3 ~/.local/share/kwin/scripts/krohnkite/contents/code/install-icons.py
+python3 ~/.local/share/kwin/scripts/krohnkite-hyprlite/contents/code/install-icons.py
 ```
 
 Repository installs (`go-task install`) are not affected. Reopen settings after

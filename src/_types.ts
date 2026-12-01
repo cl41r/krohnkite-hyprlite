@@ -55,6 +55,7 @@ const ArrangeReason = {
   stackingOrderChanged: "stackingOrderChanged",
   shortcutCB: "shortcutCB",
   shortcutLayoutCB: "shortcutLayoutCB",
+  fitGuardMinSizeGrew: "fitGuardMinSizeGrew",
 } as const;
 type ArrangeReason = (typeof ArrangeReason)[keyof typeof ArrangeReason];
 
@@ -63,6 +64,7 @@ const ConfigVariables = {
   tileLayoutInitialRotationAngle: "tileLayoutInitialRotationAngle",
   monocleMaximize: "monocleMaximize",
   monocleMinimizeRest: "monocleMinimizeRest",
+  monocleRaiseFocused: "monocleRaiseFocused",
   quarterLayoutReset: "quarterLayoutReset",
   columnsLayoutInitialRotationAngle: "columnsLayoutInitialRotationAngle",
   columnsBalanced: "columnsBalanced",
@@ -106,6 +108,7 @@ const ConfigVariables = {
   spreadLayoutCapacity: "spreadLayoutCapacity",
   stairLayoutCapacity: "stairLayoutCapacity",
   binaryTreeLayoutCapacity: "binaryTreeLayoutCapacity",
+  binaryTreeMoveSwaps: "binaryTreeMoveSwaps",
   cascadeLayoutCapacity: "cascadeLayoutCapacity",
   /* Surfaces */
   srfExceededToScreen: "srfExceededToScreen",
@@ -211,6 +214,9 @@ const ConfigVariables = {
   soleWindowOutputOverride: "soleWindowOutputOverride",
   unfitGreater: "unfitGreater",
   unfitLess: "unfitLess",
+  fitGuardEnabled: "fitGuardEnabled",
+  fitGuardMinWidth: "fitGuardMinWidth",
+  fitGuardMinHeight: "fitGuardMinHeight",
   notificationDuration: "notificationDuration",
   layoutPerActivity: "layoutPerActivity",
   layoutPerDesktop: "layoutPerDesktop",

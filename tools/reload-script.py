@@ -17,7 +17,7 @@ import zipfile
 
 SERVICE = "org.kde.KWin"
 INTERFACE = "org.kde.kwin.Scripting"
-PLUGIN = "krohnkite"
+PLUGIN = "krohnkite-hyprlite"
 RELOAD_ERRORS = (ValueError, RuntimeError, OSError, subprocess.CalledProcessError)
 REQUIRED_FILES = ("contents/ui/main.qml", "contents/code/script.js", "metadata.json")
 # A daemon asks for a reload of every build it installs, but a script that KWin
@@ -230,7 +230,7 @@ def main():
     args = parser.parse_args()
     package = args.package.resolve()
     validate_source(package)
-    cache = Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / "krohnkite"
+    cache = Path(os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))) / PLUGIN
     if args.dry_run:
         for path, interface, method, values in [
             ("/Scripting", INTERFACE, "isScriptLoaded", [PLUGIN]),

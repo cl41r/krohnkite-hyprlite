@@ -35,7 +35,7 @@ function fixture({ withQdbus = true, withKscreen = true } = {}) {
   const bin = path.join(directory, 'bin');
   for (const directoryName of [
     config,
-    path.join(data, 'kwin/scripts/krohnkite'),
+    path.join(data, 'kwin/scripts/krohnkite-hyprlite'),
     path.join(data, 'kwin/scripts/huake'),
     out,
     bin,
@@ -51,11 +51,11 @@ function fixture({ withQdbus = true, withKscreen = true } = {}) {
   const privateEmail = 'user@example.com';
 
   const kwinrc = `[Plugins]
-krohnkiteEnabled=true
+krohnkite-hyprliteEnabled=true
 huakeEnabled=true
 blurEnabled=true
 
-[Script-krohnkite]
+[Script-krohnkite-hyprlite]
 tileLayoutEnabled=true
 ignoreTitle=Top Secret Project
 floatConfig=secretapp:Top Secret Window
@@ -79,7 +79,7 @@ OtherFocus=Meta+J,none,Other: Focus
   fs.writeFileSync(path.join(config, 'kglobalshortcutsrc'), shortcuts);
 
   fs.writeFileSync(
-    path.join(data, 'kwin/scripts/krohnkite/metadata.json'),
+    path.join(data, 'kwin/scripts/krohnkite-hyprlite/metadata.json'),
     JSON.stringify({
       KPlugin: {
         Name: 'Krohnkite',
@@ -230,7 +230,7 @@ test('collects the environment and every Krohnkite setting without private data'
   assert.match(output, /^Loaded in KWin: yes$/m);
 
   assert.match(output, /huake 1\.0\.0 \(user\)/);
-  assert.match(output, /krohnkite 0\.9\.11\.0 \(user\)/);
+  assert.match(output, /krohnkite-hyprlite 0\.9\.11\.0 \(user\)/);
   assert.match(output, /Other enabled plugins\/effects:/);
   assert.match(output, /^  blur$/m);
 
